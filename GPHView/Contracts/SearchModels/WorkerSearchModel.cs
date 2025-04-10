@@ -8,5 +8,12 @@ namespace Contracts.SearchModels
 {
 	public class WorkerSearchModel
 	{
+		public string? Name { get; set; } 
+
+		public string? Post { get; set; } 
+
+		public string? Rank { get; set; } 
+
+		public int? Id { get; set; }
 	}
 }

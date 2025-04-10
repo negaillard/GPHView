@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,5 +9,8 @@ namespace Contracts.SearchModels
 {
 	public class AktSearchModel
 	{
+		public int? GphId { get; set; }
+
+		public int? Id { get; set; }
 	}
 }

@@ -8,5 +8,7 @@ namespace Contracts.SearchModels
 {
 	public class FacSearchModel
 	{
+		public int? Id { get; set; }
+		public string? Name { get; set; }
 	}
 }

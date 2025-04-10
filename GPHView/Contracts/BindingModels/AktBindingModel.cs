@@ -9,10 +9,9 @@ namespace Contracts.BindingModels
 {
 	public class AktBindingModel : IAktModel
 	{
-		public int GphId => throw new NotImplementedException();
+		public int GphId { get; set; }
+		public List<IMonthModel> Months { get; set; } = new();
 
-		public List<IMonthModel> Months => throw new NotImplementedException();
-
-		public int Id => throw new NotImplementedException();
+		public int Id {get; set; }
 	}
 }

@@ -8,5 +8,10 @@ namespace Contracts.SearchModels
 {
 	public class NapSearchModel
 	{
+		public string? Name { get; set; } 
+
+		public int? KafId { get; set; }
+
+		public int? Id { get; set; }
 	}
 }

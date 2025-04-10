@@ -8,5 +8,10 @@ namespace Contracts.SearchModels
 {
 	public class MonthSearchModel
 	{
+		public int? HoursNum { get; set; }
+
+		public int? SalaryPerMonth { get; set; }
+
+		public int? SalaryPerHour { get; set; }
 	}
 }
