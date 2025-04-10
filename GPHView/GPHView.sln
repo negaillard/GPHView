@@ -5,9 +5,14 @@ VisualStudioVersion = 17.7.34031.279
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataModels", "DataModels\DataModels.csproj", "{D74611A7-1753-4F2F-B7ED-6F13880BEE4F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contracts", "Contracts\Contracts.csproj", "{94599CF9-4063-4F44-B560-9491294D84F9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Contracts", "Contracts\Contracts.csproj", "{94599CF9-4063-4F44-B560-9491294D84F9}"
 	ProjectSection(ProjectDependencies) = postProject
 		{D74611A7-1753-4F2F-B7ED-6F13880BEE4F} = {D74611A7-1753-4F2F-B7ED-6F13880BEE4F}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogic", "BusinessLogic\BusinessLogic.csproj", "{B3CE159F-E304-439F-AF1E-D55C43C8B7BA}"
+	ProjectSection(ProjectDependencies) = postProject
+		{94599CF9-4063-4F44-B560-9491294D84F9} = {94599CF9-4063-4F44-B560-9491294D84F9}
 	EndProjectSection
 EndProject
 Global
@@ -24,6 +29,10 @@ Global
 		{94599CF9-4063-4F44-B560-9491294D84F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{94599CF9-4063-4F44-B560-9491294D84F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{94599CF9-4063-4F44-B560-9491294D84F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3CE159F-E304-439F-AF1E-D55C43C8B7BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3CE159F-E304-439F-AF1E-D55C43C8B7BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3CE159F-E304-439F-AF1E-D55C43C8B7BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3CE159F-E304-439F-AF1E-D55C43C8B7BA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
