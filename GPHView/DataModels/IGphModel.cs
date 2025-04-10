@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataModels
+{
+	public interface IGphModel : IId
+	{
+		int SubjectId { get; }
+		DateTime DateStart { get; }
+		DateTime DateFinish { get; }
+		double SalaryPerHour { get; }
+		bool Status {  get; }
+		Dictionary<int, IGroupModel> GphGroups { get; }
+	}
+}
