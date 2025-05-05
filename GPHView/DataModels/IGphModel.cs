@@ -9,6 +9,7 @@ namespace DataModels
 	public interface IGphModel : IId
 	{
 		int SubjectId { get; }
+		int WorkerId { get; }
 		DateTime DateStart { get; }
 		DateTime DateFinish { get; }
 		double SalaryPerHour { get; }

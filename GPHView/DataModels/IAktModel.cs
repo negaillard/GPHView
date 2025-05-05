@@ -9,6 +9,5 @@ namespace DataModels
 	public interface IAktModel : IId
 	{
 		int GphId { get; }
-		List<IMonthModel> Months { get; }
 	}
 }

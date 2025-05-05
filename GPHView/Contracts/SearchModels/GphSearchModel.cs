@@ -10,6 +10,7 @@ namespace Contracts.SearchModels
 	public class GphSearchModel
 	{
 		public int? SubjectId { get; set; }
+		public int? WorkerId { get; set; }
 
 		public DateTime? DateStart { get; set; }
 

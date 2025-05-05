@@ -11,6 +11,7 @@ namespace Contracts.ViewModels
 	public class GphViewModel : IGphModel
 	{
 		public int SubjectId {get; set;}
+		public int WorkerId	{get; set;}
 		[DisplayName("Дата начала договора")]
 		public DateTime DateStart {get; set;}
 		[DisplayName("Дата завершения договора")]

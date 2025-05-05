@@ -6,10 +6,13 @@ using System.Threading.Tasks;
 
 namespace DataModels
 {
-	public interface IMonthModel
+	public interface IMonthModel : IId
 	{
+		int Number { get; }
 		int HoursNum { get; }
 		int SalaryPerMonth { get; }
 		int SalaryPerHour { get; }
+		int AktId { get; }
+
 	}
 }

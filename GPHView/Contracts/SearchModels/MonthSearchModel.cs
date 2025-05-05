@@ -13,5 +13,8 @@ namespace Contracts.SearchModels
 		public int? SalaryPerMonth { get; set; }
 
 		public int? SalaryPerHour { get; set; }
+
+		public int? Id { get; set; }
+		public int? AktId { get; set; }
 	}
 }

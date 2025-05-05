@@ -10,7 +10,7 @@ namespace Contracts.BindingModels
 	public class AktBindingModel : IAktModel
 	{
 		public int GphId { get; set; }
-		public List<IMonthModel> Months { get; set; } = new();
+		//public List<IMonthModel> Months { get; set; } = new();
 
 		public int Id {get; set; }
 	}

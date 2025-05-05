@@ -11,6 +11,8 @@ namespace Contracts.BindingModels
 	{
 		public int SubjectId {  get; set; }
 
+		public int WorkerId {  get; set; }
+
 		public DateTime DateStart {  get; set; }
 
 		public DateTime DateFinish {get; set; }

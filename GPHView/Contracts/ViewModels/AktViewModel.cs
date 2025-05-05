@@ -11,7 +11,7 @@ namespace Contracts.ViewModels
 	{
 		public int GphId {  get; set; }
 
-		public List<IMonthModel> Months { get; set; } = new();
+		//public List<IMonthModel> Months { get; set; } = new();
 
 		public int Id {get; set; }
 	}
