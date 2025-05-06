@@ -21,7 +21,7 @@ namespace DatabaseImplement
 			}
 			base.OnConfiguring(optionsBuilder);
 		}
-		public virtual DbSet<Admin> Admins { set; get; }
+		//public virtual DbSet<Admin> Admins { set; get; }
 		public virtual DbSet<Akt> Akts { set; get; }
 		public virtual DbSet<Buh> Buhs { set; get; }
 		public virtual DbSet<Fac> Facs { set; get; }

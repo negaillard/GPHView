@@ -15,17 +15,17 @@ namespace BusinessLogic
 	public class BuhLogic : IBuhLogic
 	{
 		private readonly ILogger _logger;
-		private readonly IBuhStorage _adminStorage;
-		public BuhLogic(ILogger<BuhLogic> logger, IBuhStorage adminStorage)
+		private readonly IBuhStorage _buhStorage;
+		public BuhLogic(ILogger<BuhLogic> logger, IBuhStorage buhStorage)
 		{
 			_logger = logger;
-			_adminStorage = adminStorage;
+			_buhStorage = buhStorage;
 		}
 
 		public bool Create(BuhBindingModel model)
 		{
 			CheckModel(model);
-			if (_adminStorage.Insert(HashPassword(model)) == null)
+			if (_buhStorage.Insert(HashPassword(model)) == null)
 			{
 				_logger.LogWarning("Insert operation failed");
 				return false;
@@ -37,7 +37,7 @@ namespace BusinessLogic
 		{
 			CheckModel(model, false);
 			_logger.LogInformation("Delete. Id:{Id}", model.Id);
-			if (_adminStorage.Delete(model) == null)
+			if (_buhStorage.Delete(model) == null)
 			{
 				_logger.LogWarning("Delete operation failed");
 				return false;
@@ -53,7 +53,7 @@ namespace BusinessLogic
 			}
 			_logger.LogInformation("ReadElement. Login:{Login}.Id:{ Id}", model.Login, model.Id);
 
-			var element = _adminStorage.GetElement(new BuhSearchModel
+			var element = _buhStorage.GetElement(new BuhSearchModel
 			{
 				Login = model.Login,
 			});
@@ -75,7 +75,7 @@ namespace BusinessLogic
 		public List<BuhViewModel>? ReadList(BuhSearchModel? model)
 		{
 			_logger.LogInformation("ReadList. Login:{Login}.Id:{ Id}", model?.Login, model?.Id);
-			var list = model == null ? _adminStorage.GetFullList() : _adminStorage.GetFilteredList(model);
+			var list = model == null ? _buhStorage.GetFullList() : _buhStorage.GetFilteredList(model);
 			if (list == null)
 			{
 				_logger.LogWarning("ReadList return null list");
@@ -88,7 +88,7 @@ namespace BusinessLogic
 		public bool Update(BuhBindingModel model)
 		{
 			CheckModel(model);
-			if (_adminStorage.Update(model) == null)
+			if (_buhStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");
 				return false;
@@ -118,7 +118,7 @@ namespace BusinessLogic
 			}
 			_logger.LogInformation(
 				"Login:{ Login}. Password:{ Password}. Id: { Id} ", model.Login, model.Password, model.Id);
-			var element = _adminStorage.GetElement(new BuhSearchModel
+			var element = _buhStorage.GetElement(new BuhSearchModel
 			{
 				Login = model.Login,
 			});

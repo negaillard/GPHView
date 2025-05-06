@@ -54,6 +54,5 @@ namespace DatabaseImplement.Models
 			Id = Id,
 			Name =Name,
 		};
-
 	}
 }

@@ -14,7 +14,9 @@ namespace Contracts.ViewModels
 		public string Login { get; set; } = string.Empty;
 		[DisplayName("Пароль бухгалтера")]
 		public string Password { get; set; } = string.Empty;
-
+		[DisplayName("Админ?")]
+		public bool isAdmin { get; set; }
 		public int Id { get; set; }
+
 	}
 }

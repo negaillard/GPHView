@@ -2,8 +2,10 @@
 using Contracts.SearchModels;
 using Contracts.StorageContracts;
 using Contracts.ViewModels;
+using DatabaseImplement.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,12 +31,26 @@ namespace DatabaseImplement.Implements
 
 		public List<KafViewModel> GetFullList()
 		{
-			throw new NotImplementedException();
+			using var context = new FlowerShopDataBase();
+			return context.Flowers
+			 .Include(x => x.Components)
+			.ThenInclude(x => x.Component)
+			.ToList()
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
 
 		public KafViewModel? Insert(KafBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var newKaf = Kaf.Create( model);
+			if (newKaf == null)
+			{
+				return null;
+			}
+			context.Kafs.Add(newKaf);
+			context.SaveChanges();
+			return newKaf.GetViewModel;
 		}
 
 		public KafViewModel? Update(KafBindingModel model)

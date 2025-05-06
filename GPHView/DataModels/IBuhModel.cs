@@ -10,5 +10,7 @@ namespace DataModels
 	{
 		string Login { get; }
 		string Password { get; }
+
+		bool isAdmin { get; }
 	}
 }
