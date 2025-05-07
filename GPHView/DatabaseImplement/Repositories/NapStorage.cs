@@ -2,6 +2,7 @@
 using Contracts.SearchModels;
 using Contracts.StorageContracts;
 using Contracts.ViewModels;
+using DatabaseImplement.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,40 +16,77 @@ namespace DatabaseImplement.Implements
 	{
 		public NapViewModel? Delete(NapBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var element = context.Naps.FirstOrDefault(rec => rec.Id == model.Id);
+			if (element != null)
+			{
+				context.Naps.Remove(element);
+				context.SaveChanges();
+				return element.GetViewModel;
+			}
+			return null;
 		}
 
 		public NapViewModel? GetElement(NapSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (string.IsNullOrEmpty(model.Name) && !model.Id.HasValue)
+			{
+				return null;
+			}
+			using var context = new GPHDatabase();
+			return context.Naps
+			.FirstOrDefault(x =>
+			(!string.IsNullOrEmpty(model.Name) && x.Name == model.Name) ||
+			(model.Id.HasValue && x.Id == model.Id))
+			?.GetViewModel;
 		}
 
 		public List<NapViewModel> GetFilteredList(NapSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (string.IsNullOrEmpty(model.Name))
+			{
+				return new();
+			}
+			using var context = new GPHDatabase();
+			return context.Naps
+			.Where(x => x.Name.Contains(model.Name))
+			.Where(x => !model.KafId.HasValue || x.KafId == model.KafId)
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
 
 		public List<NapViewModel> GetFullList()
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			return context.Naps
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
 
 		public NapViewModel? Insert(NapBindingModel model)
 		{
 			using var context = new GPHDatabase();
-			var newVisit = Nap.Create(context, model);
-			if (newVisit == null)
+			var newNap = Nap.Create(model);
+			if (newNap == null)
 			{
 				return null;
 			}
-			context.Visits.Add(newVisit);
+			context.Naps.Add(newNap);
 			context.SaveChanges();
-			return newVisit.GetViewModel;
+			return newNap.GetViewModel;
 		}
 
 		public NapViewModel? Update(NapBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var nap = context.Naps.FirstOrDefault(x => x.Id == model.Id);
+			if (nap == null)
+			{
+				return null;
+			}
+			nap.Update(model);
+			context.SaveChanges();
+			return nap.GetViewModel;
 		}
 	}
 }

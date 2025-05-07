@@ -50,8 +50,8 @@ namespace DatabaseImplement.Implements
 			using var context = new GPHDatabase();
 			return context.Facs
 			.Where(x => x.Name.Contains(model.Name))
-		   .Select(x => x.GetViewModel)
-		   .ToList();
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
 
 		public List<FacViewModel> GetFullList()

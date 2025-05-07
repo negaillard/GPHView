@@ -12,6 +12,8 @@ using System.Threading.Tasks;
 
 namespace BusinessLogic
 {
+	// с философской точки зрения, логика создания акта одновременно с гпх должна быть реализована в этом классе
+	// с другой стороны, это позволит нам использовать данные договора, чтобы заполнять данные месяцев
 	public class GphLogic : IGphLogic
 	{
 		private readonly ILogger _logger;

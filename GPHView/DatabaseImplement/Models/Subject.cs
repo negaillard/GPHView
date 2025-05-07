@@ -21,7 +21,7 @@ namespace DatabaseImplement.Models
 		public int NapId { get; private set; }
 		public virtual Nap? Nap { get; private set; }
 
-		[ForeignKey("GroupId")]
+		[ForeignKey("SubjectId")]
 		public virtual List<Gph> Gphs { get; set; } = new();
 
 		public static Subject? Create(SubjectBindingModel model)

@@ -28,32 +28,11 @@ namespace DatabaseImplement.Models
 		public double SalaryPerHour { get; private set; }
 		[Required]
 		public bool Status { get; private set; }
-		/// <summary>
-		/// /////////////////////
-		/// </summary>
+		[Required]
+		public int Hours { get; private set; }
 
-		private Dictionary<int, IGroupModel>? _gphGroups = null;
-		[NotMapped]
-		public Dictionary<int, IGroupModel> GphGroups
-		{
-			get
-			{
-				if (_gphGroups == null)
-				{
-					_gphGroups = Groups
-					.ToDictionary(recPC => recPC.Id, recPC =>
-				   (recPC.Group as IGroupModel));
-				}
-				return _gphGroups;
-			}
-		}
 		[ForeignKey("GphId")]
-		public virtual List<GphGroup> Groups { get; set; } = new();
-
-		/// <summary>
-		/// 
-		/// </summary>
-
+		public virtual List<GphGroup> GphGroups { get; set; } = new();
 
 		public static Gph? Create(GphBindingModel model)
 		{

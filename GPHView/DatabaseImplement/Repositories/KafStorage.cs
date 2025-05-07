@@ -16,26 +16,49 @@ namespace DatabaseImplement.Implements
 	{
 		public KafViewModel? Delete(KafBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var element = context.Kafs.FirstOrDefault(rec => rec.Id == model.Id);
+			if (element != null)
+			{
+				context.Kafs.Remove(element);
+				context.SaveChanges();
+				return element.GetViewModel;
+			}
+			return null;
 		}
 
 		public KafViewModel? GetElement(KafSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (string.IsNullOrEmpty(model.Name) && !model.Id.HasValue)
+			{
+				return null;
+			}
+			using var context = new GPHDatabase();
+			return context.Kafs
+			.FirstOrDefault(x =>
+			(!string.IsNullOrEmpty(model.Name) && x.Name == model.Name) ||
+			(model.Id.HasValue && x.Id == model.Id))
+			?.GetViewModel;
 		}
 
 		public List<KafViewModel> GetFilteredList(KafSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (string.IsNullOrEmpty(model.Name))
+			{
+				return new();
+			}
+			using var context = new GPHDatabase();
+			return context.Kafs
+			.Where(x => x.Name.Contains(model.Name))
+			.Where(x => !model.FacId.HasValue || x.FacId == model.FacId)
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
-
+		// возможно нужно будет добавить фильтрацию как в методе выше
 		public List<KafViewModel> GetFullList()
 		{
-			using var context = new FlowerShopDataBase();
-			return context.Flowers
-			 .Include(x => x.Components)
-			.ThenInclude(x => x.Component)
-			.ToList()
+			using var context = new GPHDatabase();
+			return context.Kafs
 			.Select(x => x.GetViewModel)
 			.ToList();
 		}
@@ -55,7 +78,15 @@ namespace DatabaseImplement.Implements
 
 		public KafViewModel? Update(KafBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var kaf = context.Kafs.FirstOrDefault(x => x.Id == model.Id);
+			if (kaf == null)
+			{
+				return null;
+			}
+			kaf.Update(model);
+			context.SaveChanges();
+			return kaf.GetViewModel;
 		}
 	}
 }

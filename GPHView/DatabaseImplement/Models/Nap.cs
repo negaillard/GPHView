@@ -19,7 +19,7 @@ namespace DatabaseImplement.Models
 
 		[Required]
 		public int KafId { get; private set; }
-		public virtual Kaf? Kaf { get; private set; }
+		public virtual Kaf Kaf { get; private set; }
 
 		[ForeignKey("NapId")]
 		public virtual List<Subject> Subjects { get; set; } = new();

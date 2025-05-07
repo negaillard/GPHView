@@ -17,6 +17,8 @@ namespace DatabaseImplement.Models
 		public string Login { get; set; } = string.Empty;
 		[Required]
 		public string Password { get; set; } = string.Empty;
+		[Required]
+		public bool isAdmin { get; set; }
 
 		public static Buh? Create(BuhBindingModel model)
 		{
@@ -28,7 +30,8 @@ namespace DatabaseImplement.Models
 			{
 				Id = model.Id,
 				Login = model.Login,
-				Password = model.Password
+				Password = model.Password,
+				isAdmin = model.isAdmin,
 			};
 		}
 		public static Buh Create(BuhViewModel model)
@@ -37,7 +40,8 @@ namespace DatabaseImplement.Models
 			{
 				Id = model.Id,
 				Login = model.Login,
-				Password = model.Password
+				Password = model.Password,
+				isAdmin = model.isAdmin,
 			};
 		}
 		public void Update(BuhBindingModel model)
@@ -48,12 +52,14 @@ namespace DatabaseImplement.Models
 			}
 			Login = model.Login;
 			Password = model.Password;
+			isAdmin = model.isAdmin;
 		}
 		public BuhViewModel GetViewModel => new()
 		{
 			Id = Id,
 			Login = Login,
-			Password = Password
+			Password = Password,
+			isAdmin = isAdmin,
 		};
 
 	}

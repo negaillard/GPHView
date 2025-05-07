@@ -21,8 +21,10 @@ namespace Contracts.BindingModels
 
 		public bool Status {get; set; }
 
-		public Dictionary<int, IGroupModel> GphGroups { get; set; } = new();
+		//public Dictionary<int, IGroupModel> GphGroups { get; set; } = new();
 
 		public int Id {get; set; }
+
+		public int Hours { get; set; }
 	}
 }

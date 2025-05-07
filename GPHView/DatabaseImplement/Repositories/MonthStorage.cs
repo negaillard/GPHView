@@ -2,6 +2,7 @@
 using Contracts.SearchModels;
 using Contracts.StorageContracts;
 using Contracts.ViewModels;
+using DatabaseImplement.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,32 +15,76 @@ namespace DatabaseImplement.Implements
 	{
 		public MonthViewModel? Delete(MonthBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var element = context.Months.FirstOrDefault(rec => rec.Id == model.Id);
+			if (element != null)
+			{
+				context.Months.Remove(element);
+				context.SaveChanges();
+				return element.GetViewModel;
+			}
+			return null;
 		}
 
 		public MonthViewModel? GetElement(MonthSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (!model.Id.HasValue)
+			{
+				return null;
+			}
+			using var context = new GPHDatabase();
+			return context.Months
+			.FirstOrDefault(x =>
+			(!string.IsNullOrEmpty(model.Name) && x.Name == model.Name) ||
+			(model.Id.HasValue && x.Id == model.Id))
+			?.GetViewModel;
 		}
-
+		// переделать с нейма на айди
 		public List<MonthViewModel> GetFilteredList(MonthSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (string.IsNullOrEmpty(model.Name))
+			{
+				return new();
+			}
+			using var context = new GPHDatabase();
+			return context.Months
+			.Where(x => x.Name.Contains(model.Name))
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
-
+		// по сути тут тоже нет смысла для него
 		public List<MonthViewModel> GetFullList()
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			return context.Months
+			.Select(x => x.GetViewModel)
+			.ToList();
 		}
 
 		public MonthViewModel? Insert(MonthBindingModel model)
 		{
-			throw new NotImplementedException();
+			var newMonth = Month.Create(model);
+			if (newMonth == null)
+			{
+				return null;
+			}
+			using var context = new GPHDatabase();
+			context.Months.Add(newMonth);
+			context.SaveChanges();
+			return newMonth.GetViewModel;
 		}
 
 		public MonthViewModel? Update(MonthBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+			var month = context.Months.FirstOrDefault(x => x.Id == model.Id);
+			if (month == null)
+			{
+				return null;
+			}
+			month.Update(model);
+			context.SaveChanges();
+			return month.GetViewModel;
 		}
 	}
 }

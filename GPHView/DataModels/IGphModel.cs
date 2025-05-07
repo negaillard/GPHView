@@ -14,6 +14,7 @@ namespace DataModels
 		DateTime DateFinish { get; }
 		double SalaryPerHour { get; }
 		bool Status {  get; }
-		Dictionary<int, IGroupModel> GphGroups { get; }
+		int Hours { get; }
+		//Dictionary<int, IGroupModel> GphGroups { get; }
 	}
 }

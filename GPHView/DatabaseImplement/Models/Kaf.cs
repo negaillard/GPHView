@@ -18,7 +18,7 @@ namespace DatabaseImplement.Models
 		public string Name { get; set; } = string.Empty;
 		[Required]
 		public int FacId { get; private set; }
-		public virtual Fac? Fac { get; private set; }
+		public virtual Fac Fac { get; private set; }
 
 		[ForeignKey("KafId")]
 		public virtual List<Nap> Naps { get; set; } = new();
