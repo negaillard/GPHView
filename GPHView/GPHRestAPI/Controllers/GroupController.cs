@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Contracts.BindingModels;
+using Contracts.BusinessLogicContracts;
+using Contracts.SearchModels;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GPHRestAPI.Controllers
@@ -7,5 +10,54 @@ namespace GPHRestAPI.Controllers
 	[ApiController]
 	public class GroupController : ControllerBase
 	{
+		private readonly IGroupLogic _groupLogic;
+
+		public GroupController(IGroupLogic groupLogic)
+		{
+			_groupLogic = groupLogic;
+		}
+
+		[HttpGet]
+		public IActionResult GetAll()
+		{
+			return Ok(_groupLogic.ReadList(null));
+		}
+
+		[HttpGet("{id}")]
+		public IActionResult GetById(int id)
+		{
+			var group = _groupLogic.ReadElement(new GroupSearchModel { Id = id });
+			return group == null ? NotFound() : Ok(group);
+		}
+
+		[HttpPost]
+		[AuthorizeAdmin]
+		public IActionResult Create([FromBody] GroupBindingModel model)
+		{
+			if (!_groupLogic.Create(model))
+				return BadRequest("Ошибка при создании группы");
+
+			return Ok("Группа создана");
+		}
+
+		[HttpPut]
+		[AuthorizeAdmin]
+		public IActionResult Update([FromBody] GroupBindingModel model)
+		{
+			if (!_groupLogic.Update(model))
+				return BadRequest("Ошибка при обновлении группы");
+
+			return Ok("Группа обновлена");
+		}
+
+		[HttpDelete("{id}")]
+		[AuthorizeAdmin]
+		public IActionResult Delete(int id)
+		{
+			if (!_groupLogic.Delete(new GroupBindingModel { Id = id }))
+				return BadRequest("Ошибка при удалении группы");
+
+			return Ok("Группа удалена");
+		}
 	}
 }

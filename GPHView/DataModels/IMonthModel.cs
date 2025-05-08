@@ -10,9 +10,8 @@ namespace DataModels
 	{
 		int Number { get; }
 		int HoursNum { get; }
-		int SalaryPerMonth { get; }
-		int SalaryPerHour { get; }
+		double SalaryPerMonth { get; }
+		double SalaryPerHour { get; }
 		int AktId { get; }
-
 	}
 }

@@ -10,6 +10,7 @@ namespace Contracts
 	{
 		public string Token { get; set; } = string.Empty;
 		public int BuhId { get; set; }
+		public bool isAdmin { get; set; }
 		public DateTime Expiration { get; set; }
 	}
 }

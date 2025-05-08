@@ -17,7 +17,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BusinessLogic", "BusinessLo
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DatabaseImplement", "DatabaseImplement\DatabaseImplement.csproj", "{B9A34837-E26A-48BD-96E2-71436B193151}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GPHRestAPI", "GPHRestAPI\GPHRestAPI.csproj", "{58E705CD-D5F1-469C-BDE4-238FC49999BA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GPHRestAPI", "GPHRestAPI\GPHRestAPI.csproj", "{58E705CD-D5F1-469C-BDE4-238FC49999BA}"
+	ProjectSection(ProjectDependencies) = postProject
+		{94599CF9-4063-4F44-B560-9491294D84F9} = {94599CF9-4063-4F44-B560-9491294D84F9}
+		{B3CE159F-E304-439F-AF1E-D55C43C8B7BA} = {B3CE159F-E304-439F-AF1E-D55C43C8B7BA}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

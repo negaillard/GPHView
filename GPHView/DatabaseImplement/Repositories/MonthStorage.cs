@@ -34,23 +34,23 @@ namespace DatabaseImplement.Implements
 			}
 			using var context = new GPHDatabase();
 			return context.Months
-			.FirstOrDefault(x =>
-			(!string.IsNullOrEmpty(model.Name) && x.Name == model.Name) ||
-			(model.Id.HasValue && x.Id == model.Id))
-			?.GetViewModel;
+				.FirstOrDefault(x =>
+				(!!model.Id.HasValue && x.Id == model.Id) ||
+				(model.Id.HasValue && x.Id == model.Id))
+				?.GetViewModel;
 		}
-		// переделать с нейма на айди
+		// переделать с нейма на айди upd - переделал
 		public List<MonthViewModel> GetFilteredList(MonthSearchModel model)
 		{
-			if (string.IsNullOrEmpty(model.Name))
+			if (!model.Id.HasValue)
 			{
 				return new();
 			}
 			using var context = new GPHDatabase();
 			return context.Months
-			.Where(x => x.Name.Contains(model.Name))
-			.Select(x => x.GetViewModel)
-			.ToList();
+				.Where(x => !model.AktId.HasValue || x.AktId == model.AktId)
+				.Select(x => x.GetViewModel)
+				.ToList();
 		}
 		// по сути тут тоже нет смысла для него
 		public List<MonthViewModel> GetFullList()

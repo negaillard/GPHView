@@ -11,9 +11,9 @@ namespace Contracts.ViewModels
 	{
 		public int HoursNum {get; set;}
 
-		public int SalaryPerMonth {get; set;}
+		public double SalaryPerMonth {get; set;}
 
-		public int SalaryPerHour {get; set;}
+		public double SalaryPerHour {get; set;}
 
 		public int Number { get; set; }
 

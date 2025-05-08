@@ -39,6 +39,7 @@ namespace BusinessLogic.Authorization
 			{
 				Token = Guid.NewGuid().ToString(),
 				BuhId = user.Id,
+				isAdmin = user.isAdmin,
 				Expiration = DateTime.UtcNow.AddHours(2)
 			};
 

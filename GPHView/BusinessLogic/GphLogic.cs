@@ -18,10 +18,14 @@ namespace BusinessLogic
 	{
 		private readonly ILogger _logger;
 		private readonly IGphStorage _gphStorage;
-		public GphLogic(ILogger<GphLogic> logger, IGphStorage gphStorage)
+		private readonly IAktLogic _aktLogic;
+		private readonly IMonthLogic _monthLogic;
+		public GphLogic(ILogger<GphLogic> logger, IGphStorage gphStorage, IAktLogic aktLogic, IMonthLogic monthLogic)
 		{
 			_logger = logger;
 			_gphStorage = gphStorage;
+			_aktLogic = aktLogic;
+			_monthLogic = monthLogic;
 		}
 		public List<GphViewModel>? ReadList(GphSearchModel? model)
 		{
@@ -59,6 +63,72 @@ namespace BusinessLogic
 				_logger.LogWarning("Insert operation failed");
 				return false;
 			}
+			return true;
+		}
+		public bool CreateNew(GphBindingModel model)
+		{
+			CheckModel(model);
+
+			// 1. Создание самого договора
+			var gph = _gphStorage.Insert(model);
+			if (gph == null)
+			{
+				_logger.LogWarning("Insert operation failed (GPH)");
+				return false;
+			}
+
+			// 2. Создание акта
+			var aktModel = new AktBindingModel
+			{
+				GphId = gph.Id
+			};
+
+			if (!_aktLogic.Create(aktModel))
+			{
+				_logger.LogWarning("Failed to create Akt for GphId {GphId}", gph.Id);
+				return false;
+			}
+
+			var akt = _aktLogic.ReadElement(new AktSearchModel { GphId = gph.Id });
+			if (akt == null)
+				throw new Exception("Не удалось получить только что созданный акт");
+
+			// 3. Генерация месяцев
+			DateTime currentStart = model.DateStart;
+			int monthNumber = 1;
+
+			while (currentStart < model.DateFinish)
+			{
+				// Определяем конец месяца
+				DateTime currentEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
+				if (currentStart.Day > 20)
+				{
+					// Если старт позже 20-го, берём 20 след. месяца
+					currentEnd = new DateTime(currentStart.Year, currentStart.Month, 1).AddMonths(1).AddDays(19);
+				}
+
+				// Ограничим диапазон дат по дате окончания договора
+				if (currentEnd > model.DateFinish)
+				{
+					currentEnd = model.DateFinish;
+				}
+
+				// Создаём месяц
+				var month = new MonthBindingModel
+				{
+					Number = monthNumber,
+					HoursNum = 0,
+					SalaryPerHour = model.SalaryPerHour,
+					SalaryPerMonth = 0,
+					AktId = akt.Id
+				};
+
+				_monthLogic.Create(month);
+
+				monthNumber++;
+				currentStart = currentEnd.AddDays(1);
+			}
+
 			return true;
 		}
 		public bool Update(GphBindingModel model)
