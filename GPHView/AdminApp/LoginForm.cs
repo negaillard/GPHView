@@ -25,6 +25,13 @@ namespace AdminApp
 
 				if (response != null)
 				{
+					if (!response.Buh.isAdmin)
+					{
+						lblError.Text = "Доступ только для администратора.";
+						lblError.ForeColor = Color.DarkRed;
+						return;
+					}
+
 					APIClient.Token = response.Token;
 					APIClient.Buh = response.Buh;
 
@@ -35,9 +42,10 @@ namespace AdminApp
 			}
 			catch (Exception ex)
 			{
-				lblError.Text = "Ошибка авторизации";
+				lblError.Text = "Ошибка авторизации: " + ex.Message;
 				lblError.ForeColor = Color.Red;
 			}
+			lblError.ForeColor = Color.Red;
 		}
 	}
 }

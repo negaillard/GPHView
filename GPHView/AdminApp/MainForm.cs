@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
 
 namespace AdminApp
 {
@@ -19,7 +20,10 @@ namespace AdminApp
 
 		private void btnFacs_Click(object sender, EventArgs e)
 		{
-			new Facs().ShowDialog();
+			var facForm = new Facs();
+			facForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+			facForm.Show();
+			this.Hide();
 		}
 
 		private void btnWorkers_Click(object sender, EventArgs e)
