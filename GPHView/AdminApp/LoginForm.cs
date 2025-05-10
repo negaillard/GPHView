@@ -1,3 +1,6 @@
+
+using BusinessLogic.Authorization;
+
 namespace AdminApp
 {
 	public partial class LoginForm : Form
@@ -23,7 +26,7 @@ namespace AdminApp
 				if (response != null)
 				{
 					APIClient.Token = response.Token;
-					APIClient.Buh = response.Client;
+					APIClient.Buh = response.Buh;
 
 					var mainForm = new MainForm();
 					mainForm.Show();

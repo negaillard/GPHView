@@ -28,12 +28,59 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.components = new System.ComponentModel.Container();
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(800, 450);
-			this.Text = "MainForm";
+			btnFacs = new Button();
+			btnWorkers = new Button();
+			btnLogout = new Button();
+			SuspendLayout();
+			// 
+			// btnFacs
+			// 
+			btnFacs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnFacs.Location = new Point(12, 12);
+			btnFacs.Name = "btnFacs";
+			btnFacs.Size = new Size(378, 415);
+			btnFacs.TabIndex = 0;
+			btnFacs.Text = "Факультеты";
+			btnFacs.UseVisualStyleBackColor = true;
+			// 
+			// btnWorkers
+			// 
+			btnWorkers.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnWorkers.Location = new Point(396, 12);
+			btnWorkers.Name = "btnWorkers";
+			btnWorkers.Size = new Size(392, 351);
+			btnWorkers.TabIndex = 1;
+			btnWorkers.Text = "Работники";
+			btnWorkers.UseVisualStyleBackColor = true;
+			btnWorkers.Click += btnWorkers_Click;
+			// 
+			// btnLogout
+			// 
+			btnLogout.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnLogout.Location = new Point(396, 369);
+			btnLogout.Name = "btnLogout";
+			btnLogout.Size = new Size(392, 58);
+			btnLogout.TabIndex = 2;
+			btnLogout.Text = "Выйти";
+			btnLogout.UseVisualStyleBackColor = true;
+			// 
+			// MainForm
+			// 
+			AutoScaleDimensions = new SizeF(8F, 20F);
+			AutoScaleMode = AutoScaleMode.Font;
+			ClientSize = new Size(800, 439);
+			Controls.Add(btnLogout);
+			Controls.Add(btnWorkers);
+			Controls.Add(btnFacs);
+			Name = "MainForm";
+			Text = "MainForm";
+			ResumeLayout(false);
 		}
 
 		#endregion
+
+		private Button btnFacs;
+		private Button btnWorkers;
+		private Button btnLogout;
 	}
 }

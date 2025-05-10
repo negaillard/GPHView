@@ -16,5 +16,24 @@ namespace AdminApp
 		{
 			InitializeComponent();
 		}
+
+		private void btnFacs_Click(object sender, EventArgs e)
+		{
+			new Facs().ShowDialog();
+		}
+
+		private void btnWorkers_Click(object sender, EventArgs e)
+		{
+			// реализация позже
+		}
+
+		private void btnLogout_Click(object sender, EventArgs e)
+		{
+			APIClient.Token = null;
+			APIClient.Buh = null;
+
+			new LoginForm().Show();
+			this.Close();
+		}
 	}
 }

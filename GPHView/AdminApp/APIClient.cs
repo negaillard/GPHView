@@ -43,15 +43,22 @@ namespace AdminApp
 			throw new Exception(result);
 		}
 
-		public static async Task PostRequest<T>(string requestUrl, T model)
+		public static async Task<T?> PostRequest<T>(string requestUrl, object model)
 		{
 			SetToken();
+
 			var json = JsonConvert.SerializeObject(model);
 			var data = new StringContent(json, Encoding.UTF8, "application/json");
+
 			var response = await _client.PostAsync(requestUrl, data);
 			var result = await response.Content.ReadAsStringAsync();
-			if (!response.IsSuccessStatusCode)
-				throw new Exception(result);
+
+			if (response.IsSuccessStatusCode)
+			{
+				return JsonConvert.DeserializeObject<T>(result);
+			}
+
+			throw new Exception(result);
 		}
 
 		public static async Task PutRequest<T>(string requestUrl, T model)
