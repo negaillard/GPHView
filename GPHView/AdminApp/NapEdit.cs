@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Contracts.BindingModels;
+using Contracts.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +14,23 @@ namespace AdminApp
 {
 	public partial class NapEdit : Form
 	{
-		public NapEdit()
+		private readonly NapViewModel nap;
+		public NapEdit(NapViewModel nap)
 		{
 			InitializeComponent();
+			this.nap = nap;
+			txtName.Text = nap.Name;
+		}
+
+		private async void btnSave_Click(object sender, EventArgs e)
+		{
+			await APIClient.PutRequest("api/naps", new NapBindingModel
+			{
+				Id = nap.Id,
+				Name = txtName.Text.Trim()
+			});
+
+			this.Close();
 		}
 	}
 }

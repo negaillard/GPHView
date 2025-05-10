@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Contracts.BindingModels;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,23 @@ namespace AdminApp
 {
 	public partial class NapCreate : Form
 	{
-		public NapCreate()
+		private readonly int _kaf;
+
+		public NapCreate(int _kaf)
 		{
 			InitializeComponent();
+		}
+		private async void btnSave_Click(object sender, EventArgs e)
+		{
+			var result = await APIClient.PostRequest<string>("api/naps", new NapBindingModel
+			{
+				Name = txtName.Text.Trim(),
+				KafId = _kaf
+			});
+
+			MessageBox.Show(result);
+
+			this.Close();
 		}
 	}
 }

@@ -84,6 +84,7 @@
 			btnKafs.TabIndex = 4;
 			btnKafs.Text = "Кафедры";
 			btnKafs.UseVisualStyleBackColor = true;
+			btnKafs.Click += btnKafs_Click;
 			// 
 			// Facs
 			// 

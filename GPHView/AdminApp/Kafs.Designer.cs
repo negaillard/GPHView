@@ -84,6 +84,7 @@
 			btnNaps.TabIndex = 4;
 			btnNaps.Text = "Направления";
 			btnNaps.UseVisualStyleBackColor = true;
+			btnNaps.Click += btnNaps_Click;
 			// 
 			// Kafs
 			// 

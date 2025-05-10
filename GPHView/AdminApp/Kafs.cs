@@ -57,7 +57,7 @@ namespace AdminApp
 			}
 		}
 
-		private void btnDirections_Click(object sender, EventArgs e)
+		private void btnNaps_Click(object sender, EventArgs e)
 		{
 			var selected = lstKafs.SelectedItem as KafViewModel;
 			if (selected != null)

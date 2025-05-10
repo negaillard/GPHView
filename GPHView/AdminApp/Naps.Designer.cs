@@ -28,12 +28,84 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.components = new System.ComponentModel.Container();
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(800, 450);
-			this.Text = "Naps";
+			lstNaps = new ListBox();
+			btnCreate = new Button();
+			btnEdit = new Button();
+			btnDelete = new Button();
+			btnSubjects = new Button();
+			SuspendLayout();
+			// 
+			// lstKafs
+			// 
+			lstNaps.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			lstNaps.FormattingEnabled = true;
+			lstNaps.ItemHeight = 35;
+			lstNaps.Location = new Point(12, 12);
+			lstNaps.Name = "lstKafs";
+			lstNaps.Size = new Size(486, 424);
+			lstNaps.TabIndex = 0;
+			// 
+			// btnCreate
+			// 
+			btnCreate.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnCreate.Location = new Point(520, 12);
+			btnCreate.Name = "btnCreate";
+			btnCreate.Size = new Size(268, 64);
+			btnCreate.TabIndex = 1;
+			btnCreate.Text = "Создать ";
+			btnCreate.UseVisualStyleBackColor = true;
+			// 
+			// btnEdit
+			// 
+			btnEdit.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnEdit.Location = new Point(520, 91);
+			btnEdit.Name = "btnEdit";
+			btnEdit.Size = new Size(268, 65);
+			btnEdit.TabIndex = 2;
+			btnEdit.Text = "Изменить ";
+			btnEdit.UseVisualStyleBackColor = true;
+			// 
+			// btnDelete
+			// 
+			btnDelete.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnDelete.Location = new Point(520, 174);
+			btnDelete.Name = "btnDelete";
+			btnDelete.Size = new Size(268, 66);
+			btnDelete.TabIndex = 3;
+			btnDelete.Text = "Удалить";
+			btnDelete.UseVisualStyleBackColor = true;
+			// 
+			// btnNaps
+			// 
+			btnSubjects.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnSubjects.Location = new Point(520, 257);
+			btnSubjects.Name = "btnNaps";
+			btnSubjects.Size = new Size(268, 66);
+			btnSubjects.TabIndex = 4;
+			btnSubjects.Text = "Направления";
+			btnSubjects.UseVisualStyleBackColor = true;
+			btnSubjects.Click += btnSubjects_Click;
+			// 
+			// Naps
+			// 
+			AutoScaleDimensions = new SizeF(8F, 20F);
+			AutoScaleMode = AutoScaleMode.Font;
+			ClientSize = new Size(800, 450);
+			Controls.Add(btnSubjects);
+			Controls.Add(btnDelete);
+			Controls.Add(btnEdit);
+			Controls.Add(btnCreate);
+			Controls.Add(lstNaps);
+			Name = "Naps";
+			Text = "Кафедры";
+			ResumeLayout(false);
 		}
 
 		#endregion
+
+		private ListBox lstNaps;
+		private Button btnCreate;
+		private Button btnEdit;
+		private Button btnDelete;
+		private Button btnSubjects;
 	}
-}

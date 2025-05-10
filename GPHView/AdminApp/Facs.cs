@@ -54,7 +54,7 @@ namespace AdminApp
 			}
 		}
 
-		private void btnDepartments_Click(object sender, EventArgs e)
+		private void btnKafs_Click(object sender, EventArgs e)
 		{
 			var selected = lstFacs.SelectedItem as FacViewModel;
 			if (selected != null)
