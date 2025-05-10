@@ -1,0 +1,40 @@
+namespace AdminApp
+{
+	public partial class LoginForm : Form
+	{
+		public LoginForm()
+		{
+			InitializeComponent();
+		}
+
+		private async void btnLogin_Click(object sender, EventArgs e)
+		{
+			var login = txtLogin.Text.Trim();
+			var password = txtPassword.Text.Trim();
+
+			try
+			{
+				var response = await APIClient.PostRequest<LoginResponse>("api/auth/login", new LoginRequest
+				{
+					Login = login,
+					Password = password
+				});
+
+				if (response != null)
+				{
+					APIClient.Token = response.Token;
+					APIClient.Buh = response.Client;
+
+					var mainForm = new MainForm();
+					mainForm.Show();
+					this.Hide();
+				}
+			}
+			catch (Exception ex)
+			{
+				lblError.Text = "Ошибка авторизации";
+				lblError.ForeColor = Color.Red;
+			}
+		}
+	}
+}
