@@ -76,6 +76,7 @@
 			btnLogin.TabIndex = 4;
 			btnLogin.Text = "Войти";
 			btnLogin.UseVisualStyleBackColor = true;
+			btnLogin.Click += btnLogin_Click;
 			// 
 			// lblError
 			// 

@@ -31,6 +31,7 @@
 			btnFacs = new Button();
 			btnWorkers = new Button();
 			btnLogout = new Button();
+			btnBuhs = new Button();
 			SuspendLayout();
 			// 
 			// btnFacs
@@ -38,10 +39,11 @@
 			btnFacs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
 			btnFacs.Location = new Point(12, 12);
 			btnFacs.Name = "btnFacs";
-			btnFacs.Size = new Size(378, 415);
+			btnFacs.Size = new Size(378, 208);
 			btnFacs.TabIndex = 0;
 			btnFacs.Text = "Факультеты";
 			btnFacs.UseVisualStyleBackColor = true;
+			btnFacs.Click += btnFacs_Click;
 			// 
 			// btnWorkers
 			// 
@@ -63,17 +65,30 @@
 			btnLogout.TabIndex = 2;
 			btnLogout.Text = "Выйти";
 			btnLogout.UseVisualStyleBackColor = true;
+			btnLogout.Click += btnLogout_Click;
+			// 
+			// btnBuhs
+			// 
+			btnBuhs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnBuhs.Location = new Point(12, 226);
+			btnBuhs.Name = "btnBuhs";
+			btnBuhs.Size = new Size(378, 201);
+			btnBuhs.TabIndex = 3;
+			btnBuhs.Text = "Бухгалтеры";
+			btnBuhs.UseVisualStyleBackColor = true;
+			btnBuhs.Click += btnBuhs_Click;
 			// 
 			// MainForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(800, 439);
+			Controls.Add(btnBuhs);
 			Controls.Add(btnLogout);
 			Controls.Add(btnWorkers);
 			Controls.Add(btnFacs);
 			Name = "MainForm";
-			Text = "MainForm";
+			Text = "Главная форма";
 			ResumeLayout(false);
 		}
 
@@ -82,5 +97,6 @@
 		private Button btnFacs;
 		private Button btnWorkers;
 		private Button btnLogout;
+		private Button btnBuhs;
 	}
 }

@@ -59,5 +59,11 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Группа удалена");
 		}
+
+		[HttpGet("search")]
+		public IActionResult Search([FromQuery] PageWorkerSearchModel model)
+		{
+			return Ok(_workerLogic.Search(model));
+		}
 	}
 }

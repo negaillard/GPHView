@@ -115,5 +115,32 @@ namespace BusinessLogic
 				throw new InvalidOperationException("Работник с этим именем уже есть");
 			}
 		}
+
+		public PaginatedResult<WorkerViewModel> Search(PageWorkerSearchModel model)
+		{
+			var query = _workerStorage.GetFullList(); // получаем всех (или через IQueryable, если EF)
+
+			if (!string.IsNullOrWhiteSpace(model.Query))
+			{
+				query = query.Where(w =>
+					w.Name.Contains(model.Query, StringComparison.OrdinalIgnoreCase) 
+				).ToList();
+			}
+
+			int total = query.Count;
+			int totalPages = (int)Math.Ceiling((double)total / model.PageSize);
+
+			var paged = query
+				.Skip((model.Page - 1) * model.PageSize)
+				.Take(model.PageSize)
+				.ToList();
+
+			return new PaginatedResult<WorkerViewModel>
+			{
+				Items = paged,
+				TotalPages = totalPages,
+				Page = model.Page
+			};
+		}
 	}
 }

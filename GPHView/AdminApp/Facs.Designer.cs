@@ -54,6 +54,7 @@
 			btnCreate.TabIndex = 1;
 			btnCreate.Text = "Создать ";
 			btnCreate.UseVisualStyleBackColor = true;
+			btnCreate.Click += btnCreate_Click;			
 			// 
 			// btnEdit
 			// 
@@ -64,6 +65,7 @@
 			btnEdit.TabIndex = 2;
 			btnEdit.Text = "Изменить ";
 			btnEdit.UseVisualStyleBackColor = true;
+			btnEdit.Click += btnEdit_Click;
 			// 
 			// btnDelete
 			// 
@@ -74,6 +76,7 @@
 			btnDelete.TabIndex = 3;
 			btnDelete.Text = "Удалить";
 			btnDelete.UseVisualStyleBackColor = true;
+			btnDelete.Click += btnDelete_Click;
 			// 
 			// btnKafs
 			// 

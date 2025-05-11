@@ -16,5 +16,7 @@ namespace Contracts.BusinessLogicContracts
 		bool Create(WorkerBindingModel model);
 		bool Update(WorkerBindingModel model);
 		bool Delete(WorkerBindingModel model);
+
+		PaginatedResult<WorkerViewModel> Search(PageWorkerSearchModel model);
 	}
 }

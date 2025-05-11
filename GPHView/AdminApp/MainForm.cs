@@ -28,7 +28,10 @@ namespace AdminApp
 
 		private void btnWorkers_Click(object sender, EventArgs e)
 		{
-			// реализация позже
+			var workerForm = new Workers();
+			workerForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+			workerForm.Show();
+			this.Hide();
 		}
 
 		private void btnLogout_Click(object sender, EventArgs e)
@@ -38,6 +41,11 @@ namespace AdminApp
 
 			new LoginForm().Show();
 			this.Close();
+		}
+
+		private void btnBuhs_Click(object sender, EventArgs e)
+		{
+
 		}
 	}
 }
