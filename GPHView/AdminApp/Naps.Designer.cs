@@ -33,15 +33,16 @@
 			btnEdit = new Button();
 			btnDelete = new Button();
 			btnSubjects = new Button();
+			btnGroups = new Button();
 			SuspendLayout();
 			// 
-			// lstKafs
+			// lstNaps
 			// 
 			lstNaps.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
 			lstNaps.FormattingEnabled = true;
 			lstNaps.ItemHeight = 35;
 			lstNaps.Location = new Point(12, 12);
-			lstNaps.Name = "lstKafs";
+			lstNaps.Name = "lstNaps";
 			lstNaps.Size = new Size(486, 424);
 			lstNaps.TabIndex = 0;
 			// 
@@ -75,29 +76,41 @@
 			btnDelete.Text = "Удалить";
 			btnDelete.UseVisualStyleBackColor = true;
 			// 
-			// btnNaps
+			// btnSubjects
 			// 
 			btnSubjects.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
-			btnSubjects.Location = new Point(520, 257);
-			btnSubjects.Name = "btnNaps";
+			btnSubjects.Location = new Point(520, 258);
+			btnSubjects.Name = "btnSubjects";
 			btnSubjects.Size = new Size(268, 66);
 			btnSubjects.TabIndex = 4;
-			btnSubjects.Text = "Направления";
+			btnSubjects.Text = "Предметы";
 			btnSubjects.UseVisualStyleBackColor = true;
 			btnSubjects.Click += btnSubjects_Click;
+			// 
+			// btnGroups
+			// 
+			btnGroups.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnGroups.Location = new Point(520, 343);
+			btnGroups.Name = "btnGroups";
+			btnGroups.Size = new Size(268, 66);
+			btnGroups.TabIndex = 5;
+			btnGroups.Text = "Группы";
+			btnGroups.UseVisualStyleBackColor = true;
+			btnGroups.Click += btnGroups_Click;
 			// 
 			// Naps
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(800, 450);
+			Controls.Add(btnGroups);
 			Controls.Add(btnSubjects);
 			Controls.Add(btnDelete);
 			Controls.Add(btnEdit);
 			Controls.Add(btnCreate);
 			Controls.Add(lstNaps);
 			Name = "Naps";
-			Text = "Кафедры";
+			Text = "Направления";
 			ResumeLayout(false);
 		}
 
@@ -108,4 +121,5 @@
 		private Button btnEdit;
 		private Button btnDelete;
 		private Button btnSubjects;
+		private Button btnGroups;
 	}

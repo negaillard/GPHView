@@ -68,5 +68,17 @@ namespace AdminApp
 				this.Hide();
 			}
 		}
+
+		private void btnGroups_Click(object sender, EventArgs e)
+		{
+			var selected = lstNaps.SelectedItem as NapViewModel;
+			if (selected != null)
+			{
+				var groupForm = new Groups(selected.Id);
+				groupForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+				groupForm.Show();
+				this.Hide();
+			}
+		}
 	}
 }

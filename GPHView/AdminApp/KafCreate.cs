@@ -14,18 +14,19 @@ namespace AdminApp
 {
 	public partial class KafCreate : Form
 	{
-		private readonly int _fac;
+		private readonly int _facId;
 
-		public KafCreate(int _fac)
+		public KafCreate(int fac)
 		{
 			InitializeComponent();
+			_facId = fac;
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
 			var result = await APIClient.PostRequest<string>("api/kafs", new KafBindingModel
 			{
 				Name = txtName.Text.Trim(),
-				FacId = _fac
+				FacId = _facId,
 			});
 
 			MessageBox.Show(result);
