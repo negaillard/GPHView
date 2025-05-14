@@ -14,18 +14,19 @@ namespace AdminApp
 {
 	public partial class SubjectCreate : Form
 	{
-		private readonly int _nap;
+		private readonly int _napId;
 
-		public SubjectCreate(int _kaf)
+		public SubjectCreate(int _nap)
 		{
 			InitializeComponent();
+			_napId = _nap;
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
 			var result = await APIClient.PostRequest<string>("api/subjects", new SubjectBindingModel
 			{
 				Name = txtName.Text.Trim(),
-				NapId = _nap
+				NapId = _napId
 			});
 
 			MessageBox.Show(result);

@@ -13,18 +13,19 @@ namespace AdminApp
 {
 	public partial class NapCreate : Form
 	{
-		private readonly int _kaf;
+		private readonly int _kafId;
 
 		public NapCreate(int _kaf)
 		{
 			InitializeComponent();
+			_kafId = _kaf;
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
 			var result = await APIClient.PostRequest<string>("api/naps", new NapBindingModel
 			{
 				Name = txtName.Text.Trim(),
-				KafId = _kaf
+				KafId = _kafId
 			});
 
 			MessageBox.Show(result);

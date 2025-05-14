@@ -27,10 +27,11 @@ namespace AdminApp
 		{
 			var result = await APIClient.GetRequest<PaginatedResult<WorkerViewModel>>(
 				$"api/worker/search?query={_currentQuery}&page={_page}&pageSize={PageSize}");
+			if ( result == null )
+				_totalPages = 0;
 
-			dgvWorkers.DataSource = result.Items;
 			_totalPages = result.TotalPages;
-
+			dgvWorkers.DataSource = result.Items;
 			lblPageInfo.Text = $"Страница {_page} из {_totalPages}";
 			btnPrevPage.Enabled = _page > 1;
 			btnNextPage.Enabled = _page < _totalPages;

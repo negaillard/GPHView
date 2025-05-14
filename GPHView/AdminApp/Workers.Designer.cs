@@ -36,7 +36,7 @@
 			lblPageInfo = new Label();
 			btnCreate = new Button();
 			btnEdit = new Button();
-			Name = new DataGridViewTextBoxColumn();
+			WorkerName = new DataGridViewTextBoxColumn();
 			Post = new DataGridViewTextBoxColumn();
 			Rank = new DataGridViewTextBoxColumn();
 			((System.ComponentModel.ISupportInitialize)dgvWorkers).BeginInit();
@@ -62,7 +62,7 @@
 			// dgvWorkers
 			// 
 			dgvWorkers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvWorkers.Columns.AddRange(new DataGridViewColumn[] { Name, Post, Rank });
+			dgvWorkers.Columns.AddRange(new DataGridViewColumn[] { WorkerName, Post, Rank });
 			dgvWorkers.Location = new Point(12, 70);
 			dgvWorkers.Name = "dgvWorkers";
 			dgvWorkers.RowHeadersWidth = 51;
@@ -119,12 +119,12 @@
 			btnEdit.Text = "Изменить";
 			btnEdit.UseVisualStyleBackColor = true;
 			// 
-			// Name
+			// WorkerName
 			// 
-			Name.HeaderText = "ФИО";
-			Name.MinimumWidth = 6;
-			Name.Name = "Name";
-			Name.Width = 125;
+			WorkerName.HeaderText = "ФИО";
+			WorkerName.MinimumWidth = 6;
+			WorkerName.Name = "Name";
+			WorkerName.Width = 125;
 			// 
 			// Post
 			// 
@@ -153,7 +153,6 @@
 			Controls.Add(dgvWorkers);
 			Controls.Add(btnSearch);
 			Controls.Add(txtSearch);
-			//Name = "Workers";
 			Text = "Работники";
 			((System.ComponentModel.ISupportInitialize)dgvWorkers).EndInit();
 			ResumeLayout(false);
@@ -170,7 +169,7 @@
 		private Label lblPageInfo;
 		private Button btnCreate;
 		private Button btnEdit;
-		private DataGridViewTextBoxColumn Name;
+		private DataGridViewTextBoxColumn WorkerName;
 		private DataGridViewTextBoxColumn Post;
 		private DataGridViewTextBoxColumn Rank;
 	}

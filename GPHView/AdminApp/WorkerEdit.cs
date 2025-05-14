@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Contracts.BindingModels;
+using Contracts.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,14 +9,29 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace AdminApp
 {
 	public partial class WorkerEdit : Form
 	{
-		public WorkerEdit()
+		private readonly WorkerViewModel worker;
+		public WorkerEdit(WorkerViewModel worker)
 		{
 			InitializeComponent();
+			this.worker = worker;
+			txtName.Text = worker.Name;
+		}
+
+		private async void btnSave_Click(object sender, EventArgs e)
+		{
+			await APIClient.PutRequest("api/workers", new WorkerBindingModel
+			{
+				Id = worker.Id,
+				Name = txtName.Text.Trim()
+			});
+
+			this.Close();
 		}
 	}
 }

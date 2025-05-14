@@ -13,7 +13,7 @@ namespace AdminApp
 {
 	public partial class Facs : Form
 	{
-		private List<FacViewModel> faculties;
+		private List<FacViewModel>? faculties;
 
 		public Facs()
 		{
