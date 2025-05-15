@@ -21,6 +21,8 @@ namespace AdminApp
 			InitializeComponent();
 			this.worker = worker;
 			txtName.Text = worker.Name;
+			txtPost.Text = worker.Post;
+			txtRank.Text = worker.Rank;
 		}
 
 		private async void btnSave_Click(object sender, EventArgs e)
@@ -28,7 +30,9 @@ namespace AdminApp
 			await APIClient.PutRequest("api/workers", new WorkerBindingModel
 			{
 				Id = worker.Id,
-				Name = txtName.Text.Trim()
+				Name = txtName.Text.Trim(),
+				Post = txtPost.Text.Trim(),
+				Rank = txtRank.Text.Trim(),
 			});
 
 			this.Close();

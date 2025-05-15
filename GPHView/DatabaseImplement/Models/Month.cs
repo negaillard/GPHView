@@ -20,9 +20,9 @@ namespace DatabaseImplement.Models
 		[Required]
 		public int HoursNum { get; private set; }
 		[Required]
-		public int SalaryPerMonth { get; private set; }
+		public double SalaryPerMonth { get; private set; }
 		[Required]
-		public int SalaryPerHour { get; private set; }
+		public double SalaryPerHour { get; private set; }
 		[Required]
 		public int AktId {get; private set; }
 		public virtual Akt Akt { get; private set; } = new Akt();
