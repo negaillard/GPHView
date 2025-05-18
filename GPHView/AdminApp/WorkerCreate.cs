@@ -22,8 +22,8 @@ namespace AdminApp
 			var result = await APIClient.PostRequest<string>("api/workers", new WorkerBindingModel
 			{
 				Name = txtName.Text.Trim(),
-				Post = txtName.Text.Trim(),
-				Rank = txtName.Text.Trim(),
+				Post = txtPost.Text.Trim(),
+				Rank = txtRank.Text.Trim(),
 			});
 
 			MessageBox.Show(result);

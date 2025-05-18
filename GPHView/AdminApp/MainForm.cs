@@ -45,7 +45,10 @@ namespace AdminApp
 
 		private void btnBuhs_Click(object sender, EventArgs e)
 		{
-
+			var buhForm = new Buhs();
+			buhForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+			buhForm.Show();
+			this.Hide();
 		}
 	}
 }
