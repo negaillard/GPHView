@@ -1,4 +1,5 @@
-﻿using Contracts.BindingModels;
+﻿using BusinessLogic;
+using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
@@ -55,6 +56,13 @@ namespace GPHRestAPI.Controllers
 				return BadRequest("Ошибка при удалении договора");
 
 			return Ok("Договор удалён");
+		}
+
+		[AuthorizeAdmin]
+		[HttpGet("search")]
+		public IActionResult Search([FromQuery] PageWorkerSearchModel model)
+		{
+			return Ok(_gphLogic.Search(model));
 		}
 	}
 }

@@ -22,5 +22,11 @@ namespace Contracts.SearchModels
 
 		public int? Id { get; set; }
 		public int? Hours { get; set; }
+
+		/// <summary>
+		/// Поиск по полному имени работника (фрагмент строки)
+		/// </summary>
+		public string? WorkerName { get; set; }
+		public string? SubjectName {  get; set; }
 	}
 }

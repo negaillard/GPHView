@@ -50,5 +50,13 @@ namespace AdminApp
 			buhForm.Show();
 			this.Hide();
 		}
+
+		private void btnGph_Click(object sender, EventArgs e)
+		{
+			var gphForm = new Gphs();
+			gphForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+			gphForm.Show();
+			this.Hide();
+		}
 	}
 }

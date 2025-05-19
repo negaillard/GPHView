@@ -81,6 +81,9 @@ namespace DatabaseImplement.Models
 			DateFinish = DateFinish,
 			SalaryPerHour = SalaryPerHour,
 			Status = Status,
+			WorkerName = Worker?.Name,
+			SubjectName = Subject?.Name,
+			GroupNames = GphGroups?.Select(gg => gg.Group?.Name ?? "").ToList() ?? new List<string>()
 		};
 	}
 }

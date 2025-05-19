@@ -32,11 +32,12 @@
 			btnWorkers = new Button();
 			btnLogout = new Button();
 			btnBuhs = new Button();
+			btnGph = new Button();
 			SuspendLayout();
 			// 
 			// btnFacs
 			// 
-			btnFacs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnFacs.Font = new Font("Segoe UI", 15F);
 			btnFacs.Location = new Point(12, 12);
 			btnFacs.Name = "btnFacs";
 			btnFacs.Size = new Size(378, 208);
@@ -47,7 +48,7 @@
 			// 
 			// btnWorkers
 			// 
-			btnWorkers.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnWorkers.Font = new Font("Segoe UI", 15F);
 			btnWorkers.Location = new Point(396, 12);
 			btnWorkers.Name = "btnWorkers";
 			btnWorkers.Size = new Size(392, 351);
@@ -58,7 +59,7 @@
 			// 
 			// btnLogout
 			// 
-			btnLogout.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnLogout.Font = new Font("Segoe UI", 15F);
 			btnLogout.Location = new Point(396, 369);
 			btnLogout.Name = "btnLogout";
 			btnLogout.Size = new Size(392, 58);
@@ -69,7 +70,7 @@
 			// 
 			// btnBuhs
 			// 
-			btnBuhs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnBuhs.Font = new Font("Segoe UI", 15F);
 			btnBuhs.Location = new Point(12, 226);
 			btnBuhs.Name = "btnBuhs";
 			btnBuhs.Size = new Size(378, 201);
@@ -78,11 +79,23 @@
 			btnBuhs.UseVisualStyleBackColor = true;
 			btnBuhs.Click += btnBuhs_Click;
 			// 
+			// btnGph
+			// 
+			btnGph.Font = new Font("Segoe UI", 15F);
+			btnGph.Location = new Point(794, 12);
+			btnGph.Name = "btnGph";
+			btnGph.Size = new Size(341, 415);
+			btnGph.TabIndex = 4;
+			btnGph.Text = "Договора ГПХ";
+			btnGph.UseVisualStyleBackColor = true;
+			btnGph.Click += btnGph_Click;
+			// 
 			// MainForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(800, 439);
+			ClientSize = new Size(1147, 439);
+			Controls.Add(btnGph);
 			Controls.Add(btnBuhs);
 			Controls.Add(btnLogout);
 			Controls.Add(btnWorkers);
@@ -98,5 +111,6 @@
 		private Button btnWorkers;
 		private Button btnLogout;
 		private Button btnBuhs;
+		private Button btnGph;
 	}
 }

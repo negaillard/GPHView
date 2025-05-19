@@ -2,6 +2,8 @@
 using Contracts.SearchModels;
 using Contracts.StorageContracts;
 using Contracts.ViewModels;
+using DatabaseImplement.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,34 +14,106 @@ namespace DatabaseImplement.Implements
 {
 	public class GphStorage : IGphStorage
 	{
-		public GphViewModel? Delete(GphBindingModel model)
+		public List<GphViewModel> GetFullList()
 		{
-			throw new NotImplementedException();
-		}
+			using var context = new GPHDatabase();
 
-		public GphViewModel? GetElement(GphSearchModel model)
-		{
-			throw new NotImplementedException();
+			return context.Gphs
+				.Include(x => x.Worker)
+				.Include(x => x.Subject)
+				.Include(x => x.GphGroups)
+					.ThenInclude(g => g.Group)
+				.ToList()
+				.Select(x => x.GetViewModel)
+				.ToList();
 		}
 
 		public List<GphViewModel> GetFilteredList(GphSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (model == null)
+				return new();
+
+			using var context = new GPHDatabase();
+
+			var query = context.Gphs
+				.Include(x => x.Worker)
+				.Include(x => x.Subject)
+				.Include(x => x.GphGroups)
+					.ThenInclude(g => g.Group)
+				.AsQueryable();
+
+			if (model.Id.HasValue)
+				query = query.Where(x => x.Id == model.Id);
+
+			if (!string.IsNullOrEmpty(model.WorkerName))
+				query = query.Where(x => x.Worker.Name.Contains(model.WorkerName));
+
+			if (!string.IsNullOrEmpty(model.SubjectName))
+				query = query.Where(x => x.Subject.Name.Contains(model.SubjectName));
+
+			if (model.Status.HasValue)
+				query = query.Where(x => x.Status == model.Status);
+
+			return query.ToList()
+				.Select(x => x.GetViewModel)
+				.ToList();
 		}
 
-		public List<GphViewModel> GetFullList()
+		public GphViewModel? GetElement(GphSearchModel model)
 		{
-			throw new NotImplementedException();
+			if (!model.Id.HasValue)
+				return null;
+
+			using var context = new GPHDatabase();
+
+			return context.Gphs
+				.Include(x => x.Worker)
+				.Include(x => x.Subject)
+				.Include(x => x.GphGroups)
+					.ThenInclude(g => g.Group)
+				.FirstOrDefault(x => x.Id == model.Id)
+				?.GetViewModel;
 		}
 
-		public GphViewModel? Insert(GphBindingModel model)
+		public GphViewModel Insert(GphBindingModel model)
 		{
-			throw new NotImplementedException();
+			var newGph = Gph.Create(model);
+			if (newGph == null)
+			{
+				return null;
+			}
+			using var context = new GPHDatabase();
+			context.Gphs.Add(newGph);
+			context.SaveChanges();
+			return newGph.GetViewModel;
 		}
 
-		public GphViewModel? Update(GphBindingModel model)
+		public GphViewModel Update(GphBindingModel model)
 		{
-			throw new NotImplementedException();
+			using var context = new GPHDatabase();
+
+			var gph = context.Gphs.FirstOrDefault(x => x.Id == model.Id);
+			if (gph == null)
+			{
+				return null;
+			}
+			gph.Update(model);
+			context.SaveChanges();
+			return gph.GetViewModel;
+		}
+
+		public GphViewModel Delete(GphBindingModel model)
+		{
+			using var context = new GPHDatabase();
+
+			var element = context.Gphs.FirstOrDefault(rec => rec.Id == model.Id);
+			if (element != null)
+			{
+				context.Gphs.Remove(element);
+				context.SaveChanges();
+				return element.GetViewModel;
+			}
+			return null;
 		}
 	}
 }

@@ -22,9 +22,15 @@ namespace Contracts.ViewModels
 		public bool Status { get; set;}
 
 		//public Dictionary<int, IGroupModel> GphGroups { get; set; } = new();
-
+		[DisplayName("Номер договора")]
 		public int Id {get; set;}
 		[DisplayName("Колво часов в договоре")]
 		public int Hours { get; set; }
+
+		public List<string> GroupNames { get; set; } = new();
+		public string WorkerName { get; set; } = string.Empty;
+		public string SubjectName { get; set; } = string.Empty;
+		public string GroupsDisplay => string.Join(", ", GroupNames);
+
 	}
 }
