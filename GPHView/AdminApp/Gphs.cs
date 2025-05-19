@@ -25,13 +25,20 @@ namespace AdminApp
 		}
 		private async void LoadData()
 		{
+			string searchText = txtSearch.Text.Trim();
+			bool? status = cbOnlyActive.Checked ? true : null;
+
 			var result = await APIClient.GetRequest<PaginatedResult<GphViewModel>>(
-				$"api/gph/search?query={_currentQuery}&page={_page}&pageSize={PageSize}");
-			if (result == null)
-				_totalPages = 0;
+				$"api/gph/search?" +
+				$"workerName={searchText}" +
+				$"&subjectName={searchText}" +
+				$"&status={(status.HasValue ? status.ToString() : "")}" +
+				$"&page={_page}" +
+				$"&pageSize={PageSize}");
+
+			dgvGphs.DataSource = result.Items;
 
 			_totalPages = result.TotalPages;
-			dgvGphs.DataSource = result.Items;
 			lblPageInfo.Text = $"Страница {_page} из {_totalPages}";
 			btnPrevPage.Enabled = _page > 1;
 			btnNextPage.Enabled = _page < _totalPages;
@@ -39,7 +46,6 @@ namespace AdminApp
 
 		private void btnSearch_Click(object sender, EventArgs e)
 		{
-			_currentQuery = txtSearch.Text.Trim();
 			_page = 1;
 			LoadData();
 		}
@@ -69,8 +75,8 @@ namespace AdminApp
 				var gph = dgvGphs.Rows[e.RowIndex].DataBoundItem as GphViewModel;
 				if (gph != null)
 				{
-					new GphEdit(gph).ShowDialog();
-					LoadData();
+					new GphViewForm(gph.Id).ShowDialog(); // просмотр конкретного договора
+					LoadData(); // на случай, если он обновился
 				}
 			}
 		}
@@ -81,5 +87,41 @@ namespace AdminApp
 			LoadData();
 		}
 
+		private void ConfigureGrid()
+		{
+			dgvGphs.AutoGenerateColumns = false;
+			dgvGphs.Columns.Clear();
+
+			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Id",
+				HeaderText = "Номер договора"
+			});
+			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Worker",
+				HeaderText = "Работник"
+			});
+			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Subject",
+				HeaderText = "Предмет"
+			});
+			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Groups",
+				HeaderText = "Группы"
+			});
+			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "DateStart",
+				HeaderText = "Начало"
+			});
+			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "DateFinish",
+				HeaderText = "Окончание"
+			});
+		}
 	}
 }

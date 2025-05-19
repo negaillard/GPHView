@@ -58,11 +58,27 @@ namespace GPHRestAPI.Controllers
 			return Ok("Договор удалён");
 		}
 
-		[AuthorizeAdmin]
+		
+
+
 		[HttpGet("search")]
-		public IActionResult Search([FromQuery] PageWorkerSearchModel model)
+		public IActionResult Search(
+			[FromQuery] int? id,
+			[FromQuery] string? workerFullName,
+			[FromQuery] string? subjectName,
+			[FromQuery] bool? status,
+			[FromQuery] int page = 1,
+			[FromQuery] int pageSize = 20)
 		{
-			return Ok(_gphLogic.Search(model));
+			var result = _gphLogic.Search(new GphSearchModel
+			{
+				Id = id,
+				WorkerName = workerFullName,
+				SubjectName = subjectName,
+				Status = status
+			}, page, pageSize);
+
+			return Ok(result);
 		}
 	}
 }

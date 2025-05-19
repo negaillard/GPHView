@@ -84,6 +84,14 @@ namespace DatabaseImplement.Implements
 			}
 			using var context = new GPHDatabase();
 			context.Gphs.Add(newGph);
+			foreach (var groupId in model.GroupIds)
+			{
+				context.GphGroups.Add(new GphGroup
+				{
+					GphId = newGph.Id,
+					GroupId = groupId
+				});
+			}
 			context.SaveChanges();
 			return newGph.GetViewModel;
 		}

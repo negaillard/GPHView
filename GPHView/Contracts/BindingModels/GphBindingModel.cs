@@ -26,5 +26,6 @@ namespace Contracts.BindingModels
 		public int Id {get; set; }
 
 		public int Hours { get; set; }
+		public List<int> GroupIds { get; set; } = new();
 	}
 }

@@ -31,17 +31,18 @@
 			txtSearch = new TextBox();
 			btnSearch = new Button();
 			dgvGphs = new DataGridView();
-			WorkerName = new DataGridViewTextBoxColumn();
+			GphId = new DataGridViewTextBoxColumn();
+			Worker = new DataGridViewTextBoxColumn();
 			Subject = new DataGridViewTextBoxColumn();
 			Groups = new DataGridViewTextBoxColumn();
 			DateStart = new DataGridViewTextBoxColumn();
 			DateFinish = new DataGridViewTextBoxColumn();
-			GphId = new DataGridViewTextBoxColumn();
 			btnPrevPage = new Button();
 			btnNextPage = new Button();
 			lblPageInfo = new Label();
 			btnCreate = new Button();
 			btnEdit = new Button();
+			cbOnlyActive = new CheckBox();
 			((System.ComponentModel.ISupportInitialize)dgvGphs).BeginInit();
 			SuspendLayout();
 			// 
@@ -54,7 +55,7 @@
 			// 
 			// btnSearch
 			// 
-			btnSearch.Location = new Point(450, 12);
+			btnSearch.Location = new Point(621, 12);
 			btnSearch.Name = "btnSearch";
 			btnSearch.Size = new Size(94, 29);
 			btnSearch.TabIndex = 1;
@@ -65,7 +66,7 @@
 			// dgvGphs
 			// 
 			dgvGphs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvGphs.Columns.AddRange(new DataGridViewColumn[] { GphId, WorkerName, Subject, Groups, DateStart, DateFinish });
+			dgvGphs.Columns.AddRange(new DataGridViewColumn[] { GphId, Worker, Subject, Groups, DateStart, DateFinish });
 			dgvGphs.Location = new Point(12, 70);
 			dgvGphs.Name = "dgvGphs";
 			dgvGphs.RowHeadersWidth = 51;
@@ -73,19 +74,19 @@
 			dgvGphs.TabIndex = 2;
 			dgvGphs.CellDoubleClick += dgvGphs_CellDoubleClick;
 			// 
-			// WorkerName
+			// GphId
 			// 
 			GphId.HeaderText = "Номер договора";
 			GphId.MinimumWidth = 6;
-			GphId.Name = "GphId";
+			GphId.Name = "Id";
 			GphId.Width = 125;
 			// 
 			// WorkerName
 			// 
-			WorkerName.HeaderText = "Работник";
-			WorkerName.MinimumWidth = 6;
-			WorkerName.Name = "WorkerName";
-			WorkerName.Width = 125;
+			Worker.HeaderText = "Работник";
+			Worker.MinimumWidth = 6;
+			Worker.Name = "WorkerName";
+			Worker.Width = 125;
 			// 
 			// Subject
 			// 
@@ -163,11 +164,22 @@
 			btnEdit.Text = "Изменить";
 			btnEdit.UseVisualStyleBackColor = true;
 			// 
+			// cbOnlyActive
+			// 
+			cbOnlyActive.AutoSize = true;
+			cbOnlyActive.Location = new Point(450, 14);
+			cbOnlyActive.Name = "cbOnlyActive";
+			cbOnlyActive.Size = new Size(150, 24);
+			cbOnlyActive.TabIndex = 8;
+			cbOnlyActive.Text = "Только активные";
+			cbOnlyActive.UseVisualStyleBackColor = true;
+			// 
 			// Gphs
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1136, 450);
+			Controls.Add(cbOnlyActive);
 			Controls.Add(btnEdit);
 			Controls.Add(btnCreate);
 			Controls.Add(lblPageInfo);
@@ -193,11 +205,12 @@
 		private Label lblPageInfo;
 		private Button btnCreate;
 		private Button btnEdit;
-		private DataGridViewTextBoxColumn WorkerName;
+		private DataGridViewTextBoxColumn Worker;
 		private DataGridViewTextBoxColumn Subject;
 		private DataGridViewTextBoxColumn Groups;
 		private DataGridViewTextBoxColumn DateStart;
 		private DataGridViewTextBoxColumn DateFinish;
 		private DataGridViewTextBoxColumn GphId;
+		private CheckBox cbOnlyActive;
 	}
 }

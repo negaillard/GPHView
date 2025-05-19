@@ -183,30 +183,23 @@ namespace BusinessLogic
 			//}
 		}
 
-		public PaginatedResult<GphViewModel> Search(PageWorkerSearchModel model)
+		public PaginatedResult<GphViewModel> Search(GphSearchModel model, int page, int pageSize)
 		{
-			var query = _gphStorage.GetFullList(); // получаем всех (или через IQueryable, если EF)
+			var all = _gphStorage.GetFilteredList(model);
 
-			if (!string.IsNullOrWhiteSpace(model.Query))
-			{
-				query = query.Where(w =>
-					w.Login.Contains(model.Query, StringComparison.OrdinalIgnoreCase)
-				).ToList();
-			}
+			int totalItems = all.Count;
+			int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
 
-			int total = query.Count;
-			int totalPages = (int)Math.Ceiling((double)total / model.PageSize);
-
-			var paged = query
-				.Skip((model.Page - 1) * model.PageSize)
-				.Take(model.PageSize)
+			var pageItems = all
+				.Skip((page - 1) * pageSize)
+				.Take(pageSize)
 				.ToList();
 
 			return new PaginatedResult<GphViewModel>
 			{
-				Items = paged,
-				TotalPages = totalPages,
-				Page = model.Page
+				Items = pageItems,
+				Page = page,
+				TotalPages = totalPages
 			};
 		}
 	}
