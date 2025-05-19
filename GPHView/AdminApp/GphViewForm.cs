@@ -1,8 +1,11 @@
-﻿using System;
+﻿using Contracts.BindingModels;
+using Contracts.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,9 +15,61 @@ namespace AdminApp
 {
 	public partial class GphViewForm : Form
 	{
-		public GphViewForm()
+		private readonly int _gphId;
+		public GphViewForm(int gphId)
 		{
 			InitializeComponent();
+			_gphId = gphId;
+		}
+
+		private async void GphViewForm_Load(object sender, EventArgs e)
+		{
+			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
+			if (gph == null)
+			{
+				MessageBox.Show("Договор не найден");
+				this.Close();
+				return;
+			}
+
+			// Заполняем всё
+
+			txtWorker.Text = gph.WorkerName;
+			txtSubject.Text = gph.SubjectName;
+			txtHours.Text = gph.Hours.ToString();
+			txtRate.Text = gph.SalaryPerHour.ToString("F2");
+			dtStart.Value = gph.DateStart;
+			dtFinish.Value = gph.DateFinish;
+			lbGroups.DataSource = gph.GroupNames;
+
+			// Группы
+			foreach (GroupViewModel item in clbGroups.Items)
+			{
+				if (gph.GroupNames.Contains(item.Name))
+					clbGroups.SetItemChecked(clbGroups.Items.IndexOf(item), true);
+			}
+
+			cbStatus.Checked = gph.Status;
+		}
+
+		private async void cbStatus_CheckedChanged(object sender, EventArgs e)
+		{
+			await APIClient.PutRequest<object>("api/gph", new GphBindingModel
+			{
+				Id = _gphId,
+				Status = cbStatus.Checked,
+			});
+
+			// Можно дать уведомление или просто молча принять
+			MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+
+		private void btnToAkts_Click(object sender, EventArgs e)
+		{
+			var aktForm = new AktForm(_gphId);
+			aktForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+			aktForm.Show();
+			this.Hide();
 		}
 	}
 }

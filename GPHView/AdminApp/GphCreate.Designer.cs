@@ -258,7 +258,7 @@
 			Controls.Add(label2);
 			Controls.Add(label1);
 			Name = "GphCreate";
-			Text = "GphCreate";
+			Text = "Создание договора";
 			Load += GphCreate_Load;
 			ResumeLayout(false);
 			PerformLayout();

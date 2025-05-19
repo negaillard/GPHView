@@ -75,18 +75,24 @@ namespace AdminApp
 				var gph = dgvGphs.Rows[e.RowIndex].DataBoundItem as GphViewModel;
 				if (gph != null)
 				{
-					new GphViewForm(gph.Id).ShowDialog(); // просмотр конкретного договора
-					LoadData(); // на случай, если он обновился
+					var gphViewForm = new GphViewForm(gph.Id);
+					gphViewForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+					gphViewForm.Show();
+					this.Hide();
+					LoadData();
 				}
 			}
 		}
 
 		private void btnCreate_Click(object sender, EventArgs e)
 		{
-			new GphCreate().ShowDialog();
+			var gphCreateForm = new GphCreate();
+			gphCreateForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
+			gphCreateForm.Show();
+			this.Hide();
 			LoadData();
 		}
-
+		// запасной метод
 		private void ConfigureGrid()
 		{
 			dgvGphs.AutoGenerateColumns = false;

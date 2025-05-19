@@ -30,7 +30,7 @@ namespace AdminApp
 
 			var workers = await APIClient.GetRequest<List<WorkerViewModel>>("api/worker");
 			cbWorker.DataSource = workers;
-			cbWorker.DisplayMember = "FullName";
+			cbWorker.DisplayMember = "Name";
 			cbWorker.ValueMember = "Id";
 			cbWorker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
 			cbWorker.AutoCompleteSource = AutoCompleteSource.CustomSource;
