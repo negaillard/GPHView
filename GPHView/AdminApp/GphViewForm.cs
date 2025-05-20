@@ -31,9 +31,14 @@ namespace AdminApp
 				this.Close();
 				return;
 			}
-
+			var subject = await APIClient.GetRequest<SubjectViewModel>($"api/subject/{gph.SubjectId}");
+			var nap = await APIClient.GetRequest<NapViewModel>($"api/nap/{subject.NapId}");
+			var kaf = await APIClient.GetRequest<KafViewModel>($"api/kaf/{nap.KafId}");
+			var fac = await APIClient.GetRequest<FacViewModel>($"api/fac/{kaf.FacId}");
 			// Заполняем всё
-
+			txtFac.Text = fac.Name;
+			txtKaf.Text = kaf.Name;	
+			txtNap.Text = nap.Name;
 			txtWorker.Text = gph.WorkerName;
 			txtSubject.Text = gph.SubjectName;
 			txtHours.Text = gph.Hours.ToString();
