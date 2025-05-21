@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using static Azure.Core.HttpHeader;
 
 namespace DatabaseImplement.Models
 {
@@ -54,6 +55,7 @@ namespace DatabaseImplement.Models
 		{
 			Id = Id,
 			GphId = GphId,
+			Months = Months.Select(m => m.GetViewModel).ToList()
 		};
 	}
 }

@@ -16,13 +16,13 @@ namespace DatabaseImplement.Models
 	{
 		public int Id {  get; private set; }
 		[Required]
-		public int Number { get; private set; }
+		public DateTime dateStart { get; private set; }
+		[Required]
+		public DateTime dateFinish { get; private set; }
 		[Required]
 		public int HoursNum { get; private set; }
 		[Required]
 		public double SalaryPerMonth { get; private set; }
-		[Required]
-		public double SalaryPerHour { get; private set; }
 		[Required]
 		public int AktId {get; private set; }
 		public virtual Akt Akt { get; private set; } = new Akt();
@@ -36,9 +36,7 @@ namespace DatabaseImplement.Models
 			return new Month()
 			{
 				Id = model.Id,
-				Number = model.Number,
 				HoursNum = model.HoursNum,
-				SalaryPerHour = model.SalaryPerHour,
 				SalaryPerMonth = model.SalaryPerMonth,
 				AktId = model.AktId
 			};
@@ -48,9 +46,7 @@ namespace DatabaseImplement.Models
 			return new Month
 			{
 				Id = model.Id,
-				Number = model.Number,
 				HoursNum = model.HoursNum,
-				SalaryPerHour = model.SalaryPerHour,
 				SalaryPerMonth = model.SalaryPerMonth,
 				AktId = model.AktId
 			};
@@ -62,16 +58,16 @@ namespace DatabaseImplement.Models
 				return;
 			}
 			HoursNum = model.HoursNum;
-			SalaryPerHour = model.SalaryPerHour;
 		}
 		public MonthViewModel GetViewModel => new()
 		{
 			Id = Id,
-			Number = Number,
 			HoursNum = HoursNum,
-			SalaryPerHour = SalaryPerHour,
 			SalaryPerMonth = SalaryPerMonth,
-			AktId = AktId
+			AktId = AktId,
+			dateStart = dateStart,
+			dateFinish = dateFinish,
 		};
+		
 	}
 }

@@ -15,7 +15,7 @@ namespace Contracts.StorageContracts
 		List<AktViewModel> GetFilteredList(AktSearchModel model);
 		AktViewModel? GetElement(AktSearchModel model);
 		AktViewModel? Insert(AktBindingModel model);
-		AktViewModel? Update(AktBindingModel model);
+		//AktViewModel? Update(AktBindingModel model);
 		AktViewModel? Delete(AktBindingModel model);
 	}
 }

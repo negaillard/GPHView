@@ -10,9 +10,7 @@ namespace Contracts.ViewModels
 	public class AktViewModel : IAktModel
 	{
 		public int GphId {  get; set; }
-
-		//public List<IMonthModel> Months { get; set; } = new();
-
 		public int Id {get; set; }
+		public List<MonthViewModel> Months { get; set; } = new();
 	}
 }

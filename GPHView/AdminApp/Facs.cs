@@ -13,7 +13,7 @@ namespace AdminApp
 {
 	public partial class Facs : Form
 	{
-		private List<FacViewModel>? faculties;
+		private List<FacViewModel>? facs;
 
 		public Facs()
 		{
@@ -23,8 +23,8 @@ namespace AdminApp
 
 		private async void LoadData()
 		{
-			faculties = await APIClient.GetRequest<List<FacViewModel>>("api/faculties");
-			lstFacs.DataSource = faculties;
+			facs = await APIClient.GetRequest<List<FacViewModel>>("api/facs");
+			lstFacs.DataSource = facs;
 			lstFacs.DisplayMember = "Name";
 		}
 
@@ -49,7 +49,7 @@ namespace AdminApp
 			var selected = lstFacs.SelectedItem as FacViewModel;
 			if (selected != null)
 			{
-				await APIClient.DeleteRequest($"api/faculties/{selected.Id}");
+				await APIClient.DeleteRequest($"api/facs/{selected.Id}");
 				LoadData();
 			}
 		}

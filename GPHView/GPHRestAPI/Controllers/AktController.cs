@@ -22,11 +22,18 @@ namespace GPHRestAPI.Controllers
 		{
 			return Ok(_aktLogic.ReadList(null));
 		}
-
+		
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var akt = _aktLogic.ReadElement(new AktSearchModel { Id = id });
+			return akt == null ? NotFound() : Ok(akt);
+		}
+
+		[HttpGet("byGph/{gphid}")]
+		public IActionResult GetByGph(int gphid)
+		{
+			var akt = _aktLogic.ReadElement(new AktSearchModel { GphId = gphid });
 			return akt == null ? NotFound() : Ok(akt);
 		}
 

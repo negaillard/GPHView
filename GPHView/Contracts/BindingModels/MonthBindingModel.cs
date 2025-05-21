@@ -9,13 +9,13 @@ namespace Contracts.BindingModels
 {
 	public class MonthBindingModel : IMonthModel
 	{
+		public DateTime dateStart { get; set; }
+
+		public DateTime dateFinish { get; set; }
+
 		public int HoursNum {  get; set; }
 
 		public double SalaryPerMonth {  get; set; }	
-
-		public double SalaryPerHour {get; set; }
-
-		public int Number {get; set; }
 
 		public int Id { get; set; }
 

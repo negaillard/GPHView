@@ -8,10 +8,10 @@ namespace DataModels
 {
 	public interface IMonthModel : IId
 	{
-		int Number { get; }
+		DateTime dateStart { get; }
+		DateTime dateFinish { get; }
 		int HoursNum { get; }
 		double SalaryPerMonth { get; }
-		double SalaryPerHour { get; }
 		int AktId { get; }
 	}
 }

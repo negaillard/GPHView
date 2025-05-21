@@ -14,7 +14,7 @@ namespace Contracts.BusinessLogicContracts
 		List<AktViewModel>? ReadList(AktSearchModel? model);
 		AktViewModel? ReadElement(AktSearchModel model);
 		bool Create(AktBindingModel model);
-		bool Update(AktBindingModel model);
+		//bool Update(AktBindingModel model);
 		bool Delete(AktBindingModel model);
 	}
 }

@@ -59,16 +59,16 @@ namespace BusinessLogic
 			}
 			return true;
 		}
-		public bool Update(AktBindingModel model)
-		{
-			CheckModel(model);
-			if (_aktStorage.Update(model) == null)
-			{
-				_logger.LogWarning("Update operation failed");
-				return false;
-			}
-			return true;
-		}
+		//public bool Update(AktBindingModel model)
+		//{
+		//	CheckModel(model);
+		//	if (_aktStorage.Update(model) == null)
+		//	{
+		//		_logger.LogWarning("Update operation failed");
+		//		return false;
+		//	}
+		//	return true;
+		//}
 		public bool Delete(AktBindingModel model)
 		{
 			CheckModel(model, false);
