@@ -95,42 +95,46 @@ namespace BusinessLogic
 
 			// 3. Генерация месяцев
 			DateTime currentStart = model.DateStart;
-			int monthNumber = 1;
+			int contractEndDay = model.DateFinish.Day;
 
+			// 1. Первый месяц
+			DateTime firstEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
+			if (firstEnd > model.DateFinish)
+				firstEnd = model.DateFinish;
+
+			_monthLogic.Create(new MonthBindingModel
+			{
+				AktId = akt.Id,
+				dateStart = currentStart,
+				dateFinish = firstEnd,
+				HoursNum = 0
+			});
+
+			currentStart = new DateTime(firstEnd.Year, firstEnd.Month, 21);
+			if (firstEnd.Day == 20)
+				currentStart = currentStart.AddDays(0); // уже 21-е
+
+			// 2. Все следующие месяцы
 			while (currentStart < model.DateFinish)
 			{
-				// Определяем конец месяца
-				DateTime currentEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
-				if (currentStart.Day > 20)
-				{
-					// Если старт позже 20-го, берём 20 след. месяца
-					currentEnd = new DateTime(currentStart.Year, currentStart.Month, 1).AddMonths(1).AddDays(19);
-				}
+				DateTime currentEnd = new DateTime(currentStart.Year, currentStart.Month, 20).AddMonths(1);
 
-				// Ограничим диапазон дат по дате окончания договора
 				if (currentEnd > model.DateFinish)
-				{
 					currentEnd = model.DateFinish;
-				}
 
-				// Создаём месяц
-				var month = new MonthBindingModel
+				_monthLogic.Create(new MonthBindingModel
 				{
-					Number = monthNumber,
-					HoursNum = 0,
-					SalaryPerHour = model.SalaryPerHour,
-					SalaryPerMonth = 0,
-					AktId = akt.Id
-				};
+					AktId = akt.Id,
+					dateStart = currentStart,
+					dateFinish = currentEnd,
+					HoursNum = 0
+				});
 
-				_monthLogic.Create(month);
-
-				monthNumber++;
-				currentStart = currentEnd.AddDays(1);
+				currentStart = currentEnd.AddDays(1); // следующий месяц стартует с 21
 			}
-
 			return true;
 		}
+
 		public bool Update(GphBindingModel model)
 		{
 			CheckModel(model);
