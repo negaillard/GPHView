@@ -19,7 +19,7 @@ namespace AdminApp
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			var result = await APIClient.PostRequest<string>("api/workers", new WorkerBindingModel
+			var result = await APIClient.PostRequest<string>("api/worker", new WorkerBindingModel
 			{
 				Name = txtName.Text.Trim(),
 				Post = txtPost.Text.Trim(),

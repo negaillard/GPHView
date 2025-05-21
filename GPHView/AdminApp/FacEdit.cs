@@ -26,7 +26,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/faculties", new FacBindingModel
+			await APIClient.PutRequest("api/fac", new FacBindingModel
 			{
 				Id = faculty.Id,
 				Name = txtName.Text.Trim()

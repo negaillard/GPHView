@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/kafs", new KafBindingModel
+			await APIClient.PutRequest("api/kaf", new KafBindingModel
 			{
 				Id = kaf.Id,
 				Name = txtName.Text.Trim()

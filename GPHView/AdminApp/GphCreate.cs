@@ -23,7 +23,7 @@ namespace AdminApp
 
 		private async void GphCreate_Load(object sender, EventArgs e)
 		{
-			var facs = await APIClient.GetRequest<List<FacViewModel>>("api/facs");
+			var facs = await APIClient.GetRequest<List<FacViewModel>>("api/fac");
 			cbFac.DataSource = facs;
 			cbFac.DisplayMember = "Name";
 			cbFac.ValueMember = "Id";

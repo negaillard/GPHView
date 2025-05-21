@@ -27,7 +27,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/workers", new WorkerBindingModel
+			await APIClient.PutRequest("api/worker", new WorkerBindingModel
 			{
 				Id = worker.Id,
 				Name = txtName.Text.Trim(),

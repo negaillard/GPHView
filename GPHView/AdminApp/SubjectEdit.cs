@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/subjects", new SubjectBindingModel
+			await APIClient.PutRequest("api/subject", new SubjectBindingModel
 			{
 				Id = subject.Id,
 				Name = txtName.Text.Trim()

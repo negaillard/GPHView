@@ -20,7 +20,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			var result = await APIClient.PostRequest<string>("api/buhs", new BuhBindingModel
+			var result = await APIClient.PostRequest<string>("api/buh", new BuhBindingModel
 			{
 				Login = txtLogin.Text.Trim(),
 				Password = txtPassword.Text.Trim(),

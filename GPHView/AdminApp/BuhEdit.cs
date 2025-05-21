@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/buhs", new BuhBindingModel
+			await APIClient.PutRequest("api/buh", new BuhBindingModel
 			{
 				Id = buh.Id,
 				Login = txtLogin.Text.Trim(),

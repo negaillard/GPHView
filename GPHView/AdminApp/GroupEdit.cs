@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/groups", new GroupBindingModel
+			await APIClient.PutRequest("api/group", new GroupBindingModel
 			{
 				Id = group.Id,
 				Name = txtName.Text.Trim()

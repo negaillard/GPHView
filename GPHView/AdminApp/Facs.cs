@@ -23,7 +23,7 @@ namespace AdminApp
 
 		private async void LoadData()
 		{
-			facs = await APIClient.GetRequest<List<FacViewModel>>("api/facs");
+			facs = await APIClient.GetRequest<List<FacViewModel>>("api/fac");
 			lstFacs.DataSource = facs;
 			lstFacs.DisplayMember = "Name";
 		}
@@ -49,7 +49,7 @@ namespace AdminApp
 			var selected = lstFacs.SelectedItem as FacViewModel;
 			if (selected != null)
 			{
-				await APIClient.DeleteRequest($"api/facs/{selected.Id}");
+				await APIClient.DeleteRequest($"api/fac/{selected.Id}");
 				LoadData();
 			}
 		}

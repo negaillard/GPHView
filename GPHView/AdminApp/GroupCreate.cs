@@ -23,7 +23,7 @@ namespace AdminApp
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			var result = await APIClient.PostRequest<string>("api/groups", new GroupBindingModel
+			var result = await APIClient.PostRequest<string>("api/group", new GroupBindingModel
 			{
 				Name = txtName.Text.Trim(),
 				NapId = _napId

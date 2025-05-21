@@ -23,7 +23,7 @@ namespace AdminApp
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			var result = await APIClient.PostRequest<string>("api/kafs", new KafBindingModel
+			var result = await APIClient.PostRequest<string>("api/kaf", new KafBindingModel
 			{
 				Name = txtName.Text.Trim(),
 				FacId = _facId,

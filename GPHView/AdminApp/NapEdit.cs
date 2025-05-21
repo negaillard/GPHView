@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/naps", new NapBindingModel
+			await APIClient.PutRequest("api/nap", new NapBindingModel
 			{
 				Id = nap.Id,
 				Name = txtName.Text.Trim()
