@@ -48,28 +48,22 @@ namespace BusinessLogic
 		public BuhViewModel? ReadElement(BuhSearchModel model)
 		{
 			if (model == null)
-			{
 				throw new ArgumentNullException(nameof(model));
-			}
+
 			_logger.LogInformation("ReadElement. Login:{Login}.Id:{ Id}", model.Login, model.Id);
 
-			var element = _buhStorage.GetElement(new BuhSearchModel
-			{
-				Login = model.Login,
-			});
+			if (!model.Id.HasValue && string.IsNullOrWhiteSpace(model.Login))
+				throw new ArgumentNullException(nameof(model));
 
-			if (element == null)
+			var buh = _buhStorage.GetElement(model);
+			if (buh == null)
 			{
 				_logger.LogWarning("ReadElement element not found");
 				return null;
 			}
-			if (!VerifyPassword(model.Password, element.Password))
-			{
-				return null;
-			}
-			element.Password = model.Password;
-			_logger.LogInformation("ReadElement find. Id:{Id}", element.Id);
-			return element;
+
+			_logger.LogInformation("ReadElement find. Id:{Id}", buh.Id);
+			return buh;
 		}
 
 		public List<BuhViewModel>? ReadList(BuhSearchModel? model)

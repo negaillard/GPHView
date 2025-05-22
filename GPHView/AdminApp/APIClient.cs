@@ -17,7 +17,7 @@ namespace AdminApp
 
 		static APIClient()
 		{
-			_client.BaseAddress = new Uri("http://localhost:5000/"); // 💡 заменить на твой адрес
+			_client.BaseAddress = new Uri("http://localhost:7135/"); // 💡 заменить на твой адрес
 			_client.DefaultRequestHeaders.Accept.Clear();
 			_client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 		}

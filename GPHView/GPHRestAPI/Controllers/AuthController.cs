@@ -14,10 +14,10 @@ namespace GPHRestAPI.Controllers
 		private readonly IAuthService _authService;
 		private readonly ISessionService _sessionService;
 
-		public AuthController(IAuthService authService, ISessionService sessionStorage)
+		public AuthController(IAuthService authService, ISessionService sessionService)
 		{
 			_authService = authService;
-			_sessionService = sessionStorage;
+			_sessionService = sessionService;
 		}
 
 		[HttpPost("login")]

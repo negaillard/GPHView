@@ -12,15 +12,15 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DatabaseImplement.Migrations
 {
     [DbContext(typeof(GPHDatabase))]
-    [Migration("20250507031015_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20250522064716_initcreate")]
+    partial class initcreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.16")
+                .HasAnnotation("ProductVersion", "8.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -203,14 +203,14 @@ namespace DatabaseImplement.Migrations
                     b.Property<int>("HoursNum")
                         .HasColumnType("int");
 
-                    b.Property<int>("Number")
-                        .HasColumnType("int");
+                    b.Property<double>("SalaryPerMonth")
+                        .HasColumnType("float");
 
-                    b.Property<int>("SalaryPerHour")
-                        .HasColumnType("int");
+                    b.Property<DateTime>("dateFinish")
+                        .HasColumnType("datetime2");
 
-                    b.Property<int>("SalaryPerMonth")
-                        .HasColumnType("int");
+                    b.Property<DateTime>("dateStart")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 

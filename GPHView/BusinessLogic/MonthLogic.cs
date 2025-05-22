@@ -59,9 +59,18 @@ namespace BusinessLogic
 			}
 			return true;
 		}
+
+
 		public bool Update(MonthBindingModel model)
 		{
-			CheckModel(model);
+			var now = DateTime.Now;
+
+			if (now < model.dateStart || now > new DateTime(model.dateFinish.Year, model.dateFinish.Month, 19, 23, 59, 59))
+			{
+				throw new Exception("Изменение часов возможно только с начала месяца по 19 число включительно.");
+			}
+
+			model.HoursNum = model.HoursNum;
 			if (_monthStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");

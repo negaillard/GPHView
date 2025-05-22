@@ -16,10 +16,10 @@ namespace BusinessLogic.Authorization
 		private readonly IBuhStorage _buhStorage;
 		private readonly ISessionService _sessionService;
 
-		public AuthService(IBuhStorage buhStorage, ISessionService sessionStorage)
+		public AuthService(IBuhStorage buhStorage, ISessionService sessionService)
 		{
 			_buhStorage = buhStorage;
-			_sessionService = sessionStorage;
+			_sessionService = sessionService;
 		}
 
 		public string? Login(string login, string password)

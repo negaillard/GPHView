@@ -17,7 +17,7 @@ namespace DatabaseImplement.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.16")
+                .HasAnnotation("ProductVersion", "8.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -200,14 +200,14 @@ namespace DatabaseImplement.Migrations
                     b.Property<int>("HoursNum")
                         .HasColumnType("int");
 
-                    b.Property<int>("Number")
-                        .HasColumnType("int");
+                    b.Property<double>("SalaryPerMonth")
+                        .HasColumnType("float");
 
-                    b.Property<int>("SalaryPerHour")
-                        .HasColumnType("int");
+                    b.Property<DateTime>("dateFinish")
+                        .HasColumnType("datetime2");
 
-                    b.Property<int>("SalaryPerMonth")
-                        .HasColumnType("int");
+                    b.Property<DateTime>("dateStart")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 

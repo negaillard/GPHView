@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DatabaseImplement.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class initcreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -216,10 +216,10 @@ namespace DatabaseImplement.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Number = table.Column<int>(type: "int", nullable: false),
+                    dateStart = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    dateFinish = table.Column<DateTime>(type: "datetime2", nullable: false),
                     HoursNum = table.Column<int>(type: "int", nullable: false),
-                    SalaryPerMonth = table.Column<int>(type: "int", nullable: false),
-                    SalaryPerHour = table.Column<int>(type: "int", nullable: false),
+                    SalaryPerMonth = table.Column<double>(type: "float", nullable: false),
                     AktId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>

@@ -46,14 +46,14 @@ namespace GPHRestAPI.Controllers
 			return Ok("Договор создан");
 		}
 
-		[HttpPut]
-		public IActionResult Update([FromBody] AktBindingModel model)
-		{
-			if (!_aktLogic.Update(model))
-				return BadRequest("Ошибка при обновлении договора");
+		//[HttpPut]
+		//public IActionResult Update([FromBody] AktBindingModel model)
+		//{
+		//	if (!_aktLogic.Update(model))
+		//		return BadRequest("Ошибка при обновлении договора");
 
-			return Ok("Договор обновлён");
-		}
+		//	return Ok("Договор обновлён");
+		//}
 
 		[HttpDelete("{id}")]
 		public IActionResult Delete(int id)
