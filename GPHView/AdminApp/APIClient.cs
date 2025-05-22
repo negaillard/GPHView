@@ -17,7 +17,7 @@ namespace AdminApp
 
 		static APIClient()
 		{
-			_client.BaseAddress = new Uri("http://localhost:7135/"); // 💡 заменить на твой адрес
+			_client.BaseAddress = new Uri("https://localhost:7135/"); // 💡 заменить на твой адрес
 			_client.DefaultRequestHeaders.Accept.Clear();
 			_client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 		}
@@ -79,6 +79,25 @@ namespace AdminApp
 			var result = await response.Content.ReadAsStringAsync();
 			if (!response.IsSuccessStatusCode)
 				throw new Exception(result);
+		}
+
+		public static async Task<T?> PostAnonymousRequest<T>(string requestUrl, object model)
+		{
+			// Без токена!
+			_client.DefaultRequestHeaders.Authorization = null;
+
+			var json = JsonConvert.SerializeObject(model);
+			var data = new StringContent(json, Encoding.UTF8, "application/json");
+			// где то тут ошибка
+			var response = await _client.PostAsync(requestUrl, data);
+			var result = await response.Content.ReadAsStringAsync();
+
+			if (response.IsSuccessStatusCode)
+			{
+				return JsonConvert.DeserializeObject<T>(result);
+			}
+
+			throw new Exception(result);
 		}
 	}
 }

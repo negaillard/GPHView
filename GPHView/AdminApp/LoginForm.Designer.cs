@@ -34,6 +34,7 @@
 			txtPassword = new TextBox();
 			btnLogin = new Button();
 			lblError = new Label();
+			label = new Label();
 			SuspendLayout();
 			// 
 			// label1
@@ -65,6 +66,7 @@
 			// 
 			txtPassword.Location = new Point(12, 96);
 			txtPassword.Name = "txtPassword";
+			txtPassword.PasswordChar = '*';
 			txtPassword.Size = new Size(237, 27);
 			txtPassword.TabIndex = 3;
 			// 
@@ -86,12 +88,22 @@
 			lblError.Size = new Size(50, 20);
 			lblError.TabIndex = 5;
 			lblError.Text = "label3";
+			lblError.Visible = false;
+			// 
+			// label
+			// 
+			label.AutoSize = true;
+			label.Location = new Point(468, 28);
+			label.Name = "label";
+			label.Size = new Size(0, 20);
+			label.TabIndex = 6;
 			// 
 			// LoginForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(386, 225);
+			ClientSize = new Size(1025, 225);
+			Controls.Add(label);
 			Controls.Add(lblError);
 			Controls.Add(btnLogin);
 			Controls.Add(txtPassword);
@@ -112,5 +124,6 @@
 		private TextBox txtPassword;
 		private Button btnLogin;
 		private Label lblError;
+		private Label label;
 	}
 }

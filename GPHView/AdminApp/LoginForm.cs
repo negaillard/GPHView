@@ -1,5 +1,7 @@
 
+using BusinessLogic;
 using BusinessLogic.Authorization;
+using Microsoft.Extensions.Logging;
 
 namespace AdminApp
 {
@@ -7,7 +9,7 @@ namespace AdminApp
 	{
 		public LoginForm()
 		{
-			InitializeComponent();
+			InitializeComponent();		
 		}
 
 		private async void btnLogin_Click(object sender, EventArgs e)
@@ -17,14 +19,18 @@ namespace AdminApp
 
 			try
 			{
-				var response = await APIClient.PostRequest<LoginResponse>("api/auth/login", new LoginRequest
+				var response = await APIClient.PostAnonymousRequest<LoginResponse>("api/auth/login", new LoginRequest
 				{
 					Login = login,
 					Password = password
 				});
-
+				if (response == null)
+				{
+					label.Text = "response is null";
+				}
 				if (response != null)
 				{
+
 					if (!response.Buh.isAdmin)
 					{
 						lblError.Text = "Доступ только для администратора.";
