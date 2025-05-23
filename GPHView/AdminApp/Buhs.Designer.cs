@@ -49,6 +49,8 @@
 			// btnSearch
 			// 
 			btnSearch.BackColor = Color.DodgerBlue;
+			btnSearch.FlatAppearance.BorderSize = 0;
+			btnSearch.FlatStyle = FlatStyle.Flat;
 			btnSearch.Font = new Font("Segoe UI", 12F);
 			btnSearch.ForeColor = Color.White;
 			btnSearch.Location = new Point(772, 20);
@@ -64,6 +66,7 @@
 			dgvBuhs.AllowUserToAddRows = false;
 			dgvBuhs.AllowUserToDeleteRows = false;
 			dgvBuhs.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+			dgvBuhs.BackgroundColor = SystemColors.Window;
 			dgvBuhs.ColumnHeadersHeight = 29;
 			dgvBuhs.Font = new Font("Segoe UI", 11F);
 			dgvBuhs.Location = new Point(20, 70);
@@ -77,7 +80,11 @@
 			// 
 			// btnPrevPage
 			// 
-			btnPrevPage.Font = new Font("Segoe UI", 12F);
+			btnPrevPage.BackColor = Color.DodgerBlue;
+			btnPrevPage.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+			btnPrevPage.ForeColor = Color.White;
+			btnPrevPage.FlatAppearance.BorderSize = 0;
+			btnPrevPage.FlatStyle = FlatStyle.Flat;
 			btnPrevPage.Location = new Point(20, 400);
 			btnPrevPage.Name = "btnPrevPage";
 			btnPrevPage.Size = new Size(371, 40);
@@ -88,7 +95,11 @@
 			// 
 			// btnNextPage
 			// 
-			btnNextPage.Font = new Font("Segoe UI", 12F);
+			btnNextPage.BackColor = Color.DodgerBlue;
+			btnNextPage.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+			btnNextPage.ForeColor = Color.White;
+			btnNextPage.FlatAppearance.BorderSize = 0;
+			btnNextPage.FlatStyle = FlatStyle.Flat;
 			btnNextPage.Location = new Point(397, 400);
 			btnNextPage.Name = "btnNextPage";
 			btnNextPage.Size = new Size(371, 40);
