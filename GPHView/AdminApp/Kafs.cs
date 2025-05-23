@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void LoadData()
 		{
-			_kafs = await APIClient.GetRequest<List<KafViewModel>>($"api/kaf?facId={_facId}");
+			_kafs = await APIClient.GetRequest<List<KafViewModel>>($"api/kaf/ByFacId/{_facId}");
 			lstKafs.DataSource = _kafs;
 			lstKafs.DisplayMember = "Name";
 		}
@@ -67,6 +67,11 @@ namespace AdminApp
 				napForm.Show();
 				this.Hide();
 			}
+		}
+
+		private void Kafs_Load(object sender, EventArgs e)
+		{
+			LoadData();
 		}
 	}
 }

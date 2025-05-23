@@ -20,7 +20,7 @@ namespace AdminApp
 		}
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			var result = await APIClient.PostRequest<string>("api/faculties", new FacBindingModel
+			var result = await APIClient.PostRequest<string>("api/fac", new FacBindingModel
 			{
 				Name = txtName.Text.Trim()
 			});

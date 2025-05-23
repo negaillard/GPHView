@@ -34,67 +34,87 @@
 			btnBuhs = new Button();
 			btnGph = new Button();
 			SuspendLayout();
+
+			Color primaryColor = Color.DodgerBlue;
+			Font buttonFont = new Font("Segoe UI", 14F, FontStyle.Bold);
+
 			// 
 			// btnFacs
 			// 
-			btnFacs.Font = new Font("Segoe UI", 15F);
-			btnFacs.Location = new Point(12, 12);
+			btnFacs.Font = buttonFont;
+			btnFacs.Location = new Point(20, 20);
 			btnFacs.Name = "btnFacs";
-			btnFacs.Size = new Size(378, 208);
-			btnFacs.TabIndex = 0;
+			btnFacs.Size = new Size(360, 180);
 			btnFacs.Text = "Факультеты";
-			btnFacs.UseVisualStyleBackColor = true;
+			btnFacs.FlatStyle = FlatStyle.Flat;
+			btnFacs.FlatAppearance.BorderSize = 0;
+			btnFacs.BackColor = primaryColor;
+			btnFacs.ForeColor = Color.White;
 			btnFacs.Click += btnFacs_Click;
+
 			// 
 			// btnWorkers
 			// 
-			btnWorkers.Font = new Font("Segoe UI", 15F);
-			btnWorkers.Location = new Point(396, 12);
+			btnWorkers.Font = buttonFont;
+			btnWorkers.Location = new Point(400, 20);
 			btnWorkers.Name = "btnWorkers";
-			btnWorkers.Size = new Size(392, 351);
-			btnWorkers.TabIndex = 1;
+			btnWorkers.Size = new Size(360, 300);
 			btnWorkers.Text = "Работники";
-			btnWorkers.UseVisualStyleBackColor = true;
+			btnWorkers.FlatStyle = FlatStyle.Flat;
+			btnWorkers.FlatAppearance.BorderSize = 0;
+			btnWorkers.BackColor = Color.MediumSeaGreen;
+			btnWorkers.ForeColor = Color.White;
 			btnWorkers.Click += btnWorkers_Click;
+
 			// 
 			// btnLogout
 			// 
-			btnLogout.Font = new Font("Segoe UI", 15F);
-			btnLogout.Location = new Point(396, 369);
+			btnLogout.Font = buttonFont;
+			btnLogout.Location = new Point(400, 330);
 			btnLogout.Name = "btnLogout";
-			btnLogout.Size = new Size(392, 58);
-			btnLogout.TabIndex = 2;
+			btnLogout.Size = new Size(360, 60);
 			btnLogout.Text = "Выйти";
-			btnLogout.UseVisualStyleBackColor = true;
+			btnLogout.FlatStyle = FlatStyle.Flat;
+			btnLogout.FlatAppearance.BorderSize = 0;
+			btnLogout.BackColor = Color.Firebrick;
+			btnLogout.ForeColor = Color.White;
 			btnLogout.Click += btnLogout_Click;
+
 			// 
 			// btnBuhs
 			// 
-			btnBuhs.Font = new Font("Segoe UI", 15F);
-			btnBuhs.Location = new Point(12, 226);
+			btnBuhs.Font = buttonFont;
+			btnBuhs.Location = new Point(20, 210);
 			btnBuhs.Name = "btnBuhs";
-			btnBuhs.Size = new Size(378, 201);
-			btnBuhs.TabIndex = 3;
+			btnBuhs.Size = new Size(360, 180);
 			btnBuhs.Text = "Бухгалтеры";
-			btnBuhs.UseVisualStyleBackColor = true;
+			btnBuhs.FlatStyle = FlatStyle.Flat;
+			btnBuhs.FlatAppearance.BorderSize = 0;
+			btnBuhs.BackColor = Color.SteelBlue;
+			btnBuhs.ForeColor = Color.White;
 			btnBuhs.Click += btnBuhs_Click;
+
 			// 
 			// btnGph
 			// 
-			btnGph.Font = new Font("Segoe UI", 15F);
-			btnGph.Location = new Point(794, 12);
+			btnGph.Font = buttonFont;
+			btnGph.Location = new Point(780, 20);
 			btnGph.Name = "btnGph";
-			btnGph.Size = new Size(341, 415);
-			btnGph.TabIndex = 4;
+			btnGph.Size = new Size(340, 370);
 			btnGph.Text = "Договора ГПХ";
-			btnGph.UseVisualStyleBackColor = true;
+			btnGph.FlatStyle = FlatStyle.Flat;
+			btnGph.FlatAppearance.BorderSize = 0;
+			btnGph.BackColor = Color.DarkSlateBlue;
+			btnGph.ForeColor = Color.White;
 			btnGph.Click += btnGph_Click;
+
 			// 
 			// MainForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(1147, 439);
+			ClientSize = new Size(1140, 420);
+			BackColor = Color.WhiteSmoke;
 			Controls.Add(btnGph);
 			Controls.Add(btnBuhs);
 			Controls.Add(btnLogout);
@@ -102,6 +122,9 @@
 			Controls.Add(btnFacs);
 			Name = "MainForm";
 			Text = "Главная форма";
+			StartPosition = FormStartPosition.CenterScreen;
+			FormBorderStyle = FormBorderStyle.FixedDialog;
+			MaximizeBox = false;
 			ResumeLayout(false);
 		}
 

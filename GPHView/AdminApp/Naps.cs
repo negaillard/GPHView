@@ -24,7 +24,7 @@ namespace AdminApp
 
 		private async void LoadData()
 		{
-			_naps = await APIClient.GetRequest<List<NapViewModel>>($"api/nap?napId={_kafId}");
+			_naps = await APIClient.GetRequest<List<NapViewModel>>($"api/nap/ByKafId/{_kafId}");
 			lstNaps.DataSource = _naps;
 			lstNaps.DisplayMember = "Name";
 		}
@@ -79,6 +79,11 @@ namespace AdminApp
 				groupForm.Show();
 				this.Hide();
 			}
+		}
+
+		private void Naps_Load(object sender, EventArgs e)
+		{
+			LoadData();
 		}
 	}
 }

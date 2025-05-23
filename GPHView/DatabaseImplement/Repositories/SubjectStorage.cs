@@ -42,10 +42,6 @@ namespace DatabaseImplement.Implements
 
 		public List<SubjectViewModel> GetFilteredList(SubjectSearchModel model)
 		{
-			if (string.IsNullOrEmpty(model.Name))
-			{
-				return new();
-			}
 			using var context = new GPHDatabase();
 			return context.Subjects
 			.Where(x => x.Name.Contains(model.Name))

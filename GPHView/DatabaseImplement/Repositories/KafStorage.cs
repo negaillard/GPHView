@@ -43,13 +43,9 @@ namespace DatabaseImplement.Implements
 
 		public List<KafViewModel> GetFilteredList(KafSearchModel model)
 		{
-			if (string.IsNullOrEmpty(model.Name))
-			{
-				return new();
-			}
 			using var context = new GPHDatabase();
 			return context.Kafs
-			.Where(x => x.Name.Contains(model.Name))
+
 			.Where(x => !model.FacId.HasValue || x.FacId == model.FacId)
 			.Select(x => x.GetViewModel)
 			.ToList();

@@ -43,10 +43,6 @@ namespace DatabaseImplement.Implements
 
 		public List<NapViewModel> GetFilteredList(NapSearchModel model)
 		{
-			if (string.IsNullOrEmpty(model.Name))
-			{
-				return new();
-			}
 			using var context = new GPHDatabase();
 			return context.Naps
 			.Where(x => x.Name.Contains(model.Name))

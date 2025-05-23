@@ -1,4 +1,5 @@
-﻿using Contracts.BindingModels;
+﻿using BusinessLogic;
+using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
@@ -28,6 +29,13 @@ namespace GPHRestAPI.Controllers
 		{
 			var subject = _subjectLogic.ReadElement(new SubjectSearchModel { Id = id });
 			return subject == null ? NotFound() : Ok(subject);
+		}
+
+		[HttpGet("ByNapId/{napid}")]
+		public IActionResult ByNapId(int napid)
+		{
+			var naps = _subjectLogic.ReadList(new SubjectSearchModel { NapId = napid });
+			return Ok(naps);
 		}
 
 		[HttpPost]

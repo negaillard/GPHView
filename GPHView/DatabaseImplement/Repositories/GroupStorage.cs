@@ -42,10 +42,6 @@ namespace DatabaseImplement.Implements
 
 		public List<GroupViewModel> GetFilteredList(GroupSearchModel model)
 		{
-			if (string.IsNullOrEmpty(model.Name))
-			{
-				return new();
-			}
 			using var context = new GPHDatabase();
 			return context.Groups
 			.Where(x => x.Name.Contains(model.Name))

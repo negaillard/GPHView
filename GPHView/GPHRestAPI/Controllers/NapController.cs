@@ -1,4 +1,5 @@
-﻿using Contracts.BindingModels;
+﻿using BusinessLogic;
+using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
@@ -10,31 +11,38 @@ namespace GPHRestAPI.Controllers
 	[ApiController]
 	public class NapController : ControllerBase
 	{
-		private readonly INapLogic _directionLogic;
+		private readonly INapLogic _napLogic;
 
 		public NapController(INapLogic directionLogic)
 		{
-			_directionLogic = directionLogic;
+			_napLogic = directionLogic;
 		}
 
 		[HttpGet]
 		public IActionResult GetAll()
 		{
-			return Ok(_directionLogic.ReadList(null));
+			return Ok(_napLogic.ReadList(null));
 		}
 
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
-			var dir = _directionLogic.ReadElement(new NapSearchModel { Id = id });
+			var dir = _napLogic.ReadElement(new NapSearchModel { Id = id });
 			return dir == null ? NotFound() : Ok(dir);
+		}
+
+		[HttpGet("ByKafId/{kafid}")]
+		public IActionResult ByKafId(int kafid)
+		{
+			var naps = _napLogic.ReadList(new NapSearchModel { KafId = kafid });
+			return Ok(naps);
 		}
 
 		[HttpPost]
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] NapBindingModel model)
 		{
-			if (!_directionLogic.Create(model))
+			if (!_napLogic.Create(model))
 				return BadRequest("Ошибка при создании направления");
 
 			return Ok("Направление создано");
@@ -44,7 +52,7 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] NapBindingModel model)
 		{
-			if (!_directionLogic.Update(model))
+			if (!_napLogic.Update(model))
 				return BadRequest("Ошибка при обновлении направления");
 
 			return Ok("Направление обновлено");
@@ -54,7 +62,7 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Delete(int id)
 		{
-			if (!_directionLogic.Delete(new NapBindingModel { Id = id }))
+			if (!_napLogic.Delete(new NapBindingModel { Id = id }))
 				return BadRequest("Ошибка при удалении направления");
 
 			return Ok("Направление удалено");

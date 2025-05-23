@@ -38,7 +38,7 @@
 			// 
 			// lstNaps
 			// 
-			lstNaps.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			lstNaps.Font = new Font("Segoe UI", 15F);
 			lstNaps.FormattingEnabled = true;
 			lstNaps.ItemHeight = 35;
 			lstNaps.Location = new Point(12, 12);
@@ -48,7 +48,7 @@
 			// 
 			// btnCreate
 			// 
-			btnCreate.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnCreate.Font = new Font("Segoe UI", 15F);
 			btnCreate.Location = new Point(520, 12);
 			btnCreate.Name = "btnCreate";
 			btnCreate.Size = new Size(268, 64);
@@ -59,7 +59,7 @@
 			// 
 			// btnEdit
 			// 
-			btnEdit.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnEdit.Font = new Font("Segoe UI", 15F);
 			btnEdit.Location = new Point(520, 91);
 			btnEdit.Name = "btnEdit";
 			btnEdit.Size = new Size(268, 65);
@@ -70,7 +70,7 @@
 			// 
 			// btnDelete
 			// 
-			btnDelete.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnDelete.Font = new Font("Segoe UI", 15F);
 			btnDelete.Location = new Point(520, 174);
 			btnDelete.Name = "btnDelete";
 			btnDelete.Size = new Size(268, 66);
@@ -81,7 +81,7 @@
 			// 
 			// btnSubjects
 			// 
-			btnSubjects.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnSubjects.Font = new Font("Segoe UI", 15F);
 			btnSubjects.Location = new Point(520, 258);
 			btnSubjects.Name = "btnSubjects";
 			btnSubjects.Size = new Size(268, 66);
@@ -92,7 +92,7 @@
 			// 
 			// btnGroups
 			// 
-			btnGroups.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnGroups.Font = new Font("Segoe UI", 15F);
 			btnGroups.Location = new Point(520, 343);
 			btnGroups.Name = "btnGroups";
 			btnGroups.Size = new Size(268, 66);
@@ -114,6 +114,7 @@
 			Controls.Add(lstNaps);
 			Name = "Naps";
 			Text = "Направления";
+			Load += Naps_Load;
 			ResumeLayout(false);
 		}
 

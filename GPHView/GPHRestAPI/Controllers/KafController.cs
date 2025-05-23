@@ -32,6 +32,13 @@ namespace GPHRestAPI.Controllers
 			return kaf == null ? NotFound() : Ok(kaf);
 		}
 
+		[HttpGet("ByFacId/{facid}")]
+		public IActionResult ByFacId(int facid)
+		{
+			var kafs = _kafLogic.ReadList(new KafSearchModel { FacId = facid });
+			return Ok(kafs);
+		}
+
 		// 🔒 Только для админа
 		[HttpPost]
 		[AuthorizeAdmin]

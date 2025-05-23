@@ -34,66 +34,84 @@
 			btnDelete = new Button();
 			btnKafs = new Button();
 			SuspendLayout();
+
+			Font buttonFont = new Font("Segoe UI", 13F, FontStyle.Bold);
+			Color blue = Color.DodgerBlue;
+			Color green = Color.MediumSeaGreen;
+			Color red = Color.Firebrick;
+			Color purple = Color.MediumPurple;
+
 			// 
 			// lstFacs
 			// 
-			lstFacs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			lstFacs.Font = new Font("Segoe UI", 13F);
 			lstFacs.FormattingEnabled = true;
-			lstFacs.ItemHeight = 35;
-			lstFacs.Location = new Point(12, 12);
+			lstFacs.ItemHeight = 30;
+			lstFacs.Location = new Point(20, 20);
 			lstFacs.Name = "lstFacs";
-			lstFacs.Size = new Size(486, 424);
-			lstFacs.TabIndex = 0;
+			lstFacs.Size = new Size(460, 400);
+			lstFacs.BackColor = Color.WhiteSmoke;
+			lstFacs.ForeColor = Color.Black;
+
 			// 
 			// btnCreate
 			// 
-			btnCreate.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
-			btnCreate.Location = new Point(520, 12);
-			btnCreate.Name = "btnCreate";
-			btnCreate.Size = new Size(268, 64);
-			btnCreate.TabIndex = 1;
-			btnCreate.Text = "Создать ";
-			btnCreate.UseVisualStyleBackColor = true;
-			btnCreate.Click += btnCreate_Click;			
+			btnCreate.Font = buttonFont;
+			btnCreate.Location = new Point(500, 20);
+			btnCreate.Size = new Size(270, 55);
+			btnCreate.Text = "Создать";
+			btnCreate.FlatStyle = FlatStyle.Flat;
+			btnCreate.FlatAppearance.BorderSize = 0;
+			btnCreate.BackColor = blue;
+			btnCreate.ForeColor = Color.White;
+			btnCreate.Click += btnCreate_Click;
+
 			// 
 			// btnEdit
 			// 
-			btnEdit.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
-			btnEdit.Location = new Point(520, 91);
-			btnEdit.Name = "btnEdit";
-			btnEdit.Size = new Size(268, 65);
-			btnEdit.TabIndex = 2;
-			btnEdit.Text = "Изменить ";
-			btnEdit.UseVisualStyleBackColor = true;
+			btnEdit.Font = buttonFont;
+			btnEdit.Location = new Point(500, 90);
+			btnEdit.Size = new Size(270, 55);
+			btnEdit.Text = "Изменить";
+			btnEdit.FlatStyle = FlatStyle.Flat;
+			btnEdit.FlatAppearance.BorderSize = 0;
+			btnEdit.BackColor = green;
+			btnEdit.ForeColor = Color.White;
 			btnEdit.Click += btnEdit_Click;
+
 			// 
 			// btnDelete
 			// 
-			btnDelete.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
-			btnDelete.Location = new Point(520, 174);
-			btnDelete.Name = "btnDelete";
-			btnDelete.Size = new Size(268, 66);
-			btnDelete.TabIndex = 3;
+			btnDelete.Font = buttonFont;
+			btnDelete.Location = new Point(500, 160);
+			btnDelete.Size = new Size(270, 55);
 			btnDelete.Text = "Удалить";
-			btnDelete.UseVisualStyleBackColor = true;
+			btnDelete.FlatStyle = FlatStyle.Flat;
+			btnDelete.FlatAppearance.BorderSize = 0;
+			btnDelete.BackColor = red;
+			btnDelete.ForeColor = Color.White;
 			btnDelete.Click += btnDelete_Click;
+
 			// 
 			// btnKafs
 			// 
-			btnKafs.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
-			btnKafs.Location = new Point(520, 257);
-			btnKafs.Name = "btnKafs";
-			btnKafs.Size = new Size(268, 66);
-			btnKafs.TabIndex = 4;
+			btnKafs.Font = buttonFont;
+			btnKafs.Location = new Point(500, 230);
+			btnKafs.Size = new Size(270, 55);
 			btnKafs.Text = "Кафедры";
-			btnKafs.UseVisualStyleBackColor = true;
+			btnKafs.FlatStyle = FlatStyle.Flat;
+			btnKafs.FlatAppearance.BorderSize = 0;
+			btnKafs.BackColor = purple;
+			btnKafs.ForeColor = Color.White;
 			btnKafs.Click += btnKafs_Click;
+
 			// 
 			// Facs
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(800, 450);
+			BackColor = Color.WhiteSmoke;
 			Controls.Add(btnKafs);
 			Controls.Add(btnDelete);
 			Controls.Add(btnEdit);
@@ -101,6 +119,9 @@
 			Controls.Add(lstFacs);
 			Name = "Facs";
 			Text = "Факультеты";
+			StartPosition = FormStartPosition.CenterScreen;
+			FormBorderStyle = FormBorderStyle.FixedDialog;
+			MaximizeBox = false;
 			ResumeLayout(false);
 		}
 

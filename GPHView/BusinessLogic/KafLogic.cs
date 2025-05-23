@@ -104,7 +104,7 @@ namespace BusinessLogic
 
 			if (element != null && element.Id != model.Id)
 			{
-				throw new InvalidOperationException("Такой кафедра на факультете уже есть");
+				throw new InvalidOperationException("Такая кафедра на факультете уже есть");
 			}
 		}
 	}
