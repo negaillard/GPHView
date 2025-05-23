@@ -16,15 +16,15 @@ namespace AdminApp
 		private readonly int _napId;
 		private List<GroupViewModel> _groups = new();
 
-		public Groups(int facId)
+		public Groups(int napId)
 		{
-			_napId = facId;
+			_napId = napId;
 			InitializeComponent();
 		}
 
 		private async void LoadData()
 		{
-			_groups = await APIClient.GetRequest<List<GroupViewModel>>($"api/group?napId={_napId}");
+			_groups = await APIClient.GetRequest<List<GroupViewModel>>($"api/group/ByNapId/{_napId}");
 			lstGroups.DataSource = _groups;
 			lstGroups.DisplayMember = "Name";
 		}
@@ -55,6 +55,11 @@ namespace AdminApp
 				await APIClient.DeleteRequest($"api/group/{selected.Id}");
 				LoadData();
 			}
+		}
+
+		private void Groups_Load(object sender, EventArgs e)
+		{
+			LoadData();
 		}
 	}
 }

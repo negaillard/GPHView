@@ -34,8 +34,8 @@ namespace GPHRestAPI.Controllers
 		[HttpGet("ByNapId/{napid}")]
 		public IActionResult ByNapId(int napid)
 		{
-			var naps = _groupLogic.ReadList(new GroupSearchModel { NapId = napid });
-			return Ok(naps);
+			var groups = _groupLogic.ReadList(new GroupSearchModel { NapId = napid });
+			return Ok(groups);
 		}
 
 		[HttpPost]

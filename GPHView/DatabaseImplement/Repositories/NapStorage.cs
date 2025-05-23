@@ -45,7 +45,6 @@ namespace DatabaseImplement.Implements
 		{
 			using var context = new GPHDatabase();
 			return context.Naps
-			.Where(x => x.Name.Contains(model.Name))
 			.Where(x => !model.KafId.HasValue || x.KafId == model.KafId)
 			.Select(x => x.GetViewModel)
 			.ToList();

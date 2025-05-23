@@ -36,9 +36,6 @@
 			lblPageInfo = new Label();
 			btnCreate = new Button();
 			btnEdit = new Button();
-			WorkerName = new DataGridViewTextBoxColumn();
-			Post = new DataGridViewTextBoxColumn();
-			Rank = new DataGridViewTextBoxColumn();
 			((System.ComponentModel.ISupportInitialize)dgvWorkers).BeginInit();
 			SuspendLayout();
 			// 
@@ -62,12 +59,10 @@
 			// dgvWorkers
 			// 
 			dgvWorkers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvWorkers.Columns.AddRange(new DataGridViewColumn[] { WorkerName, Post, Rank });
 			dgvWorkers.Location = new Point(12, 70);
 			dgvWorkers.Name = "dgvWorkers";
 			dgvWorkers.RowHeadersWidth = 51;
-			dgvWorkers.RowTemplate.Height = 29;
-			dgvWorkers.Size = new Size(532, 338);
+			dgvWorkers.Size = new Size(753, 338);
 			dgvWorkers.TabIndex = 2;
 			dgvWorkers.CellDoubleClick += dgvWorkers_CellDoubleClick;
 			// 
@@ -83,7 +78,7 @@
 			// 
 			// btnNextPage
 			// 
-			btnNextPage.Location = new Point(281, 412);
+			btnNextPage.Location = new Point(502, 414);
 			btnNextPage.Name = "btnNextPage";
 			btnNextPage.Size = new Size(263, 29);
 			btnNextPage.TabIndex = 4;
@@ -102,49 +97,34 @@
 			// 
 			// btnCreate
 			// 
-			btnCreate.Location = new Point(550, 70);
+			btnCreate.BackColor = Color.DodgerBlue;
+			btnCreate.FlatAppearance.BorderSize = 0;
+			btnCreate.FlatStyle = FlatStyle.Flat;
+			btnCreate.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+			btnCreate.ForeColor = Color.White;
+			btnCreate.Location = new Point(771, 70);
 			btnCreate.Name = "btnCreate";
-			btnCreate.Size = new Size(238, 29);
-			btnCreate.TabIndex = 6;
+			btnCreate.Size = new Size(260, 55);
+			btnCreate.TabIndex = 1;
 			btnCreate.Text = "Создать";
-			btnCreate.UseVisualStyleBackColor = true;
+			btnCreate.UseVisualStyleBackColor = false;
 			btnCreate.Click += btnCreate_Click;
 			// 
 			// btnEdit
 			// 
-			btnEdit.Location = new Point(550, 105);
+			btnEdit.Font = new Font("Segoe UI", 12F);
+			btnEdit.Location = new Point(771, 131);
 			btnEdit.Name = "btnEdit";
-			btnEdit.Size = new Size(238, 29);
+			btnEdit.Size = new Size(266, 50);
 			btnEdit.TabIndex = 7;
 			btnEdit.Text = "Изменить";
 			btnEdit.UseVisualStyleBackColor = true;
-			// 
-			// WorkerName
-			// 
-			WorkerName.HeaderText = "ФИО";
-			WorkerName.MinimumWidth = 6;
-			WorkerName.Name = "Name";
-			WorkerName.Width = 125;
-			// 
-			// Post
-			// 
-			Post.HeaderText = "Должность";
-			Post.MinimumWidth = 6;
-			Post.Name = "Post";
-			Post.Width = 125;
-			// 
-			// Rank
-			// 
-			Rank.HeaderText = "Звание";
-			Rank.MinimumWidth = 6;
-			Rank.Name = "Rank";
-			Rank.Width = 125;
 			// 
 			// Workers
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(800, 450);
+			ClientSize = new Size(1049, 460);
 			Controls.Add(btnEdit);
 			Controls.Add(btnCreate);
 			Controls.Add(lblPageInfo);
@@ -153,6 +133,7 @@
 			Controls.Add(dgvWorkers);
 			Controls.Add(btnSearch);
 			Controls.Add(txtSearch);
+			Name = "Workers";
 			Text = "Работники";
 			((System.ComponentModel.ISupportInitialize)dgvWorkers).EndInit();
 			ResumeLayout(false);
@@ -169,8 +150,5 @@
 		private Label lblPageInfo;
 		private Button btnCreate;
 		private Button btnEdit;
-		private DataGridViewTextBoxColumn WorkerName;
-		private DataGridViewTextBoxColumn Post;
-		private DataGridViewTextBoxColumn Rank;
 	}
 }

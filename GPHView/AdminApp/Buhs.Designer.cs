@@ -35,113 +35,114 @@
 			btnNextPage = new Button();
 			lblPageInfo = new Label();
 			btnCreate = new Button();
-			btnEdit = new Button();
-			Login = new DataGridViewTextBoxColumn();
 			((System.ComponentModel.ISupportInitialize)dgvBuhs).BeginInit();
 			SuspendLayout();
 			// 
 			// txtSearch
 			// 
-			txtSearch.Location = new Point(12, 12);
+			txtSearch.Font = new Font("Segoe UI", 12F);
+			txtSearch.Location = new Point(20, 20);
 			txtSearch.Name = "txtSearch";
-			txtSearch.Size = new Size(432, 27);
+			txtSearch.Size = new Size(746, 34);
 			txtSearch.TabIndex = 0;
 			// 
 			// btnSearch
 			// 
-			btnSearch.Location = new Point(450, 12);
+			btnSearch.BackColor = Color.DodgerBlue;
+			btnSearch.Font = new Font("Segoe UI", 12F);
+			btnSearch.ForeColor = Color.White;
+			btnSearch.Location = new Point(772, 20);
 			btnSearch.Name = "btnSearch";
-			btnSearch.Size = new Size(94, 29);
+			btnSearch.Size = new Size(120, 34);
 			btnSearch.TabIndex = 1;
-			btnSearch.Text = "Поиск";
-			btnSearch.UseVisualStyleBackColor = true;
+			btnSearch.Text = "🔍";
+			btnSearch.UseVisualStyleBackColor = false;
 			btnSearch.Click += btnSearch_Click;
 			// 
-			// dgvWorkers
+			// dgvBuhs
 			// 
-			dgvBuhs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvBuhs.Columns.AddRange(new DataGridViewColumn[] { Login });
-			dgvBuhs.Location = new Point(12, 70);
-			dgvBuhs.Name = "dgvWorkers";
+			dgvBuhs.AllowUserToAddRows = false;
+			dgvBuhs.AllowUserToDeleteRows = false;
+			dgvBuhs.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+			dgvBuhs.ColumnHeadersHeight = 29;
+			dgvBuhs.Font = new Font("Segoe UI", 11F);
+			dgvBuhs.Location = new Point(20, 70);
+			dgvBuhs.Name = "dgvBuhs";
+			dgvBuhs.ReadOnly = true;
 			dgvBuhs.RowHeadersWidth = 51;
-			dgvBuhs.RowTemplate.Height = 29;
-			dgvBuhs.Size = new Size(532, 338);
-			dgvBuhs.TabIndex = 2;
+			dgvBuhs.RowTemplate.Height = 30;
+			dgvBuhs.Size = new Size(746, 320);
+			dgvBuhs.TabIndex = 3;
 			dgvBuhs.CellDoubleClick += dgvBuhs_CellDoubleClick;
 			// 
 			// btnPrevPage
 			// 
-			btnPrevPage.Location = new Point(12, 412);
+			btnPrevPage.Font = new Font("Segoe UI", 12F);
+			btnPrevPage.Location = new Point(20, 400);
 			btnPrevPage.Name = "btnPrevPage";
-			btnPrevPage.Size = new Size(263, 29);
-			btnPrevPage.TabIndex = 3;
-			btnPrevPage.Text = "<--";
+			btnPrevPage.Size = new Size(371, 40);
+			btnPrevPage.TabIndex = 6;
+			btnPrevPage.Text = "<-- Назад";
 			btnPrevPage.UseVisualStyleBackColor = true;
 			btnPrevPage.Click += btnPrevPage_Click;
 			// 
 			// btnNextPage
 			// 
-			btnNextPage.Location = new Point(281, 412);
+			btnNextPage.Font = new Font("Segoe UI", 12F);
+			btnNextPage.Location = new Point(397, 400);
 			btnNextPage.Name = "btnNextPage";
-			btnNextPage.Size = new Size(263, 29);
-			btnNextPage.TabIndex = 4;
-			btnNextPage.Text = "-->";
+			btnNextPage.Size = new Size(371, 40);
+			btnNextPage.TabIndex = 7;
+			btnNextPage.Text = "Вперёд -->";
 			btnNextPage.UseVisualStyleBackColor = true;
 			btnNextPage.Click += btnNextPage_Click;
 			// 
 			// lblPageInfo
 			// 
 			lblPageInfo.AutoSize = true;
-			lblPageInfo.Location = new Point(12, 42);
+			lblPageInfo.Font = new Font("Segoe UI", 10F);
+			lblPageInfo.Location = new Point(898, 31);
 			lblPageInfo.Name = "lblPageInfo";
-			lblPageInfo.Size = new Size(50, 20);
-			lblPageInfo.TabIndex = 5;
-			lblPageInfo.Text = "label1";
+			lblPageInfo.Size = new Size(100, 23);
+			lblPageInfo.TabIndex = 2;
+			lblPageInfo.Text = "Страница 1";
 			// 
 			// btnCreate
 			// 
-			btnCreate.Location = new Point(550, 70);
+			btnCreate.BackColor = Color.DodgerBlue;
+			btnCreate.FlatAppearance.BorderSize = 0;
+			btnCreate.FlatStyle = FlatStyle.Flat;
+			btnCreate.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+			btnCreate.ForeColor = Color.White;
+			btnCreate.Location = new Point(771, 70);
 			btnCreate.Name = "btnCreate";
-			btnCreate.Size = new Size(238, 29);
-			btnCreate.TabIndex = 6;
+			btnCreate.Size = new Size(266, 55);
+			btnCreate.TabIndex = 1;
 			btnCreate.Text = "Создать";
-			btnCreate.UseVisualStyleBackColor = true;
+			btnCreate.UseVisualStyleBackColor = false;
 			btnCreate.Click += btnCreate_Click;
 			// 
-			// btnEdit
-			// 
-			btnEdit.Location = new Point(550, 105);
-			btnEdit.Name = "btnEdit";
-			btnEdit.Size = new Size(238, 29);
-			btnEdit.TabIndex = 7;
-			btnEdit.Text = "Изменить";
-			btnEdit.UseVisualStyleBackColor = true;
-			// 
-			// WorkerName
-			// 
-			Login.HeaderText = "Логин";
-			Login.MinimumWidth = 6;
-			Login.Name = "Login";
-			Login.Width = 125;
-			// 
-			// Workers
+			// Buhs
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(800, 450);
-			Controls.Add(btnEdit);
-			Controls.Add(btnCreate);
-			Controls.Add(lblPageInfo);
+			BackColor = Color.WhiteSmoke;
+			ClientSize = new Size(1050, 460);
 			Controls.Add(btnNextPage);
 			Controls.Add(btnPrevPage);
+			Controls.Add(btnCreate);
 			Controls.Add(dgvBuhs);
+			Controls.Add(lblPageInfo);
 			Controls.Add(btnSearch);
 			Controls.Add(txtSearch);
+			Name = "Buhs";
+			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Бухгалтеры";
 			((System.ComponentModel.ISupportInitialize)dgvBuhs).EndInit();
 			ResumeLayout(false);
 			PerformLayout();
 		}
+
 
 		#endregion
 
@@ -153,6 +154,5 @@
 		private Label lblPageInfo;
 		private Button btnCreate;
 		private Button btnEdit;
-		private DataGridViewTextBoxColumn Login;
 	}
 }

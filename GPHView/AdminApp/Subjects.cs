@@ -16,15 +16,15 @@ namespace AdminApp
 		private readonly int _napId;
 		private List<SubjectViewModel> _subjects = new();
 
-		public Subjects(int facId)
+		public Subjects(int napId)
 		{
-			_napId = facId;
+			_napId = napId;
 			InitializeComponent();
 		}
 
 		private async void LoadData()
 		{
-			_subjects = await APIClient.GetRequest<List<SubjectViewModel>>($"api/subject?napId={_napId}");
+			_subjects = await APIClient.GetRequest<List<SubjectViewModel>>($"api/subject/ByNapId/{_napId}");
 			lstSubjects.DataSource = _subjects;
 			lstSubjects.DisplayMember = "Name";
 		}
@@ -55,6 +55,11 @@ namespace AdminApp
 				await APIClient.DeleteRequest($"api/subject/{selected.Id}");
 				LoadData();
 			}
+		}
+
+		private void Subjects_Load(object sender, EventArgs e)
+		{
+			LoadData();
 		}
 	}
 }
