@@ -127,6 +127,8 @@ namespace AdminApp
 				MessageBox.Show("Введите корректные часы и ставку");
 				return;
 			}
+			var subjectId = (int?)cbSubject.SelectedValue;
+			
 
 			var model = new GphBindingModel
 			{
@@ -139,6 +141,8 @@ namespace AdminApp
 				Hours = hours,
 				Status = true
 			};
+
+
 
 			await APIClient.PostRequest<object>("api/gph", model);
 

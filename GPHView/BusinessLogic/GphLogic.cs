@@ -55,7 +55,7 @@ namespace BusinessLogic
 			_logger.LogInformation("ReadElement find. Id:{Id}", element.Id);
 			return element;
 		}
-		public bool Create(GphBindingModel model)
+		public bool CreateNew(GphBindingModel model)
 		{
 			CheckModel(model);
 			if (_gphStorage.Insert(model) == null)
@@ -65,7 +65,7 @@ namespace BusinessLogic
 			}
 			return true;
 		}
-		public bool CreateNew(GphBindingModel model)
+		public bool Create(GphBindingModel model)
 		{
 			CheckModel(model);
 

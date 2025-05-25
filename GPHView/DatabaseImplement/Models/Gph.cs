@@ -13,6 +13,7 @@ namespace DatabaseImplement.Models
 {
 	public class Gph : IGphModel
 	{
+		
 		public int Id { get; private set; }
 		[Required]
 		public int SubjectId { get; private set; }
@@ -42,7 +43,6 @@ namespace DatabaseImplement.Models
 			}
 			return new Gph()
 			{
-				Id = model.Id,
 				WorkerId = model.WorkerId,
 				SubjectId = model.SubjectId,
 				DateStart = model.DateStart,

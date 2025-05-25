@@ -1,3 +1,5 @@
+using System;
+
 namespace AdminApp
 {
 	internal static class Program

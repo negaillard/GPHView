@@ -34,6 +34,7 @@ namespace GPHRestAPI.Controllers
 		[HttpPost]
 		public IActionResult Create([FromBody] GphBindingModel model)
 		{
+			Console.WriteLine(model);
 			if (!_gphLogic.Create(model))
 				return BadRequest("Ошибка при создании договора");
 

@@ -12,10 +12,10 @@ namespace DatabaseImplement.Models
 		public int Id { get; set; }
 		[Required]
 		public int GphId { get; set; }
-		public virtual Gph Gph { get; set; } = new();
+		public virtual Gph Gph { get; set; } 
 		[Required]
 		public int GroupId { get; set; }
-		public virtual Group Group { get; set; } = new();
+		public virtual Group Group { get; set; } 
 		
 	}
 }

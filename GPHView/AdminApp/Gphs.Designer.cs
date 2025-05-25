@@ -35,6 +35,7 @@
 			btnNextPage = new Button();
 			lblPageInfo = new Label();
 			btnCreate = new Button();
+			cbOnlyActiveb = new CheckBox();
 			cbOnlyActive = new CheckBox();
 			((System.ComponentModel.ISupportInitialize)dgvGphs).BeginInit();
 			SuspendLayout();
@@ -135,14 +136,25 @@
 			btnCreate.UseVisualStyleBackColor = false;
 			btnCreate.Click += btnCreate_Click;
 			// 
+			// cbOnlyActiveb
+			// 
+			cbOnlyActiveb.AutoSize = true;
+			cbOnlyActiveb.Font = new Font("Segoe UI", 12F);
+			cbOnlyActiveb.Location = new Point(100, 100);
+			cbOnlyActiveb.Name = "cbOnlyActiveb";
+			cbOnlyActiveb.Size = new Size(191, 32);
+			cbOnlyActiveb.TabIndex = 1;
+			cbOnlyActiveb.Text = "Только активные";
+			cbOnlyActiveb.UseVisualStyleBackColor = true;
+			// 
 			// cbOnlyActive
 			// 
 			cbOnlyActive.AutoSize = true;
 			cbOnlyActive.Font = new Font("Segoe UI", 12F);
-			cbOnlyActive.Location = new Point(100, 100);
+			cbOnlyActive.Location = new Point(20, 60);
 			cbOnlyActive.Name = "cbOnlyActive";
 			cbOnlyActive.Size = new Size(191, 32);
-			cbOnlyActive.TabIndex = 1;
+			cbOnlyActive.TabIndex = 8;
 			cbOnlyActive.Text = "Только активные";
 			cbOnlyActive.UseVisualStyleBackColor = true;
 			// 
@@ -151,6 +163,7 @@
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1049, 460);
+			Controls.Add(cbOnlyActive);
 			Controls.Add(btnCreate);
 			Controls.Add(lblPageInfo);
 			Controls.Add(btnNextPage);
@@ -175,6 +188,7 @@
 		private Button btnNextPage;
 		private Label lblPageInfo;
 		private Button btnCreate;
+		private CheckBox cbOnlyActiveb;
 		private CheckBox cbOnlyActive;
 	}
 }

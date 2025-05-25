@@ -6,6 +6,7 @@ using DatabaseImplement.Implements;
 using GPHRestAPI;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.OpenApi.Models;
+using System;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -74,6 +75,7 @@ builder.Services.AddSwaggerGen(options =>
 			Array.Empty<string>()
 		}
 	});
+
 });
 
 var app = builder.Build();

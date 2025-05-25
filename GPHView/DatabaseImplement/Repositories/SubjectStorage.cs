@@ -28,10 +28,6 @@ namespace DatabaseImplement.Implements
 
 		public SubjectViewModel? GetElement(SubjectSearchModel model)
 		{
-			if (string.IsNullOrEmpty(model.Name) && !model.Id.HasValue)
-			{
-				return null;
-			}
 			using var context = new GPHDatabase();
 			return context.Subjects
 			.FirstOrDefault(x =>

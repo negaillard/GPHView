@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace DatabaseImplement.Implements
 {
@@ -79,22 +80,28 @@ namespace DatabaseImplement.Implements
 		{
 			var newGph = Gph.Create(model);
 			if (newGph == null)
-			{
 				return null;
-			}
+
 			using var context = new GPHDatabase();
+
+			// 1. Добавляем Gph
 			context.Gphs.Add(newGph);
+			context.SaveChanges(); // ← здесь newGph.Id присвоится из БД
 			foreach (var groupId in model.GroupIds)
 			{
 				context.GphGroups.Add(new GphGroup
 				{
-					GphId = newGph.Id,
+					GphId = newGph.Id, // теперь уже настоящий ID
 					GroupId = groupId
 				});
+				context.SaveChanges();
 			}
-			context.SaveChanges();
+
+			context.SaveChanges(); // сохраняем GphGroups
+
 			return newGph.GetViewModel;
 		}
+
 
 		public GphViewModel Update(GphBindingModel model)
 		{
