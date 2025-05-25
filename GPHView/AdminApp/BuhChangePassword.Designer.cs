@@ -32,46 +32,58 @@
 			btnSave = new Button();
 			txtPassword = new TextBox();
 			SuspendLayout();
+
 			// 
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Font = new Font("Segoe UI", 15F);
+			label1.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			label1.Location = new Point(12, 26);
 			label1.Name = "label1";
-			label1.Size = new Size(279, 35);
+			label1.Size = new Size(289, 35);
 			label1.TabIndex = 0;
 			label1.Text = "Введите новый пароль";
+
 			// 
 			// btnSave
 			// 
-			btnSave.Font = new Font("Segoe UI", 15F);
+			btnSave.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			btnSave.Location = new Point(12, 172);
 			btnSave.Name = "btnSave";
-			btnSave.Size = new Size(268, 53);
+			btnSave.Size = new Size(280, 53);
 			btnSave.TabIndex = 1;
 			btnSave.Text = "Сохранить";
-			btnSave.UseVisualStyleBackColor = true;
+			btnSave.BackColor = Color.FromArgb(0, 120, 215);
+			btnSave.ForeColor = Color.White;
+			btnSave.FlatStyle = FlatStyle.Flat;
+			btnSave.FlatAppearance.BorderSize = 0;
+			btnSave.UseVisualStyleBackColor = false;
 			btnSave.Click += btnSave_Click;
+
 			// 
 			// txtPassword
 			// 
 			txtPassword.Font = new Font("Segoe UI", 15F);
 			txtPassword.Location = new Point(12, 94);
 			txtPassword.Name = "txtPassword";
-			txtPassword.Size = new Size(268, 41);
+			txtPassword.Size = new Size(280, 41);
 			txtPassword.TabIndex = 2;
+			txtPassword.UseSystemPasswordChar = true;
+
 			// 
 			// BuhChangePassword
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(800, 450);
+			ClientSize = new Size(310, 250);
 			Controls.Add(txtPassword);
 			Controls.Add(btnSave);
 			Controls.Add(label1);
 			Name = "BuhChangePassword";
-			Text = "BuhChangePassword";
+			Text = "Изменение пароля";
+			StartPosition = FormStartPosition.CenterScreen;
+			FormBorderStyle = FormBorderStyle.FixedDialog;
+			MaximizeBox = false;
 			ResumeLayout(false);
 			PerformLayout();
 		}

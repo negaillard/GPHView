@@ -113,7 +113,7 @@
 			// 
 			lblPageInfo.AutoSize = true;
 			lblPageInfo.Font = new Font("Segoe UI", 10F);
-			lblPageInfo.Location = new Point(898, 31);
+			lblPageInfo.Location = new Point(898, 28);
 			lblPageInfo.Name = "lblPageInfo";
 			lblPageInfo.Size = new Size(100, 23);
 			lblPageInfo.TabIndex = 2;
@@ -146,8 +146,8 @@
 			Controls.Add(dgvWorkers);
 			Controls.Add(btnSearch);
 			Controls.Add(txtSearch);
-			StartPosition = FormStartPosition.CenterScreen;
 			Name = "Workers";
+			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Работники";
 			((System.ComponentModel.ISupportInitialize)dgvWorkers).EndInit();
 			ResumeLayout(false);

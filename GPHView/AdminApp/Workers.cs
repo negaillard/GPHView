@@ -27,7 +27,7 @@ namespace AdminApp
 		{
 			var result = await APIClient.GetRequest<PaginatedResult<WorkerViewModel>>(
 				$"api/worker/search?query={_currentQuery}&page={_page}&pageSize={PageSize}");
-			if ( result == null )
+			if (result == null)
 				_totalPages = 0;
 
 			_totalPages = result.TotalPages;
@@ -80,5 +80,6 @@ namespace AdminApp
 			new WorkerCreate().ShowDialog();
 			LoadData();
 		}
+
 	}
 }

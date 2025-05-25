@@ -33,46 +33,59 @@
 			btnSave = new Button();
 			btnChangePassword = new Button();
 			SuspendLayout();
+
 			// 
 			// txtLogin
 			// 
 			txtLogin.Font = new Font("Segoe UI", 15F);
 			txtLogin.Location = new Point(27, 56);
 			txtLogin.Name = "txtLogin";
-			txtLogin.Size = new Size(290, 41);
+			txtLogin.Size = new Size(400, 41); // Немного длиннее
 			txtLogin.TabIndex = 0;
+
 			// 
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Font = new Font("Segoe UI", 15F);
+			label1.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			label1.Location = new Point(27, 18);
 			label1.Name = "label1";
 			label1.Size = new Size(86, 35);
 			label1.TabIndex = 1;
 			label1.Text = "Логин";
+
 			// 
 			// btnSave
 			// 
-			btnSave.Font = new Font("Segoe UI", 15F);
+			btnSave.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			btnSave.Location = new Point(27, 361);
 			btnSave.Name = "btnSave";
 			btnSave.Size = new Size(290, 57);
 			btnSave.TabIndex = 2;
 			btnSave.Text = "Сохранить";
-			btnSave.UseVisualStyleBackColor = true;
+			btnSave.BackColor = Color.FromArgb(0, 120, 215);
+			btnSave.ForeColor = Color.White;
+			btnSave.FlatStyle = FlatStyle.Flat;
+			btnSave.FlatAppearance.BorderSize = 0;
+			btnSave.UseVisualStyleBackColor = false;
 			btnSave.Click += btnSave_Click;
+
 			// 
 			// btnChangePassword
 			// 
-			btnChangePassword.Font = new Font("Segoe UI", 15F);
+			btnChangePassword.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			btnChangePassword.Location = new Point(27, 168);
 			btnChangePassword.Name = "btnChangePassword";
 			btnChangePassword.Size = new Size(290, 57);
 			btnChangePassword.TabIndex = 3;
 			btnChangePassword.Text = "Изменить пароль";
-			btnChangePassword.UseVisualStyleBackColor = true;
+			btnChangePassword.BackColor = Color.FromArgb(0, 120, 215);
+			btnChangePassword.ForeColor = Color.White;
+			btnChangePassword.FlatStyle = FlatStyle.Flat;
+			btnChangePassword.FlatAppearance.BorderSize = 0;
+			btnChangePassword.UseVisualStyleBackColor = false;
 			btnChangePassword.Click += btnChangePassword_Click;
+
 			// 
 			// BuhEdit
 			// 
@@ -83,8 +96,9 @@
 			Controls.Add(btnSave);
 			Controls.Add(label1);
 			Controls.Add(txtLogin);
+			StartPosition = FormStartPosition.CenterScreen;
 			Name = "BuhEdit";
-			Text = "Редактирование предмета";
+			Text = "Редактирование пользователя";
 			ResumeLayout(false);
 			PerformLayout();
 		}

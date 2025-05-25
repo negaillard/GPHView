@@ -36,45 +36,54 @@
 			txtRank = new TextBox();
 			label3 = new Label();
 			SuspendLayout();
+
 			// 
 			// txtName
 			// 
 			txtName.Font = new Font("Segoe UI", 15F);
 			txtName.Location = new Point(27, 56);
 			txtName.Name = "txtName";
-			txtName.Size = new Size(290, 41);
+			txtName.Size = new Size(500, 41); // Удлинённый
 			txtName.TabIndex = 0;
+
 			// 
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Font = new Font("Segoe UI", 15F);
+			label1.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			label1.Location = new Point(27, 18);
 			label1.Name = "label1";
 			label1.Size = new Size(71, 35);
 			label1.TabIndex = 1;
 			label1.Text = "ФИО";
+
 			// 
 			// btnSave
 			// 
-			btnSave.Font = new Font("Segoe UI", 15F);
+			btnSave.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			btnSave.Location = new Point(27, 361);
 			btnSave.Name = "btnSave";
 			btnSave.Size = new Size(290, 57);
 			btnSave.TabIndex = 2;
 			btnSave.Text = "Сохранить";
-			btnSave.UseVisualStyleBackColor = true;
+			btnSave.BackColor = Color.FromArgb(0, 120, 215); // Синий цвет
+			btnSave.ForeColor = Color.White;
+			btnSave.FlatStyle = FlatStyle.Flat;
+			btnSave.FlatAppearance.BorderSize = 0;
+			btnSave.UseVisualStyleBackColor = false;
 			btnSave.Click += btnSave_Click;
+
 			// 
 			// label2
 			// 
 			label2.AutoSize = true;
-			label2.Font = new Font("Segoe UI", 15F);
+			label2.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			label2.Location = new Point(27, 114);
 			label2.Name = "label2";
 			label2.Size = new Size(143, 35);
 			label2.TabIndex = 3;
 			label2.Text = "Должность";
+
 			// 
 			// txtPost
 			// 
@@ -83,6 +92,7 @@
 			txtPost.Name = "txtPost";
 			txtPost.Size = new Size(290, 41);
 			txtPost.TabIndex = 4;
+
 			// 
 			// txtRank
 			// 
@@ -91,16 +101,18 @@
 			txtRank.Name = "txtRank";
 			txtRank.Size = new Size(290, 41);
 			txtRank.TabIndex = 5;
+
 			// 
 			// label3
 			// 
 			label3.AutoSize = true;
-			label3.Font = new Font("Segoe UI", 15F);
+			label3.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
 			label3.Location = new Point(27, 215);
 			label3.Name = "label3";
 			label3.Size = new Size(97, 35);
 			label3.TabIndex = 6;
 			label3.Text = "Звание";
+
 			// 
 			// WorkerEdit
 			// 
@@ -114,8 +126,9 @@
 			Controls.Add(btnSave);
 			Controls.Add(label1);
 			Controls.Add(txtName);
+			StartPosition = FormStartPosition.CenterScreen;
 			Name = "WorkerEdit";
-			Text = "Редактирование предмета";
+			Text = "Редактирование сотрудника";
 			ResumeLayout(false);
 			PerformLayout();
 		}

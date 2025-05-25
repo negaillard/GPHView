@@ -25,6 +25,7 @@ namespace AdminApp
 		}
 		private async void LoadData()
 		{
+			ConfigureGrid();
 			string searchText = txtSearch.Text.Trim();
 			bool? status = cbOnlyActive.Checked ? true : null;
 

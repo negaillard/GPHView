@@ -102,6 +102,8 @@
 			cbWorker.Name = "cbWorker";
 			cbWorker.Size = new Size(151, 28);
 			cbWorker.TabIndex = 5;
+			cbWorker.DisplayMember = "Name";   // то, что пользователь видит
+			cbWorker.ValueMember = "Id";
 			cbWorker.TextChanged += cbWorker_TextChanged;
 			// 
 			// label5
@@ -194,6 +196,8 @@
 			cbFac.Name = "cbFac";
 			cbFac.Size = new Size(151, 28);
 			cbFac.TabIndex = 16;
+			cbFac.DisplayMember = "Name";   // то, что пользователь видит
+			cbFac.ValueMember = "Id";
 			cbFac.SelectedIndexChanged += cbFac_SelectedIndexChanged;
 			// 
 			// cbKaf
@@ -203,6 +207,8 @@
 			cbKaf.Name = "cbKaf";
 			cbKaf.Size = new Size(151, 28);
 			cbKaf.TabIndex = 17;
+			cbKaf.DisplayMember = "Name";   // то, что пользователь видит
+			cbKaf.ValueMember = "Id";
 			cbKaf.SelectedIndexChanged += cbKaf_SelectedIndexChanged;
 			// 
 			// cbNap
@@ -212,6 +218,8 @@
 			cbNap.Name = "cbNap";
 			cbNap.Size = new Size(151, 28);
 			cbNap.TabIndex = 18;
+			cbNap.DisplayMember = "Name";   // то, что пользователь видит
+			cbNap.ValueMember = "Id";
 			cbNap.SelectedIndexChanged += cbNap_SelectedIndexChanged;
 			// 
 			// label10
@@ -229,6 +237,8 @@
 			cbSubject.Location = new Point(714, 120);
 			cbSubject.Name = "cbSubject";
 			cbSubject.Size = new Size(151, 28);
+			cbSubject.DisplayMember = "Name";   // то, что пользователь видит
+			cbSubject.ValueMember = "Id";
 			cbSubject.TabIndex = 20;
 			// 
 			// GphCreate

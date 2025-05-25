@@ -23,10 +23,18 @@ namespace AdminApp
 
 		private async void GphCreate_Load(object sender, EventArgs e)
 		{
-			var facs = await APIClient.GetRequest<List<FacViewModel>>("api/fac");
-			cbFac.DataSource = facs;
-			cbFac.DisplayMember = "Name";
-			cbFac.ValueMember = "Id";
+			try
+			{
+				var facs = await APIClient.GetRequest<List<FacViewModel>>("api/fac");
+
+				cbFac.DataSource = facs;
+				cbFac.DisplayMember = "Name";
+				cbFac.ValueMember = "Id";
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"Ошибка при загрузке факультетов:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 
 			var workers = await APIClient.GetRequest<List<WorkerViewModel>>("api/worker");
 			cbWorker.DataSource = workers;
@@ -38,8 +46,19 @@ namespace AdminApp
 
 		private async void cbFac_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			var facId = (int)cbFac.SelectedValue;
-			var kafs = await APIClient.GetRequest<List<KafViewModel>>($"api/kaf?facId={facId}");
+			cbKaf.DataSource = null;
+			cbNap.DataSource = null;
+			clbGroups.DataSource = null;
+			cbSubject.DataSource = null;
+
+			if (cbFac.SelectedValue is not int facId)
+				return;
+
+			var kafs = await APIClient.GetRequest<List<KafViewModel>>($"api/kaf/byfacId/{facId}");
+
+			if (kafs.Count == 0)
+				return;
+
 			cbKaf.DataSource = kafs;
 			cbKaf.DisplayMember = "Name";
 			cbKaf.ValueMember = "Id";
@@ -47,8 +66,18 @@ namespace AdminApp
 
 		private async void cbKaf_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			var kafId = (int)cbKaf.SelectedValue;
-			var dirs = await APIClient.GetRequest<List<NapViewModel>>($"api/nap?kafId={kafId}");
+			cbNap.DataSource = null;
+			clbGroups.DataSource = null;
+			cbSubject.DataSource = null;
+
+			if (cbKaf.SelectedValue is not int kafId)
+				return;
+
+			var dirs = await APIClient.GetRequest<List<NapViewModel>>($"api/nap/bykafId/{kafId}");
+
+			if (dirs.Count == 0)
+				return;
+
 			cbNap.DataSource = dirs;
 			cbNap.DisplayMember = "Name";
 			cbNap.ValueMember = "Id";
@@ -56,17 +85,28 @@ namespace AdminApp
 
 		private async void cbNap_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			var napId = (int)cbNap.SelectedValue;
+			clbGroups.DataSource = null;
+			cbSubject.DataSource = null;
 
-			var groups = await APIClient.GetRequest<List<GroupViewModel>>($"api/group?napId={napId}");
-			clbGroups.DataSource = groups;
-			clbGroups.DisplayMember = "Name";
-			clbGroups.ValueMember = "Id";
+			if (cbNap.SelectedValue is not int napId)
+				return;
 
-			var subjects = await APIClient.GetRequest<List<SubjectViewModel>>($"api/group?napId= {napId}");
-			cbSubject.DataSource = subjects;
-			cbSubject.DisplayMember = "Name";
-			cbSubject.ValueMember = "Id";
+			var groups = await APIClient.GetRequest<List<GroupViewModel>>($"api/group/bynapId/{napId}");
+			var subjects = await APIClient.GetRequest<List<SubjectViewModel>>($"api/subject/bynapId/{napId}");
+
+			if (groups.Count > 0)
+			{
+				clbGroups.DataSource = groups;
+				clbGroups.DisplayMember = "Name";
+				clbGroups.ValueMember = "Id";
+			}
+
+			if (subjects.Count > 0)
+			{
+				cbSubject.DataSource = subjects;
+				cbSubject.DisplayMember = "Name";
+				cbSubject.ValueMember = "Id";
+			}
 		}
 
 		private async void btnSave_Click(object sender, EventArgs e)

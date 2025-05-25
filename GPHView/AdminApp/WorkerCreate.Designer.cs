@@ -31,91 +31,96 @@
 			txtName = new TextBox();
 			label1 = new Label();
 			btnSave = new Button();
+			label2 = new Label();
 			txtPost = new TextBox();
 			txtRank = new TextBox();
-			label2 = new Label();
-			label = new Label();
+			label3 = new Label();
 			SuspendLayout();
 			// 
 			// txtName
 			// 
 			txtName.Font = new Font("Segoe UI", 15F);
-			txtName.Location = new Point(27, 67);
+			txtName.Location = new Point(27, 56);
 			txtName.Name = "txtName";
-			txtName.Size = new Size(290, 41);
+			txtName.Size = new Size(500, 41);
 			txtName.TabIndex = 0;
 			// 
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Font = new Font("Segoe UI", 15F);
-			label1.Location = new Point(27, 20);
+			label1.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+			label1.Location = new Point(27, 18);
 			label1.Name = "label1";
-			label1.Size = new Size(71, 35);
+			label1.Size = new Size(75, 35);
 			label1.TabIndex = 1;
 			label1.Text = "ФИО";
 			// 
 			// btnSave
 			// 
-			btnSave.Font = new Font("Segoe UI", 15F);
-			btnSave.Location = new Point(27, 365);
+			btnSave.BackColor = Color.FromArgb(0, 120, 215);
+			btnSave.FlatAppearance.BorderSize = 0;
+			btnSave.FlatStyle = FlatStyle.Flat;
+			btnSave.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+			btnSave.ForeColor = Color.White;
+			btnSave.Location = new Point(27, 361);
 			btnSave.Name = "btnSave";
 			btnSave.Size = new Size(290, 57);
 			btnSave.TabIndex = 2;
 			btnSave.Text = "Сохранить";
-			btnSave.UseVisualStyleBackColor = true;
+			btnSave.UseVisualStyleBackColor = false;
 			btnSave.Click += btnSave_Click;
-			// 
-			// txtPost
-			// 
-			txtPost.Font = new Font("Segoe UI", 15F);
-			txtPost.Location = new Point(27, 172);
-			txtPost.Name = "txtPost";
-			txtPost.Size = new Size(290, 41);
-			txtPost.TabIndex = 3;
-			// 
-			// txtRank
-			// 
-			txtRank.Font = new Font("Segoe UI", 15F);
-			txtRank.Location = new Point(27, 276);
-			txtRank.Name = "txtRank";
-			txtRank.Size = new Size(290, 41);
-			txtRank.TabIndex = 4;
 			// 
 			// label2
 			// 
 			label2.AutoSize = true;
-			label2.Font = new Font("Segoe UI", 15F);
-			label2.Location = new Point(27, 124);
+			label2.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+			label2.Location = new Point(27, 114);
 			label2.Name = "label2";
-			label2.Size = new Size(143, 35);
-			label2.TabIndex = 5;
+			label2.Size = new Size(152, 35);
+			label2.TabIndex = 3;
 			label2.Text = "Должность";
 			// 
-			// label
+			// txtPost
 			// 
-			label.AutoSize = true;
-			label.Font = new Font("Segoe UI", 15F);
-			label.Location = new Point(27, 228);
-			label.Name = "label";
-			label.Size = new Size(97, 35);
-			label.TabIndex = 6;
-			label.Text = "Звание";
+			txtPost.Font = new Font("Segoe UI", 15F);
+			txtPost.Location = new Point(27, 152);
+			txtPost.Name = "txtPost";
+			txtPost.Size = new Size(290, 41);
+			txtPost.TabIndex = 4;
+			// 
+			// txtRank
+			// 
+			txtRank.Font = new Font("Segoe UI", 15F);
+			txtRank.Location = new Point(27, 253);
+			txtRank.Name = "txtRank";
+			txtRank.Size = new Size(290, 41);
+			txtRank.TabIndex = 5;
+			// 
+			// label3
+			// 
+			label3.AutoSize = true;
+			label3.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+			label3.Location = new Point(27, 215);
+			label3.Name = "label3";
+			label3.Size = new Size(101, 35);
+			label3.TabIndex = 6;
+			label3.Text = "Звание";
 			// 
 			// WorkerCreate
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(800, 450);
-			Controls.Add(label);
-			Controls.Add(label2);
+			Controls.Add(label3);
 			Controls.Add(txtRank);
 			Controls.Add(txtPost);
+			Controls.Add(label2);
 			Controls.Add(btnSave);
 			Controls.Add(label1);
 			Controls.Add(txtName);
+			StartPosition = FormStartPosition.CenterScreen;
 			Name = "WorkerCreate";
-			Text = "Создание работника";
+			Text = "Редактирование сотрудника";
 			ResumeLayout(false);
 			PerformLayout();
 		}
@@ -125,9 +130,9 @@
 		private TextBox txtName;
 		private Label label1;
 		private Button btnSave;
+		private Label label2;
 		private TextBox txtPost;
 		private TextBox txtRank;
-		private Label label2;
-		private Label label;
+		private Label label3;
 	}
 }
