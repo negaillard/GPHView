@@ -19,10 +19,12 @@ namespace BusinessLogic
 		private readonly IAktStorage _aktStorage;
 		private readonly IGphStorage _gphStorage;
 
-		public MonthLogic(ILogger<MonthLogic> logger, IMonthStorage subjectStorage)
+		public MonthLogic(ILogger<MonthLogic> logger, IMonthStorage monthStorage, IAktStorage aktStorage, IGphStorage gphStorage)
 		{
 			_logger = logger;
-			_monthStorage = subjectStorage;
+			_monthStorage = monthStorage;
+			_aktStorage = aktStorage;
+			_gphStorage = gphStorage;
 		}
 		public List<MonthViewModel>? ReadList(MonthSearchModel? model)
 		{

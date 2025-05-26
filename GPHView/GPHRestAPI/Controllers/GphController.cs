@@ -59,9 +59,6 @@ namespace GPHRestAPI.Controllers
 			return Ok("Договор удалён");
 		}
 
-		
-
-
 		[HttpGet("search")]
 		public IActionResult Search(
 			[FromQuery] int? id,

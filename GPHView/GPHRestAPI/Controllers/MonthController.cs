@@ -3,6 +3,7 @@ using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace GPHRestAPI.Controllers
 {
@@ -42,10 +43,16 @@ namespace GPHRestAPI.Controllers
 		[HttpPut]
 		public IActionResult Update([FromBody] MonthBindingModel model)
 		{
-			if (!_monthLogic.Update(model))
-				return BadRequest("Ошибка при обновлении договора");
-
-			return Ok("Договор обновлён");
+			try
+			{
+				var updated = _monthLogic.Update(model);
+				if (!updated)
+					return StatusCode(500, "Обновление не удалось");
+				return Ok("Договор обновлён");
+			}
+			catch (Exception ex) {
+				return BadRequest(ex.Message);
+			}
 		}
 
 		[HttpDelete("{id}")]

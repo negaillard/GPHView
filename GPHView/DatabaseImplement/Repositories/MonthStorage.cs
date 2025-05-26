@@ -42,10 +42,6 @@ namespace DatabaseImplement.Implements
 		// переделать с нейма на айди upd - переделал
 		public List<MonthViewModel> GetFilteredList(MonthSearchModel model)
 		{
-			if (!model.Id.HasValue)
-			{
-				return new();
-			}
 			using var context = new GPHDatabase();
 			return context.Months
 				.Where(x => !model.AktId.HasValue || x.AktId == model.AktId)

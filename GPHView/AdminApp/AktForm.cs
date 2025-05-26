@@ -150,11 +150,13 @@ namespace AdminApp
 					dateFinish = month.dateFinish,
 				});
 				month.SalaryPerMonth = newHours * gph.SalaryPerHour;
+				row.Cells["SalaryPerMonth"].Value = month.SalaryPerMonth.ToString("F2");
 			}
 			catch (Exception ex)
 			{
 				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 				row.Cells["HoursNum"].Value = month.HoursNum;
+
 			}
 			
 		}

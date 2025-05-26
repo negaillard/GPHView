@@ -62,6 +62,7 @@ namespace DatabaseImplement.Models
 				return;
 			}
 			HoursNum = model.HoursNum;
+			SalaryPerMonth = model.SalaryPerMonth;
 		}
 		public MonthViewModel GetViewModel => new()
 		{
