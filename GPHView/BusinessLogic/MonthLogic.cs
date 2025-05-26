@@ -16,6 +16,9 @@ namespace BusinessLogic
 	{
 		private readonly ILogger _logger;
 		private readonly IMonthStorage _monthStorage;
+		private readonly IAktStorage _aktStorage;
+		private readonly IGphStorage _gphStorage;
+
 		public MonthLogic(ILogger<MonthLogic> logger, IMonthStorage subjectStorage)
 		{
 			_logger = logger;
@@ -63,14 +66,26 @@ namespace BusinessLogic
 
 		public bool Update(MonthBindingModel model)
 		{
-			var now = DateTime.Now;
 
-			if (now < model.dateStart || now > new DateTime(model.dateFinish.Year, model.dateFinish.Month, 19, 23, 59, 59))
+			if (DateTime.Today < model.dateStart || DateTime.Today > model.dateFinish)
 			{
-				throw new Exception("Изменение часов возможно только с начала месяца по 19 число включительно.");
+				throw new Exception("Редактирование возможно только в пределах текущего месяца");
 			}
 
-			model.HoursNum = model.HoursNum;
+			var akt = _aktStorage.GetElement(new AktSearchModel { Id = model.AktId });
+			if (akt == null) throw new Exception("Акт не найден");
+
+			var gph = _gphStorage.GetElement(new GphSearchModel { Id = akt.GphId });
+			if (gph == null) throw new Exception("Договор ГПХ не найден");
+
+			int totalHours = _monthStorage.GetFilteredList(new MonthSearchModel { AktId = akt.Id })
+				.Sum(m => m.Id == model.Id ? model.HoursNum : m.HoursNum);
+
+			if (totalHours > gph.Hours)
+			{
+				throw new Exception($"Общее количество часов по акту превышает лимит в договоре: {gph.Hours}");
+			}
+
 			if (_monthStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");

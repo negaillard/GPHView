@@ -26,6 +26,7 @@ namespace DatabaseImplement.Implements
 					.ThenInclude(g => g.Group)
 				.ToList()
 				.Select(x => x.GetViewModel)
+				.OrderByDescending(g => g.DateStart)
 				.ToList();
 		}
 
@@ -57,6 +58,7 @@ namespace DatabaseImplement.Implements
 
 			return query.ToList()
 				.Select(x => x.GetViewModel)
+				.OrderByDescending(g => g.DateStart)
 				.ToList();
 		}
 

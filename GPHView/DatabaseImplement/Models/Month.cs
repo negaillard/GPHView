@@ -14,18 +14,18 @@ namespace DatabaseImplement.Models
 {
 	public class Month : IMonthModel
 	{
-		public int Id {  get; private set; }
+		public int Id {  get; set; }
 		[Required]
-		public DateTime dateStart { get; private set; }
+		public DateTime dateStart { get; set; }
 		[Required]
-		public DateTime dateFinish { get; private set; }
+		public DateTime dateFinish { get; set; }
 		[Required]
-		public int HoursNum { get; private set; }
+		public int HoursNum { get; set; }
 		[Required]
-		public double SalaryPerMonth { get; private set; }
+		public double SalaryPerMonth { get; set; }
 		[Required]
-		public int AktId {get; private set; }
-		public virtual Akt Akt { get; private set; } 
+		public int AktId {get; set; }
+		public virtual Akt Akt { get; set; } 
 
 		public static Month? Create(MonthBindingModel model)
 		{
@@ -38,7 +38,9 @@ namespace DatabaseImplement.Models
 				Id = model.Id,
 				HoursNum = model.HoursNum,
 				SalaryPerMonth = model.SalaryPerMonth,
-				AktId = model.AktId
+				AktId = model.AktId,
+				dateStart = model.dateStart,
+				dateFinish = model.dateFinish,
 			};
 		}
 		public static Month Create(MonthViewModel model)
@@ -48,7 +50,9 @@ namespace DatabaseImplement.Models
 				Id = model.Id,
 				HoursNum = model.HoursNum,
 				SalaryPerMonth = model.SalaryPerMonth,
-				AktId = model.AktId
+				AktId = model.AktId,
+				dateStart = model.dateStart,
+				dateFinish = model.dateFinish,
 			};
 		}
 		public void Update(MonthBindingModel model)

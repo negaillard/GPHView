@@ -1,4 +1,5 @@
-﻿using Contracts.ViewModels;
+﻿using Contracts.BindingModels;
+using Contracts.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -52,30 +53,110 @@ namespace AdminApp
 		{
 			dgvMonths.AutoGenerateColumns = false;
 			dgvMonths.Columns.Clear();
+			dgvMonths.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
 			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				DataPropertyName = "dateStart",
-				HeaderText = "Начало месяца"
+				HeaderText = "Начало месяца",
+				DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" },
+				Name = "dateStart",
+				ReadOnly = true
 			});
 
 			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				DataPropertyName = "dateFinish",
-				HeaderText = "Конец месяца"
+				HeaderText = "Конец месяца",
+				DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" },
+				Name = "dateFinish",
+				ReadOnly = true
 			});
 
 			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				DataPropertyName = "HoursNum",
-				HeaderText = "Часы"
+				HeaderText = "Часы",
+				Name = "HoursNum",
+				ReadOnly = false
 			});
 
 			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				DataPropertyName = "SalaryPerMonth",
-				HeaderText = "Зарплата"
+				HeaderText = "Зарплата",
+				DefaultCellStyle = new DataGridViewCellStyle { Format = "N2" }, // 2 знака после запятой
+				Name = "SalaryPerMonth",
+				ReadOnly = true
 			});
+		}
+
+		private async void dgvMonths_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+		{
+			if (e.RowIndex < 0 || e.ColumnIndex != 2) // Только HoursNum
+				return;
+
+			var row = dgvMonths.Rows[e.RowIndex];
+			var month = row.DataBoundItem as MonthViewModel;
+			if (month == null) return;
+
+			// Парсим новое значение
+			if (!int.TryParse(row.Cells["HoursNum"].Value?.ToString(), out int newHours))
+			{
+				MessageBox.Show("Введите корректное количество часов");
+				row.Cells["HoursNum"].Value = month.HoursNum;
+				return;
+			}
+
+			var today = DateTime.Today;
+			if (today < month.dateStart || today > month.dateFinish)
+			{
+				MessageBox.Show("Изменение количества часов запрещено вне диапазона текущего месяца");
+				row.Cells["HoursNum"].Value = month.HoursNum;
+				return;
+			}
+
+			// Получаем договор (чтобы взять ставку)
+			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
+			if (gph == null)
+			{
+				MessageBox.Show("Ошибка получения договора");
+				return;
+			}
+
+			//month.HoursNum = newHours;
+			//month.SalaryPerMonth = newHours * gph.SalaryPerHour;
+
+			//// Отображаем обновлённую зарплату
+			//row.Cells["SalaryPerMonth"].Value = month.SalaryPerMonth.ToString("F2");
+
+			//// Обновляем на сервере
+			//await APIClient.PutRequest<object>("api/month", new MonthBindingModel
+			//{
+			//	Id = month.Id,
+			//	HoursNum = month.HoursNum
+			//});
+
+			try
+			{
+				await APIClient.PutRequest<object>("api/month", new MonthBindingModel
+				{
+					Id = month.Id,
+					HoursNum = newHours,
+					SalaryPerMonth = newHours * gph.SalaryPerHour,
+					// эти поля не меняются
+					AktId = month.AktId,
+					dateStart = month.dateStart,
+					dateFinish = month.dateFinish,
+				});
+				month.SalaryPerMonth = newHours * gph.SalaryPerHour;
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				row.Cells["HoursNum"].Value = month.HoursNum;
+			}
+			
 		}
 	}
 }

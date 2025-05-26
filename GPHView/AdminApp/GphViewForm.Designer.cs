@@ -43,7 +43,6 @@ namespace AdminApp
 			label6 = new Label();
 			dtStart = new DateTimePicker();
 			label4 = new Label();
-			//lbGroups = new ListBox();
 			label7 = new Label();
 			dtFinish = new DateTimePicker();
 			label10 = new Label();
@@ -53,6 +52,8 @@ namespace AdminApp
 			label9 = new Label();
 			txtRate = new TextBox();
 			btnToAkts = new Button();
+			lbxGroups = new ListBox();
+			cbxStatus = new CheckBox();
 			SuspendLayout();
 			// 
 			// label1
@@ -143,6 +144,7 @@ namespace AdminApp
 			// 
 			// dtStart
 			// 
+			dtStart.Enabled = false;
 			dtStart.Font = new Font("Segoe UI", 12F);
 			dtStart.Location = new Point(397, 37);
 			dtStart.Name = "dtStart";
@@ -159,15 +161,6 @@ namespace AdminApp
 			label4.TabIndex = 10;
 			label4.Text = "Группы";
 			// 
-			// clbGroups
-			// 
-			//lbGroups.Font = new Font("Segoe UI", 12F);
-			//lbGroups.Location = new Point(397, 120);
-			//lbGroups.Name = "lbGroups";
-			//lbGroups.Size = new Size(250, 265);
-			//lbGroups.TabIndex = 11;
-			//lbGroups.SelectionMode = SelectionMode.None;
-			// 
 			// label7
 			// 
 			label7.AutoSize = true;
@@ -180,6 +173,7 @@ namespace AdminApp
 			// 
 			// dtFinish
 			// 
+			dtFinish.Enabled = false;
 			dtFinish.Font = new Font("Segoe UI", 12F);
 			dtFinish.Location = new Point(714, 39);
 			dtFinish.Name = "dtFinish";
@@ -258,11 +252,38 @@ namespace AdminApp
 			btnToAkts.UseVisualStyleBackColor = false;
 			btnToAkts.Click += btnToAkts_Click;
 			// 
+			// lbxGroups
+			// 
+			lbxGroups.Font = new Font("Segoe UI", 12F);
+			lbxGroups.FormattingEnabled = true;
+			lbxGroups.ItemHeight = 28;
+			lbxGroups.Location = new Point(397, 134);
+			lbxGroups.Name = "lbxGroups";
+			lbxGroups.SelectionMode = SelectionMode.None;
+			lbxGroups.Size = new Size(250, 228);
+			lbxGroups.TabIndex = 21;
+			// 
+			// cbxStatus
+			// 
+			cbxStatus.AutoSize = true;
+			cbxStatus.Checked = true;
+			cbxStatus.CheckState = CheckState.Checked;
+			cbxStatus.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+			cbxStatus.Location = new Point(16, 325);
+			cbxStatus.Name = "cbxStatus";
+			cbxStatus.Size = new Size(116, 32);
+			cbxStatus.TabIndex = 22;
+			cbxStatus.Text = "Активен";
+			cbxStatus.UseVisualStyleBackColor = true;
+			cbxStatus.CheckedChanged += cbxStatus_CheckedChanged;
+			// 
 			// GphViewForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1100, 470);
+			Controls.Add(cbxStatus);
+			Controls.Add(lbxGroups);
 			Controls.Add(label1);
 			Controls.Add(txtFac);
 			Controls.Add(label2);
@@ -274,7 +295,6 @@ namespace AdminApp
 			Controls.Add(label6);
 			Controls.Add(dtStart);
 			Controls.Add(label4);
-			//Controls.Add(lbGroups);
 			Controls.Add(label7);
 			Controls.Add(dtFinish);
 			Controls.Add(label10);
@@ -286,7 +306,7 @@ namespace AdminApp
 			Controls.Add(btnToAkts);
 			Name = "GphViewForm";
 			StartPosition = FormStartPosition.CenterScreen;
-			Text = "Создание договора";
+			Text = "Просмотр договора";
 			Load += GphViewForm_Load;
 			ResumeLayout(false);
 			PerformLayout();
@@ -319,5 +339,7 @@ namespace AdminApp
 		private TextBox txtSubject;
 		//private ListBox lbGroups;
 		private Button btnToAkts;
+		private ListBox lbxGroups;
+		private CheckBox cbxStatus;
 	}
 }

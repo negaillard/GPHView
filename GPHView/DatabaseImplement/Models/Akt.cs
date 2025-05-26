@@ -18,7 +18,7 @@ namespace DatabaseImplement.Models
 		public int Id { get; private set; }
 		[Required]
 		public int GphId {get; private set; }
-		public Gph Gph { get; private set; } 
+		public Gph Gph { get; private set; }
 
 		[ForeignKey("AktId")]
 		public virtual List<Month> Months { get; set; } = new();
@@ -43,19 +43,15 @@ namespace DatabaseImplement.Models
 				GphId = model.GphId,
 			};
 		}
-		// а хули тут обновлять? походу нихуя
-		//public void Update(AktBindingModel model)
-		//{
-		//	if (model == null)
-		//	{
-		//		return;
-		//	}
-		//}
 		public AktViewModel GetViewModel => new()
 		{
 			Id = Id,
 			GphId = GphId,
-			Months = Months.Select(m => m.GetViewModel).ToList()
+			Months = Months.Select(m =>
+			{
+				Console.WriteLine($"month: {m.Id}, {m.dateStart}, {m.dateFinish}, {m.HoursNum}, {m.SalaryPerMonth}");
+				return m.GetViewModel;
+			}).ToList()
 		};
 	}
 }

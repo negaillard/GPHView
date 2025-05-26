@@ -37,7 +37,7 @@ namespace AdminApp
 			var fac = await APIClient.GetRequest<FacViewModel>($"api/fac/{kaf.FacId}");
 			// Заполняем всё
 			txtFac.Text = fac.Name;
-			txtKaf.Text = kaf.Name;	
+			txtKaf.Text = kaf.Name;
 			txtNap.Text = nap.Name;
 			txtWorker.Text = gph.WorkerName;
 			txtSubject.Text = gph.SubjectName;
@@ -45,7 +45,7 @@ namespace AdminApp
 			txtRate.Text = gph.SalaryPerHour.ToString("F2");
 			dtStart.Value = gph.DateStart;
 			dtFinish.Value = gph.DateFinish;
-			lbGroups.DataSource = gph.GroupNames;
+			lbxGroups.DataSource = gph.GroupNames;
 
 			// Группы
 			//foreach (GroupViewModel item in lbGroups.Items)
@@ -54,19 +54,7 @@ namespace AdminApp
 			//		lbGroups.SetItemChecked(clbGroups.Items.IndexOf(item), true);
 			//}
 
-			cbStatus.Checked = gph.Status;
-		}
-
-		private async void cbStatus_CheckedChanged(object sender, EventArgs e)
-		{
-			await APIClient.PutRequest<object>("api/gph", new GphBindingModel
-			{
-				Id = _gphId,
-				Status = cbStatus.Checked,
-			});
-
-			// Можно дать уведомление или просто молча принять
-			MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			cbxStatus.Checked = gph.Status;
 		}
 
 		private void btnToAkts_Click(object sender, EventArgs e)
@@ -75,6 +63,18 @@ namespace AdminApp
 			aktForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
 			aktForm.Show();
 			this.Hide();
+		}
+
+		private async void cbxStatus_CheckedChanged(object sender, EventArgs e)
+		{
+			await APIClient.PutRequest<object>("api/gph", new GphBindingModel
+			{
+				Id = _gphId,
+				Status = cbxStatus.Checked,
+			});
+
+			// Можно дать уведомление или просто молча принять
+			MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 	}
 }

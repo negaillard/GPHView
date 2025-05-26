@@ -122,7 +122,7 @@ namespace BusinessLogic
 			// Остальные месяцы
 			while (currentStart <= contractEnd)
 			{
-				DateTime nextEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
+				DateTime nextEnd = new DateTime(currentStart.Year, currentStart.Month+1, 20);
 				if (nextEnd > contractEnd)
 					nextEnd = contractEnd;
 
