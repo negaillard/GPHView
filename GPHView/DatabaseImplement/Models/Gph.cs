@@ -49,6 +49,7 @@ namespace DatabaseImplement.Models
 				DateFinish = model.DateFinish,
 				SalaryPerHour = model.SalaryPerHour,
 				Status = model.Status,
+				Hours = model.Hours,
 			};
 		}
 		public static Gph Create(GphViewModel model)
@@ -62,6 +63,7 @@ namespace DatabaseImplement.Models
 				DateFinish = model.DateFinish,
 				SalaryPerHour = model.SalaryPerHour,
 				Status = model.Status,
+				Hours = model.Hours,
 			};
 		}
 		public void Update(GphBindingModel model)
@@ -83,6 +85,7 @@ namespace DatabaseImplement.Models
 			Status = Status,
 			WorkerName = Worker?.Name,
 			SubjectName = Subject?.Name,
+			Hours = Hours,
 			GroupNames = GphGroups?.Select(gg => gg.Group?.Name ?? "").ToList() ?? new List<string>()
 		};
 	}

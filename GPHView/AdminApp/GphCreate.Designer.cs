@@ -129,12 +129,13 @@
 			// 
 			// cbWorker
 			// 
+			cbWorker.DisplayMember = "Name";
+			cbWorker.Font = new Font("Segoe UI", 12F);
 			cbWorker.FormattingEnabled = true;
-			cbWorker.Location = new Point(16, 259);
+			cbWorker.Location = new Point(16, 267);
 			cbWorker.Name = "cbWorker";
-			cbWorker.Size = new Size(151, 28);
+			cbWorker.Size = new Size(347, 36);
 			cbWorker.TabIndex = 5;
-			cbWorker.DisplayMember = "Name";   // то, что пользователь видит
 			cbWorker.ValueMember = "Id";
 			cbWorker.TextChanged += cbWorker_TextChanged;
 			// 

@@ -78,11 +78,7 @@ namespace BusinessLogic
 			}
 
 			// 2. Создание акта
-			var aktModel = new AktBindingModel
-			{
-				GphId = gph.Id
-			};
-
+			var aktModel = new AktBindingModel { GphId = gph.Id };
 			if (!_aktLogic.Create(aktModel))
 			{
 				_logger.LogWarning("Failed to create Akt for GphId {GphId}", gph.Id);
@@ -95,43 +91,52 @@ namespace BusinessLogic
 
 			// 3. Генерация месяцев
 			DateTime currentStart = model.DateStart;
-			int contractEndDay = model.DateFinish.Day;
+			DateTime contractEnd = model.DateFinish;
 
-			// 1. Первый месяц
-			DateTime firstEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
-			if (firstEnd > model.DateFinish)
-				firstEnd = model.DateFinish;
+			// Определим конец первого месяца
+			DateTime firstMonthEnd;
+			if (currentStart.Day < 20)
+			{
+				firstMonthEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
+			}
+			else
+			{
+				var nextMonth = currentStart.AddMonths(1);
+				firstMonthEnd = new DateTime(nextMonth.Year, nextMonth.Month, 20);
+			}
 
+			if (firstMonthEnd > contractEnd)
+				firstMonthEnd = contractEnd;
+
+			// Добавляем первый месяц
 			_monthLogic.Create(new MonthBindingModel
 			{
 				AktId = akt.Id,
 				dateStart = currentStart,
-				dateFinish = firstEnd,
+				dateFinish = firstMonthEnd,
 				HoursNum = 0
 			});
 
-			currentStart = new DateTime(firstEnd.Year, firstEnd.Month, 21);
-			if (firstEnd.Day == 20)
-				currentStart = currentStart.AddDays(0); // уже 21-е
+			currentStart = firstMonthEnd.AddDays(1);
 
-			// 2. Все следующие месяцы
-			while (currentStart < model.DateFinish)
+			// Остальные месяцы
+			while (currentStart <= contractEnd)
 			{
-				DateTime currentEnd = new DateTime(currentStart.Year, currentStart.Month, 20).AddMonths(1);
-
-				if (currentEnd > model.DateFinish)
-					currentEnd = model.DateFinish;
+				DateTime nextEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
+				if (nextEnd > contractEnd)
+					nextEnd = contractEnd;
 
 				_monthLogic.Create(new MonthBindingModel
 				{
 					AktId = akt.Id,
 					dateStart = currentStart,
-					dateFinish = currentEnd,
+					dateFinish = nextEnd,
 					HoursNum = 0
 				});
 
-				currentStart = currentEnd.AddDays(1); // следующий месяц стартует с 21
+				currentStart = nextEnd.AddDays(1);
 			}
+
 			return true;
 		}
 

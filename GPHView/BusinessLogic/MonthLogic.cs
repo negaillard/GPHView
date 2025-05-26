@@ -99,7 +99,7 @@ namespace BusinessLogic
 			{
 				return;
 			}
-			if (model.dateStart <model.dateFinish)
+			if (model.dateStart > model.dateFinish)
 			{
 				throw new ArgumentNullException("дата окончания не может быть раньше даты начала месяца",
 			   nameof(model.dateFinish));

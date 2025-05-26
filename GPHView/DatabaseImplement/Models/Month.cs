@@ -25,7 +25,7 @@ namespace DatabaseImplement.Models
 		public double SalaryPerMonth { get; private set; }
 		[Required]
 		public int AktId {get; private set; }
-		public virtual Akt Akt { get; private set; } = new Akt();
+		public virtual Akt Akt { get; private set; } 
 
 		public static Month? Create(MonthBindingModel model)
 		{

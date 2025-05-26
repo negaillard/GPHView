@@ -30,5 +30,8 @@ namespace Contracts.ViewModels
 		public List<string> GroupNames { get; set; } = new();
 		public string WorkerName { get; set; } = string.Empty;
 		public string SubjectName { get; set; } = string.Empty;
+
+		[DisplayName("Группы")]
+		public string GroupNamesDisplay => string.Join(", ", GroupNames);
 	}
 }

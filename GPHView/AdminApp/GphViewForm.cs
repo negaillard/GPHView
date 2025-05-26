@@ -48,11 +48,11 @@ namespace AdminApp
 			lbGroups.DataSource = gph.GroupNames;
 
 			// Группы
-			foreach (GroupViewModel item in clbGroups.Items)
-			{
-				if (gph.GroupNames.Contains(item.Name))
-					clbGroups.SetItemChecked(clbGroups.Items.IndexOf(item), true);
-			}
+			//foreach (GroupViewModel item in lbGroups.Items)
+			//{
+			//	if (gph.GroupNames.Contains(item.Name))
+			//		lbGroups.SetItemChecked(clbGroups.Items.IndexOf(item), true);
+			//}
 
 			cbStatus.Checked = gph.Status;
 		}

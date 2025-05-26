@@ -73,12 +73,12 @@ namespace AdminApp
 			if (cbKaf.SelectedValue is not int kafId)
 				return;
 
-			var dirs = await APIClient.GetRequest<List<NapViewModel>>($"api/nap/bykafId/{kafId}");
+			var naps = await APIClient.GetRequest<List<NapViewModel>>($"api/nap/bykafId/{kafId}");
 
-			if (dirs.Count == 0)
+			if (naps.Count == 0)
 				return;
 
-			cbNap.DataSource = dirs;
+			cbNap.DataSource = naps;
 			cbNap.DisplayMember = "Name";
 			cbNap.ValueMember = "Id";
 		}
@@ -128,7 +128,7 @@ namespace AdminApp
 				return;
 			}
 			var subjectId = (int?)cbSubject.SelectedValue;
-			
+
 
 			var model = new GphBindingModel
 			{
@@ -173,5 +173,6 @@ namespace AdminApp
 			cbWorker.DroppedDown = true;
 			cbWorker.Select(cbWorker.Text.Length, 0);
 		}
+
 	}
 }

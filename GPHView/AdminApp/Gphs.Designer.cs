@@ -77,7 +77,7 @@
 			dgvGphs.ReadOnly = true;
 			dgvGphs.RowHeadersWidth = 51;
 			dgvGphs.RowTemplate.Height = 30;
-			dgvGphs.Size = new Size(746, 291);
+			dgvGphs.Size = new Size(978, 291);
 			dgvGphs.TabIndex = 3;
 			dgvGphs.CellDoubleClick += dgvGphs_CellDoubleClick;
 			// 
@@ -90,7 +90,7 @@
 			btnPrevPage.ForeColor = Color.White;
 			btnPrevPage.Location = new Point(20, 400);
 			btnPrevPage.Name = "btnPrevPage";
-			btnPrevPage.Size = new Size(371, 40);
+			btnPrevPage.Size = new Size(484, 40);
 			btnPrevPage.TabIndex = 6;
 			btnPrevPage.Text = "<-- Назад";
 			btnPrevPage.UseVisualStyleBackColor = true;
@@ -103,9 +103,9 @@
 			btnNextPage.FlatStyle = FlatStyle.Flat;
 			btnNextPage.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
 			btnNextPage.ForeColor = Color.White;
-			btnNextPage.Location = new Point(397, 400);
+			btnNextPage.Location = new Point(510, 400);
 			btnNextPage.Name = "btnNextPage";
-			btnNextPage.Size = new Size(371, 40);
+			btnNextPage.Size = new Size(488, 40);
 			btnNextPage.TabIndex = 7;
 			btnNextPage.Text = "Вперёд -->";
 			btnNextPage.UseVisualStyleBackColor = true;
@@ -128,7 +128,7 @@
 			btnCreate.FlatStyle = FlatStyle.Flat;
 			btnCreate.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
 			btnCreate.ForeColor = Color.White;
-			btnCreate.Location = new Point(772, 99);
+			btnCreate.Location = new Point(1014, 99);
 			btnCreate.Name = "btnCreate";
 			btnCreate.Size = new Size(260, 55);
 			btnCreate.TabIndex = 1;
@@ -162,7 +162,7 @@
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(1049, 460);
+			ClientSize = new Size(1286, 460);
 			Controls.Add(cbOnlyActive);
 			Controls.Add(btnCreate);
 			Controls.Add(lblPageInfo);

@@ -106,17 +106,17 @@ namespace AdminApp
 			});
 			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
 			{
-				DataPropertyName = "Worker",
+				DataPropertyName = "WorkerName",
 				HeaderText = "Работник"
 			});
 			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
 			{
-				DataPropertyName = "Subject",
+				DataPropertyName = "SubjectName",
 				HeaderText = "Предмет"
 			});
 			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn
 			{
-				DataPropertyName = "Groups",
+				DataPropertyName = "GroupNamesDisplay",
 				HeaderText = "Группы"
 			});
 			dgvGphs.Columns.Add(new DataGridViewTextBoxColumn

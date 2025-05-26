@@ -18,7 +18,7 @@ namespace DatabaseImplement.Models
 		public int Id { get; private set; }
 		[Required]
 		public int GphId {get; private set; }
-		public Gph Gph { get; private set; } = new Gph();
+		public Gph Gph { get; private set; } 
 
 		[ForeignKey("AktId")]
 		public virtual List<Month> Months { get; set; } = new();
