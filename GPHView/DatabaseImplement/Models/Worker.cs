@@ -21,6 +21,32 @@ namespace DatabaseImplement.Models
 		[Required]
 		public string Rank { get; set; } = string.Empty;
 
+		[Required]
+		public string PassportSeries { get; set; } = string.Empty;
+		[Required]
+		public string PassportNumber { get; set; } = string.Empty;
+		[Required]
+		public string PassportIssuedBy { get; set; } = string.Empty;
+		[Required]
+		public DateTime PassportIssueDate { get; set; }
+		[Required]
+		public string RegistrationAddress { get; set; } = string.Empty;
+		[Required]
+		public string INN { get; set; } = string.Empty;
+		[Required]
+		public string Email { get; set; } = string.Empty;
+
+		[Required]
+		public string BankName { get; set; } = string.Empty;
+		[Required]
+		public string BankBik { get; set; } = string.Empty;
+		[Required]
+		public string BankAccountNumber { get; set; } = string.Empty;
+		[Required]
+		public string BankCorrAccount { get; set; } = string.Empty;
+
+
+
 		[ForeignKey("WorkerId")]
 		public virtual List<Gph> Gphs { get; set; } = new();
 
@@ -35,7 +61,18 @@ namespace DatabaseImplement.Models
 				Id = model.Id,
 				Name = model.Name,
 				Post = model.Post,
-				Rank = model.Rank,	
+				Rank = model.Rank,
+				PassportSeries = model.PassportSeries,
+				PassportNumber = model.PassportNumber,
+				PassportIssueDate = model.PassportIssueDate,
+				PassportIssuedBy = model.PassportIssuedBy,
+				RegistrationAddress = model.RegistrationAddress,
+				INN = model.INN,
+				Email = model.Email,
+				BankName = model.BankName,
+				BankBik = model.BankBik,
+				BankAccountNumber = model.BankAccountNumber,
+				BankCorrAccount = model.BankCorrAccount,
 			};
 		}
 		public static Worker Create(WorkerViewModel model)
@@ -46,6 +83,17 @@ namespace DatabaseImplement.Models
 				Name = model.Name,
 				Post = model.Post,
 				Rank = model.Rank,
+				PassportSeries = model.PassportSeries,
+				PassportNumber = model.PassportNumber,
+				PassportIssueDate = model.PassportIssueDate,
+				PassportIssuedBy = model.PassportIssuedBy,
+				RegistrationAddress = model.RegistrationAddress,
+				INN = model.INN,
+				Email = model.Email,
+				BankName = model.BankName,
+				BankBik = model.BankBik,
+				BankAccountNumber = model.BankAccountNumber,
+				BankCorrAccount = model.BankCorrAccount,
 			};
 		}
 		public void Update(WorkerBindingModel model)
@@ -57,6 +105,17 @@ namespace DatabaseImplement.Models
 			Name = model.Name;
 			Post = model.Post;
 			Rank = model.Rank;
+			PassportSeries = model.PassportSeries;
+			PassportNumber = model.PassportNumber;
+			PassportIssueDate = model.PassportIssueDate;
+			PassportIssuedBy = model.PassportIssuedBy;
+			RegistrationAddress = model.RegistrationAddress;
+			INN = model.INN;
+			Email = model.Email;
+			BankName = model.BankName;
+			BankBik = model.BankBik;
+			BankAccountNumber = model.BankAccountNumber;
+			BankCorrAccount = model.BankCorrAccount;
 		}
 		public WorkerViewModel GetViewModel => new()
 		{
@@ -64,6 +123,17 @@ namespace DatabaseImplement.Models
 			Name = Name,
 			Post = Post,
 			Rank = Rank,
+			PassportSeries = PassportSeries,
+			PassportNumber = PassportNumber,
+			PassportIssueDate = PassportIssueDate,
+			PassportIssuedBy= PassportIssuedBy,
+			RegistrationAddress = RegistrationAddress,
+			INN = INN,
+			Email = Email,
+			BankName = BankName,
+			BankBik = BankBik,
+			BankAccountNumber= BankAccountNumber,
+			BankCorrAccount= BankCorrAccount,
 		};
 	}
 }

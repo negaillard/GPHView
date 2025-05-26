@@ -64,7 +64,7 @@ namespace AdminApp
 			aktForm.Show();
 			this.Hide();
 		}
-
+		
 		private async void cbxStatus_CheckedChanged(object sender, EventArgs e)
 		{
 			await APIClient.PutRequest<object>("api/gph", new GphBindingModel
