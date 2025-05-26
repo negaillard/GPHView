@@ -71,6 +71,7 @@ namespace AdminApp
 			{
 				Id = _gphId,
 				Status = cbxStatus.Checked,
+
 			});
 
 			// Можно дать уведомление или просто молча принять

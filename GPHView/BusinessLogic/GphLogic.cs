@@ -142,7 +142,7 @@ namespace BusinessLogic
 
 		public bool Update(GphBindingModel model)
 		{
-			CheckModel(model);
+			//CheckModel(model);
 			if (_gphStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");
