@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace BusinessLogic
@@ -83,37 +84,77 @@ namespace BusinessLogic
 		private void CheckModel(WorkerBindingModel model, bool withParams = true)
 		{
 			if (model == null)
-			{
 				throw new ArgumentNullException(nameof(model));
-			}
+
 			if (!withParams)
-			{
 				return;
-			}
-			if (string.IsNullOrEmpty(model.Name))
-			{
-				throw new ArgumentNullException("Нет имени работника",
-			   nameof(model.Name));
-			}
-			if (string.IsNullOrEmpty(model.Rank))
-			{
-				throw new ArgumentNullException("Нет звания работника",
-			   nameof(model.Name));
-			}
-			if (string.IsNullOrEmpty(model.Post))
-			{
-				throw new ArgumentNullException("Нет должности работника",
-			   nameof(model.Name));
-			}
-			_logger.LogInformation("Worker. Name:{Name}.Post:{Post}.Rank:{Rank}. Id: { Id}", model.Name, model.Post, model.Rank, model.Id);
+
+			if (string.IsNullOrWhiteSpace(model.Name))
+				throw new ArgumentNullException("Нет имени работника", nameof(model.Name));
+
+			if (string.IsNullOrWhiteSpace(model.Rank))
+				throw new ArgumentNullException("Нет звания работника", nameof(model.Rank));
+
+			if (string.IsNullOrWhiteSpace(model.Post))
+				throw new ArgumentNullException("Нет должности работника", nameof(model.Post));
+
+			// Паспортный номер: 4 цифр
+			if (!Regex.IsMatch(model.PassportSeries ?? "", @"^\d{4}$"))
+				throw new ArgumentException("Паспортный номер должен содержать ровно 10 цифр");
+
+			// Паспортный номер: 10 цифр
+			if (!Regex.IsMatch(model.PassportNumber ?? "", @"^\d{6}$"))
+				throw new ArgumentException("Паспортный номер должен содержать ровно 6 цифр");
+
+			// Кем выдан паспорт
+			if (string.IsNullOrWhiteSpace(model.PassportIssuedBy))
+				throw new ArgumentException("Поле 'Кем выдан паспорт' не должно быть пустым");
+
+			// Дата выдачи паспорта: не позже сегодня, не раньше 16 лет назад
+			if (model.PassportIssueDate > DateTime.Now)
+				throw new ArgumentException("Дата выдачи паспорта не может быть в будущем");
+
+			if (model.PassportIssueDate < DateTime.Now.AddYears(-100))  // Условный потолок
+				throw new ArgumentException("Слишком старая дата выдачи паспорта");
+
+			// Адрес
+			if (string.IsNullOrWhiteSpace(model.RegistrationAddress))
+				throw new ArgumentException("Адрес не должен быть пустым");
+
+			// ИНН: 12 цифр (для физ. лиц РФ)
+			if (!Regex.IsMatch(model.INN ?? "", @"^\d{12}$"))
+				throw new ArgumentException("ИНН должен содержать 12 цифр");
+
+			// Email
+			if (!string.IsNullOrWhiteSpace(model.Email) &&
+				!Regex.IsMatch(model.Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+				throw new ArgumentException("Неверный формат email");
+
+			// Название банка
+			if (string.IsNullOrWhiteSpace(model.BankName))
+				throw new ArgumentException("Название банка не должно быть пустым");
+
+			// БИК: 9 цифр
+			if (!Regex.IsMatch(model.BankBik ?? "", @"^\d{9}$"))
+				throw new ArgumentException("БИК должен содержать 9 цифр");
+
+			// Расчётный счёт: 20 цифр
+			if (!Regex.IsMatch(model.BankAccountNumber ?? "", @"^\d{20}$"))
+				throw new ArgumentException("Расчётный счёт должен содержать 20 цифр");
+
+			// Корреспондентский счёт: 20 цифр
+			if (!Regex.IsMatch(model.BankCorrAccount ?? "", @"^\d{20}$"))
+				throw new ArgumentException("Корреспондентский счёт должен содержать 20 цифр");
+
+			_logger.LogInformation("Worker. Name:{Name}.Post:{Post}.Rank:{Rank}. Id: {Id}",
+				model.Name, model.Post, model.Rank, model.Id);
+
 			var element = _workerStorage.GetElement(new WorkerSearchModel
 			{
 				Name = model.Name
 			});
 			if (element != null && element.Id != model.Id)
-			{
 				throw new InvalidOperationException("Работник с этим именем уже есть");
-			}
 		}
 
 		public PaginatedResult<WorkerViewModel> Search(PageWorkerSearchModel model)

@@ -1,4 +1,5 @@
-﻿using Contracts.BindingModels;
+﻿using BusinessLogic;
+using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
@@ -34,20 +35,34 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] WorkerBindingModel model)
 		{
-			if (!_workerLogic.Create(model))
-				return BadRequest("Ошибка при создании группы");
-
-			return Ok("Группа создана");
+			try
+			{
+				var created = _workerLogic.Create(model);
+				if (!created)
+					return StatusCode(500, "Обновление не удалось");
+				return Ok("Работник создан");
+			}
+			catch (Exception ex)
+			{
+				return BadRequest(ex.Message);
+			}
 		}
 
 		[HttpPut]
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] WorkerBindingModel model)
 		{
-			if (!_workerLogic.Update(model))
-				return BadRequest("Ошибка при обновлении группы");
-
-			return Ok("Группа обновлена");
+			try
+			{
+				var updated = _workerLogic.Update(model);
+				if (!updated)
+					return StatusCode(500, "Обновление не удалось");
+				return Ok("Работник создан");
+			}
+			catch (Exception ex)
+			{
+				return BadRequest(ex.Message);
+			}
 		}
 
 		[HttpDelete("{id}")]

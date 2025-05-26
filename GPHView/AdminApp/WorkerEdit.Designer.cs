@@ -55,6 +55,7 @@
 			label13 = new Label();
 			txtCorrAccount = new TextBox();
 			groupBox1 = new GroupBox();
+			txtPassportSeries = new TextBox();
 			label14 = new Label();
 			groupBox1.SuspendLayout();
 			SuspendLayout();
@@ -137,9 +138,9 @@
 			// 
 			// txtPassportNumber
 			// 
-			txtPassportNumber.Location = new Point(14, 39);
+			txtPassportNumber.Location = new Point(130, 39);
 			txtPassportNumber.Name = "txtPassportNumber";
-			txtPassportNumber.Size = new Size(300, 27);
+			txtPassportNumber.Size = new Size(174, 27);
 			txtPassportNumber.TabIndex = 7;
 			// 
 			// txtPassportIssuedBy
@@ -271,6 +272,7 @@
 			// 
 			// groupBox1
 			// 
+			groupBox1.Controls.Add(txtPassportSeries);
 			groupBox1.Controls.Add(label14);
 			groupBox1.Controls.Add(label4);
 			groupBox1.Controls.Add(txtPassportNumber);
@@ -297,6 +299,13 @@
 			groupBox1.TabIndex = 28;
 			groupBox1.TabStop = false;
 			// 
+			// txtPassportSeries
+			// 
+			txtPassportSeries.Location = new Point(14, 39);
+			txtPassportSeries.Name = "txtPassportSeries";
+			txtPassportSeries.Size = new Size(100, 27);
+			txtPassportSeries.TabIndex = 28;
+			// 
 			// label14
 			// 
 			label14.AutoSize = true;
@@ -306,7 +315,7 @@
 			label14.TabIndex = 27;
 			label14.Text = "Р/С";
 			// 
-			// WorkerCreate
+			// WorkerEdit
 			// 
 			ClientSize = new Size(800, 795);
 			Controls.Add(groupBox1);
@@ -356,5 +365,6 @@
 		private TextBox txtCorrAccount;
 		private GroupBox groupBox1;
 		private Label label14;
+		private TextBox txtPassportSeries;
 	}
 }

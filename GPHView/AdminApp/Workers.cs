@@ -21,6 +21,7 @@ namespace AdminApp
 		public Workers()
 		{
 			InitializeComponent();
+			ConfigureGrid();
 			LoadData();
 		}
 		private async void LoadData()
@@ -81,5 +82,29 @@ namespace AdminApp
 			LoadData();
 		}
 
+		private void ConfigureGrid()
+		{
+			dgvWorkers.AutoGenerateColumns = false;
+			dgvWorkers.Columns.Clear();
+
+			dgvWorkers.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Name",
+				HeaderText = "ФИО",
+				Width = 250
+			});
+			dgvWorkers.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Post",
+				HeaderText = "Должность",
+				Width = 150
+			});
+			dgvWorkers.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "Rank",
+				HeaderText = "Звание",
+				Width = 150
+			});
+		}
 	}
 }
