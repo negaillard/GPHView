@@ -132,5 +132,81 @@ namespace DatabaseImplement.Implements
 			}
 			return null;
 		}
+
+		public List<GphViewModel> GetListByKafId(int kafId) 
+		{
+			using var context = new GPHDatabase();
+
+			// 1. Получаем Id направлений по кафедре
+			var napIds = context.Naps
+				.Where(n => n.KafId == kafId)
+				.Select(n => n.Id)
+				.ToList();
+
+			if (!napIds.Any()) return new();
+
+			// 2. Получаем Id групп по этим направлениям
+			var groupIds = context.Groups
+				.Where(g => napIds.Contains(g.NapId))
+				.Select(g => g.Id)
+				.ToList();
+
+			if (!groupIds.Any()) return new();
+
+			// 3. Получаем GphId по GphGroups
+			var gphIds = context.GphGroups
+				.Where(gg => groupIds.Contains(gg.GroupId))
+				.Select(gg => gg.GphId)
+				.Distinct()
+				.ToList();
+
+			if (!gphIds.Any()) return new();
+
+			// 4. Загружаем Gph-объекты
+			var gphs = context.Gphs
+				.Include(g => g.Subject)
+				.Include(g => g.Worker)
+				.Include(g => g.GphGroups)
+					.ThenInclude(gg => gg.Group)
+				.Where(g => gphIds.Contains(g.Id))
+				.ToList();
+
+			return gphs.Select(g => g.GetViewModel).ToList();
+
+		}
+
+		public List<GphViewModel> GetListByNapId(int napId)
+		{
+			using var context = new GPHDatabase();
+
+			// 2. Получаем Id групп по этим направлениям
+			var groupIds = context.Groups
+				.Where(n => n.NapId == napId)
+				.Select(g => g.Id)
+				.ToList();
+
+			if (!groupIds.Any()) return new();
+
+			// 3. Получаем GphId по GphGroups
+			var gphIds = context.GphGroups
+				.Where(gg => groupIds.Contains(gg.GroupId))
+				.Select(gg => gg.GphId)
+				.Distinct()
+				.ToList();
+
+			if (!gphIds.Any()) return new();
+
+			// 4. Загружаем Gph-объекты
+			var gphs = context.Gphs
+				.Include(g => g.Subject)
+				.Include(g => g.Worker)
+				.Include(g => g.GphGroups)
+					.ThenInclude(gg => gg.Group)
+				.Where(g => gphIds.Contains(g.Id))
+				.ToList();
+
+			return gphs.Select(g => g.GetViewModel).ToList();
+
+		}
 	}
 }

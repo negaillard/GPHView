@@ -17,5 +17,8 @@ namespace Contracts.StorageContracts
 		GphViewModel? Insert(GphBindingModel model);
 		GphViewModel? Update(GphBindingModel model);
 		GphViewModel? Delete(GphBindingModel model);
+
+		List<GphViewModel> GetListByKafId(int kafId);
+		List<GphViewModel> GetListByNapId(int napId);
 	}
 }

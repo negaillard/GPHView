@@ -1,0 +1,41 @@
+﻿using Contracts.SearchModels;
+using Contracts.StorageContracts;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BusinessLogic.Reports.Implements
+{
+	public class NapReportGenerator : ReportGeneratorBase<KafSearchModel>
+	{
+		private readonly IGphStorage _gphStorage;
+		private readonly INapStorage _napStorage;
+
+		public NapReportGenerator(IGphStorage gphStorage, INapStorage napStorage)
+		{
+			_gphStorage = gphStorage;
+			_napStorage = napStorage;
+		}
+
+		public override string Title => "Отчёт по направлениям";
+
+		protected override List<(string[] Columns, string[] Values)> CollectData(int KafSearchModel filter)
+		{
+			var result = new List<(string[], string[])>();
+			var naps = _napStorage.GetFilteredList(new NapSearchModel { KafId = filter.Id });
+
+			result.Add((new[] { "Направление", "Количество договоров", "Часы" }, Array.Empty<string>()));
+
+			foreach (var nap in naps)
+			{
+				var gphs = _gphStorage.GetListByNapId(nap.Id);
+				var hours = gphs.Sum(g => g.Hours);
+				result.Add((Array.Empty<string>(), new[] { nap.Name, gphs.Count.ToString(), hours.ToString() }));
+			}
+
+			return result;
+		}
+	}
+}
