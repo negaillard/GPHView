@@ -1,4 +1,5 @@
-﻿using Contracts.BindingModels;
+﻿
+using Contracts.BindingModels;
 using Contracts.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -64,7 +65,7 @@ namespace AdminApp
 			aktForm.Show();
 			this.Hide();
 		}
-		
+
 		private async void cbxStatus_CheckedChanged(object sender, EventArgs e)
 		{
 			await APIClient.PutRequest<object>("api/gph", new GphBindingModel
@@ -76,6 +77,72 @@ namespace AdminApp
 
 			// Можно дать уведомление или просто молча принять
 			MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+
+		private async void btnGeneratePdf_Click(object sender, EventArgs e)
+		{
+			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
+			if (gph == null)
+			{
+				MessageBox.Show("Не удалось загрузить данные договора");
+				return;
+			}
+
+			// Загрузим Subject, Worker, Groups и другие нужные данные:
+			try
+			{
+				var subject = await APIClient.GetRequest<SubjectViewModel>($"api/subject/{gph.SubjectId}");
+				var worker = await APIClient.GetRequest<WorkerViewModel>($"api/worker/{gph.WorkerId}");
+
+				var data = new GphContractData
+				{
+					GphId = gph.Id,
+					WorkerName = worker.Name,
+					WorkerPost = worker.Post,
+					WorkerRank = worker.Rank,
+					SubjectName = gph.SubjectName,
+					GroupNames = gph.GroupNames,
+					DateStart = gph.DateStart,
+					DateFinish = gph.DateFinish,
+					Hours = gph.Hours,
+					SalaryPerHour = gph.SalaryPerHour,
+					Inn = worker.INN,
+					PassportSeries = worker.PassportSeries,
+					PassportNumber = worker.PassportNumber,
+					PassportIssuedBy = worker.PassportIssuedBy,
+					PassportIssueDate = worker.PassportIssueDate,
+					BankBik = worker.BankBik,
+					BankName = worker.BankName,
+					BankAccountNumber = worker.BankAccountNumber,
+					BankCorrAccount = worker.BankCorrAccount
+				};
+
+				using var dialog = new SaveFileDialog();
+				dialog.Filter = "PDF files (*.pdf)|*.pdf";
+				dialog.FileName = $"GPH_Contract_{gph.Id}.pdf";
+
+				if (dialog.ShowDialog() == DialogResult.OK)
+				{
+					var generator = new GphContractPdfGenerator();
+					generator.SavePdf(data, dialog.FileName);
+					MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				}
+			}
+			catch (Exception ex) {
+				MessageBox.Show("Невозможно загрузить данные о работнике или предмете");
+			}
+			
+
+			//using var dialog = new SaveFileDialog();
+			//dialog.Filter = "PDF files (*.pdf)|*.pdf";
+			//dialog.FileName = $"GPH_Contract_{gph.Id}.pdf";
+
+			//if (dialog.ShowDialog() == DialogResult.OK)
+			//{
+			//	var generator = new GphContractPdfGenerator();
+			//	generator.SavePdf(data, dialog.FileName);
+			//	MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			//}
 		}
 	}
 }

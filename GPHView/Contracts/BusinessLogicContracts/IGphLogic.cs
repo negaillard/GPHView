@@ -17,5 +17,6 @@ namespace Contracts.BusinessLogicContracts
 		bool Update(GphBindingModel model);
 		bool Delete(GphBindingModel model);
 		PaginatedResult<GphViewModel> Search(GphSearchModel model, int page, int pageSize);
+		GphContractData GenerateContractPdf(int gphId);
 	}
 }

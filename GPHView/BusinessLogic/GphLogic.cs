@@ -1,4 +1,6 @@
-﻿using Contracts.BindingModels;
+﻿using BusinessLogic.Documents;
+using BusinessLogic.Documents.Implements;
+using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Contracts.StorageContracts;
@@ -20,12 +22,16 @@ namespace BusinessLogic
 		private readonly IGphStorage _gphStorage;
 		private readonly IAktLogic _aktLogic;
 		private readonly IMonthLogic _monthLogic;
-		public GphLogic(ILogger<GphLogic> logger, IGphStorage gphStorage, IAktLogic aktLogic, IMonthLogic monthLogic)
+		private readonly IWorkerStorage _workerStorage;
+		private readonly ISubjectStorage _subjectStorage;
+		public GphLogic(ILogger<GphLogic> logger, IGphStorage gphStorage, IAktLogic aktLogic, IMonthLogic monthLogic, IWorkerStorage workerStorage, ISubjectStorage subjectStorage	)
 		{
 			_logger = logger;
 			_gphStorage = gphStorage;
 			_aktLogic = aktLogic;
 			_monthLogic = monthLogic;
+			_workerStorage = workerStorage;
+			_subjectStorage = subjectStorage;
 		}
 		public List<GphViewModel>? ReadList(GphSearchModel? model)
 		{
@@ -160,6 +166,46 @@ namespace BusinessLogic
 				return false;
 			}
 			return true;
+		}
+		public GphContractData GetContractData(int gphId)
+		{
+			var gph = _gphStorage.GetElement(new GphSearchModel { Id = gphId });
+			if (gph == null)
+				throw new Exception("Договор не найден");
+
+			var worker = _workerStorage.GetElement(new WorkerSearchModel { Id = gph.WorkerId });
+			if (worker == null)
+				throw new Exception("Работник не найден");
+
+			var subject = _subjectStorage.GetElement(new SubjectSearchModel { Id = gph.SubjectId });
+			if (subject == null)
+				throw new Exception("Предмет не найден");
+
+			return new GphContractData
+			{
+				GphId = gph.Id,
+				WorkerName = worker.Name,
+				WorkerPost = worker.Post,
+				WorkerRank = worker.Rank,
+				SubjectName = subject.Name,
+				GroupNames = gph.GroupNames,
+				DateStart = gph.DateStart,
+				DateFinish = gph.DateFinish,
+				Hours = gph.Hours,
+				SalaryPerHour = gph.SalaryPerHour,
+				Inn = worker.INN,
+				PassportSeries = worker.PassportSeries,
+				PassportNumber = worker.PassportNumber,
+				PassportIssuedBy = worker.PassportIssuedBy,
+				PassportIssueDate = worker.PassportIssueDate,
+				BankBik = worker.BankBik,
+				BankName = worker.BankName,
+				BankAccountNumber = worker.BankAccountNumber,
+				BankCorrAccount = worker.BankCorrAccount
+			};
+
+			//var generator = new GphContractPdfGenerator();
+			//generator.SavePdf(contractData, filePath);
 		}
 		private void CheckModel(GphBindingModel model, bool withParams = true)
 		{

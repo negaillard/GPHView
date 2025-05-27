@@ -1,9 +1,11 @@
 ﻿using BusinessLogic;
+using BusinessLogic.Documents.Implements;
 using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MigraDoc.Rendering;
 
 namespace GPHRestAPI.Controllers
 {
@@ -77,6 +79,50 @@ namespace GPHRestAPI.Controllers
 			}, page, pageSize);
 
 			return Ok(result);
+		}
+
+		[HttpGet("generate-pdf/{id}")]
+		public IActionResult GeneratePdf(int id)
+		{
+			try
+			{
+				string tempPath = Path.GetTempFileName().Replace(".tmp", ".pdf");
+				_gphLogic.GenerateContractPdf(id, tempPath);
+
+				var fileBytes = System.IO.File.ReadAllBytes(tempPath);
+				System.IO.File.Delete(tempPath); // Удалим после использования
+
+				return File(fileBytes, "application/pdf", $"Договор_{id}.pdf");
+			}
+			catch (Exception ex)
+			{
+				return BadRequest("Не удалось сформировать договор");
+			}
+		}
+
+		[HttpGet("download-contract/{id}")]
+		public IActionResult DownloadContract(int id)
+		{
+			try
+			{
+				var data = _gphLogic.GetContractData(id); // собираем GphContractData
+				var generator = new GphContractPdfGenerator();
+
+				using var stream = new MemoryStream();
+				var document = generator.CreateDocument(data);
+				var renderer = new PdfDocumentRenderer(true) { Document = document };
+				renderer.RenderDocument();
+				renderer.PdfDocument.Save(stream, false);
+				stream.Position = 0;
+
+				string filename = $"GPH_Contract_{id}.pdf";
+				return File(stream.ToArray(), "application/pdf", filename);
+			}
+			catch (Exception ex)
+			{
+				_logger.LogError(ex, "Ошибка при генерации PDF");
+				return BadRequest("Не удалось сформировать договор");
+			}
 		}
 	}
 }

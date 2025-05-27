@@ -54,6 +54,7 @@ namespace AdminApp
 			btnToAkts = new Button();
 			lbxGroups = new ListBox();
 			cbxStatus = new CheckBox();
+			btnGeneratePdf = new Button();
 			SuspendLayout();
 			// 
 			// label1
@@ -277,11 +278,27 @@ namespace AdminApp
 			cbxStatus.UseVisualStyleBackColor = true;
 			cbxStatus.CheckedChanged += cbxStatus_CheckedChanged;
 			// 
+			// btnGeneratePdf
+			// 
+			btnGeneratePdf.BackColor = Color.DodgerBlue;
+			btnGeneratePdf.FlatAppearance.BorderSize = 0;
+			btnGeneratePdf.FlatStyle = FlatStyle.Flat;
+			btnGeneratePdf.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+			btnGeneratePdf.ForeColor = Color.White;
+			btnGeneratePdf.Location = new Point(397, 409);
+			btnGeneratePdf.Name = "btnGeneratePdf";
+			btnGeneratePdf.Size = new Size(250, 40);
+			btnGeneratePdf.TabIndex = 23;
+			btnGeneratePdf.Text = "Экспорт в PDF";
+			btnGeneratePdf.UseVisualStyleBackColor = false;
+			btnGeneratePdf.Click += btnGeneratePdf_Click;
+			// 
 			// GphViewForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1100, 470);
+			Controls.Add(btnGeneratePdf);
 			Controls.Add(cbxStatus);
 			Controls.Add(lbxGroups);
 			Controls.Add(label1);
@@ -341,5 +358,6 @@ namespace AdminApp
 		private Button btnToAkts;
 		private ListBox lbxGroups;
 		private CheckBox cbxStatus;
+		private Button btnGeneratePdf;
 	}
 }
