@@ -158,7 +158,24 @@ namespace AdminApp
 				row.Cells["HoursNum"].Value = month.HoursNum;
 
 			}
-			
+
+		}
+
+		private async void btnGeneratePdf_Click(object sender, EventArgs e)
+		{
+			var file = await APIClient.GetFile($"api/akt/download-akt/{_gphId}");
+
+			var dialog = new SaveFileDialog
+			{
+				Filter = "PDF files (*.pdf)|*.pdf",
+				FileName = $"Akt_{_gphId}.pdf"
+			};
+
+			if (dialog.ShowDialog() == DialogResult.OK)
+			{
+				File.WriteAllBytes(dialog.FileName, file);
+				MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			}
 		}
 	}
 }

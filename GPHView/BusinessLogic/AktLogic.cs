@@ -16,10 +16,16 @@ namespace BusinessLogic
 	{
 		private readonly ILogger _logger;
 		private readonly IAktStorage _aktStorage;
-		public AktLogic(ILogger<AktLogic> logger, IAktStorage aktStorage)
+		private readonly IGphStorage _gphStorage;
+		private readonly IWorkerStorage _workerStorage;
+
+
+		public AktLogic(ILogger<AktLogic> logger, IAktStorage aktStorage, IGphStorage gphStorage, IWorkerStorage workerStorage)
 		{
 			_logger = logger;
 			_aktStorage = aktStorage;
+			_gphStorage = gphStorage;
+			_workerStorage = workerStorage;
 		}
 		public List<AktViewModel>? ReadList(AktSearchModel? model)
 		{
@@ -59,16 +65,30 @@ namespace BusinessLogic
 			}
 			return true;
 		}
-		//public bool Update(AktBindingModel model)
-		//{
-		//	CheckModel(model);
-		//	if (_aktStorage.Update(model) == null)
-		//	{
-		//		_logger.LogWarning("Update operation failed");
-		//		return false;
-		//	}
-		//	return true;
-		//}
+		public AktPdfData GetAktContractData(int gphId)
+		{
+			var gph = _gphStorage.GetElement(new GphSearchModel { Id = gphId })
+				?? throw new Exception("GPH договор не найден");
+
+			var worker = _workerStorage.GetElement(new WorkerSearchModel { Id = gph.WorkerId })
+				?? throw new Exception("Работник не найден");
+
+			var akt = _aktStorage.GetElement(new AktSearchModel { GphId = gph.Id })
+				?? throw new Exception("Акт не найден");
+
+			return new AktPdfData
+			{
+				GphId = gph.Id,
+				WorkerName = worker.Name,
+				WorkerPost = worker.Post,
+				WorkerRank = worker.Rank,
+				DateStart = gph.DateStart,
+				DateFinish = gph.DateFinish,
+				Hours = gph.Hours,
+				SalaryPerHour = gph.SalaryPerHour,
+				Months = akt.Months
+			};
+		}
 		public bool Delete(AktBindingModel model)
 		{
 			CheckModel(model, false);

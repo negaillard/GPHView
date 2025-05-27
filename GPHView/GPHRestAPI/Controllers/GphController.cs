@@ -81,24 +81,24 @@ namespace GPHRestAPI.Controllers
 			return Ok(result);
 		}
 
-		[HttpGet("generate-pdf/{id}")]
-		public IActionResult GeneratePdf(int id)
-		{
-			try
-			{
-				string tempPath = Path.GetTempFileName().Replace(".tmp", ".pdf");
-				_gphLogic.GenerateContractPdf(id, tempPath);
+		//[HttpGet("generate-pdf/{id}")]
+		//public IActionResult GeneratePdf(int id)
+		//{
+		//	try
+		//	{
+		//		string tempPath = Path.GetTempFileName().Replace(".tmp", ".pdf");
+		//		_gphLogic.GenerateContractPdf(id, tempPath);
 
-				var fileBytes = System.IO.File.ReadAllBytes(tempPath);
-				System.IO.File.Delete(tempPath); // Удалим после использования
+		//		var fileBytes = System.IO.File.ReadAllBytes(tempPath);
+		//		System.IO.File.Delete(tempPath); // Удалим после использования
 
-				return File(fileBytes, "application/pdf", $"Договор_{id}.pdf");
-			}
-			catch (Exception ex)
-			{
-				return BadRequest("Не удалось сформировать договор");
-			}
-		}
+		//		return File(fileBytes, "application/pdf", $"Договор_{id}.pdf");
+		//	}
+		//	catch (Exception ex)
+		//	{
+		//		return BadRequest("Не удалось сформировать договор");
+		//	}
+		//}
 
 		[HttpGet("download-contract/{id}")]
 		public IActionResult DownloadContract(int id)
@@ -120,7 +120,6 @@ namespace GPHRestAPI.Controllers
 			}
 			catch (Exception ex)
 			{
-				_logger.LogError(ex, "Ошибка при генерации PDF");
 				return BadRequest("Не удалось сформировать договор");
 			}
 		}

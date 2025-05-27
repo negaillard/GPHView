@@ -16,5 +16,6 @@ namespace Contracts.BusinessLogicContracts
 		bool Create(AktBindingModel model);
 		//bool Update(AktBindingModel model);
 		bool Delete(AktBindingModel model);
+		AktPdfData GetAktContractData(int gphId);
 	}
 }

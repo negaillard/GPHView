@@ -99,5 +99,13 @@ namespace AdminApp
 
 			throw new Exception(result);
 		}
+
+		public static async Task<byte[]> GetFile(string requestUrl)
+		{
+			using var client = new HttpClient();
+			var response = await _client.GetAsync(requestUrl);
+			response.EnsureSuccessStatusCode();
+			return await response.Content.ReadAsByteArrayAsync();
+		}
 	}
 }
