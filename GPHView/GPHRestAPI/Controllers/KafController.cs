@@ -17,6 +17,7 @@ namespace GPHRestAPI.Controllers
 			_kafLogic = kafLogic;
 		}
 
+		[Authorize]
 		// 👤 Доступен всем
 		[HttpGet]
 		public IActionResult GetAll()
@@ -25,13 +26,14 @@ namespace GPHRestAPI.Controllers
 		}
 
 		// 👤 Доступен всем
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var kaf = _kafLogic.ReadElement(new KafSearchModel { Id = id });
 			return kaf == null ? NotFound() : Ok(kaf);
 		}
-
+		[Authorize]
 		[HttpGet("ByFacId/{facid}")]
 		public IActionResult ByFacId(int facid)
 		{

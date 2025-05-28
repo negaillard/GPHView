@@ -17,20 +17,20 @@ namespace GPHRestAPI.Controllers
 		{
 			_monthLogic = monthLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_monthLogic.ReadList(null));
 		}
-
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var month = _monthLogic.ReadElement(new MonthSearchModel { Id = id });
 			return month == null ? NotFound() : Ok(month);
 		}
-
+		[Authorize]
 		[HttpPost]
 		public IActionResult Create([FromBody] MonthBindingModel model)
 		{
@@ -39,7 +39,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Договор создан");
 		}
-
+		[Authorize]
 		[HttpPut]
 		public IActionResult Update([FromBody] MonthBindingModel model)
 		{
@@ -54,7 +54,7 @@ namespace GPHRestAPI.Controllers
 				return BadRequest(ex.Message);
 			}
 		}
-
+		[Authorize]
 		[HttpDelete("{id}")]
 		public IActionResult Delete(int id)
 		{

@@ -17,20 +17,20 @@ namespace GPHRestAPI.Controllers
 		{
 			_subjectLogic = subjectLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_subjectLogic.ReadList(null));
 		}
-
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var subject = _subjectLogic.ReadElement(new SubjectSearchModel { Id = id });
 			return subject == null ? NotFound() : Ok(subject);
 		}
-
+		[Authorize]
 		[HttpGet("ByNapId/{napid}")]
 		public IActionResult ByNapId(int napid)
 		{

@@ -15,7 +15,7 @@ namespace GPHRestAPI.Controllers
 		{
 			_reportLogic = reportLogic;
 		}
-
+		[Authorize]
 		[HttpPost("byKaf")]
 		public IActionResult DownloadKafReport([FromBody] FacSearchModel model)
 		{
@@ -25,7 +25,7 @@ namespace GPHRestAPI.Controllers
 
 			return File(data, "application/pdf", $"Report_Kafs_{model.Id}.pdf");
 		}
-
+		[Authorize]
 		[HttpPost("byNap")]
 		public IActionResult DownloadNapReport([FromBody] KafSearchModel model)
 		{
@@ -35,7 +35,7 @@ namespace GPHRestAPI.Controllers
 
 			return File(data, "application/pdf", $"Report_Naps_{model.Id}.pdf");
 		}
-
+		[Authorize]
 		[HttpPost("byWorker")]
 		public IActionResult DownloadWorkerReport([FromBody] WorkerReportSearchModel model)
 		{

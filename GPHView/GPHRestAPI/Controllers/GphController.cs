@@ -19,20 +19,20 @@ namespace GPHRestAPI.Controllers
 		{
 			_gphLogic = gphLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_gphLogic.ReadList(null));
 		}
-
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var gph = _gphLogic.ReadElement(new GphSearchModel { Id = id });
 			return gph == null ? NotFound() : Ok(gph);
 		}
-
+		[Authorize]
 		[HttpPost]
 		public IActionResult Create([FromBody] GphBindingModel model)
 		{
@@ -42,7 +42,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Договор создан");
 		}
-
+		[Authorize]
 		[HttpPut]
 		public IActionResult Update([FromBody] GphBindingModel model)
 		{
@@ -51,7 +51,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Договор обновлён");
 		}
-
+		[Authorize]
 		[HttpDelete("{id}")]
 		public IActionResult Delete(int id)
 		{
@@ -60,7 +60,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Договор удалён");
 		}
-
+		[Authorize]
 		[HttpGet("search")]
 		public IActionResult Search(
 			[FromQuery] int? id,
@@ -80,26 +80,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok(result);
 		}
-
-		//[HttpGet("generate-pdf/{id}")]
-		//public IActionResult GeneratePdf(int id)
-		//{
-		//	try
-		//	{
-		//		string tempPath = Path.GetTempFileName().Replace(".tmp", ".pdf");
-		//		_gphLogic.GenerateContractPdf(id, tempPath);
-
-		//		var fileBytes = System.IO.File.ReadAllBytes(tempPath);
-		//		System.IO.File.Delete(tempPath); // Удалим после использования
-
-		//		return File(fileBytes, "application/pdf", $"Договор_{id}.pdf");
-		//	}
-		//	catch (Exception ex)
-		//	{
-		//		return BadRequest("Не удалось сформировать договор");
-		//	}
-		//}
-
+		[Authorize]
 		[HttpGet("download-contract/{id}")]
 		public IActionResult DownloadContract(int id)
 		{

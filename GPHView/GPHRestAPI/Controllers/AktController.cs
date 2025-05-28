@@ -19,27 +19,27 @@ namespace GPHRestAPI.Controllers
 		{
 			_aktLogic = aktLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_aktLogic.ReadList(null));
 		}
-		
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var akt = _aktLogic.ReadElement(new AktSearchModel { Id = id });
 			return akt == null ? NotFound() : Ok(akt);
 		}
-
+		[Authorize]
 		[HttpGet("byGph/{gphid}")]
 		public IActionResult GetByGph(int gphid)
 		{
 			var akt = _aktLogic.ReadElement(new AktSearchModel { GphId = gphid });
 			return akt == null ? NotFound() : Ok(akt);
 		}
-
+		[Authorize]
 		[HttpPost]
 		public IActionResult Create([FromBody] AktBindingModel model)
 		{
@@ -48,16 +48,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Договор создан");
 		}
-
-		//[HttpPut]
-		//public IActionResult Update([FromBody] AktBindingModel model)
-		//{
-		//	if (!_aktLogic.Update(model))
-		//		return BadRequest("Ошибка при обновлении договора");
-
-		//	return Ok("Договор обновлён");
-		//}
-
+		[Authorize]
 		[HttpDelete("{id}")]
 		public IActionResult Delete(int id)
 		{
@@ -66,7 +57,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Договор удалён");
 		}
-
+		[Authorize]
 		[HttpGet("download-akt/{gphid}")]
 		public IActionResult DownloadContract(int gphid)
 		{

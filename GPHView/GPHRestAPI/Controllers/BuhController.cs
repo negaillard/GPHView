@@ -36,6 +36,7 @@ namespace GPHRestAPI.Controllers
 		}
 
 		// 🔒 Только для админа
+		[AuthorizeAdmin]
 		[HttpPost]
 		public IActionResult Create([FromBody] BuhBindingModel model)
 		{

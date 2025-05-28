@@ -17,13 +17,13 @@ namespace GPHRestAPI.Controllers
 		{
 			_workerLogic = workerLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_workerLogic.ReadList(null));
 		}
-
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
@@ -74,7 +74,7 @@ namespace GPHRestAPI.Controllers
 
 			return Ok("Группа удалена");
 		}
-
+		[Authorize]
 		[HttpGet("search")]
 		public IActionResult Search([FromQuery] PageWorkerSearchModel model)
 		{

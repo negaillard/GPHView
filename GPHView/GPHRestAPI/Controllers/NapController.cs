@@ -17,20 +17,20 @@ namespace GPHRestAPI.Controllers
 		{
 			_napLogic = directionLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_napLogic.ReadList(null));
 		}
-
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var dir = _napLogic.ReadElement(new NapSearchModel { Id = id });
 			return dir == null ? NotFound() : Ok(dir);
 		}
-
+		[Authorize]
 		[HttpGet("ByKafId/{kafid}")]
 		public IActionResult ByKafId(int kafid)
 		{

@@ -19,6 +19,7 @@ namespace GPHRestAPI.Controllers
 		}
 
 		// Доступен всем
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
@@ -26,6 +27,7 @@ namespace GPHRestAPI.Controllers
 		}
 
 		// Доступен всем
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{

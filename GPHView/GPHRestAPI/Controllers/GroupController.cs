@@ -17,20 +17,20 @@ namespace GPHRestAPI.Controllers
 		{
 			_groupLogic = groupLogic;
 		}
-
+		[Authorize]
 		[HttpGet]
 		public IActionResult GetAll()
 		{
 			return Ok(_groupLogic.ReadList(null));
 		}
-
+		[Authorize]
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
 			var group = _groupLogic.ReadElement(new GroupSearchModel { Id = id });
 			return group == null ? NotFound() : Ok(group);
 		}
-
+		[Authorize]
 		[HttpGet("ByNapId/{napid}")]
 		public IActionResult ByNapId(int napid)
 		{
