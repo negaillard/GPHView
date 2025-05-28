@@ -57,6 +57,7 @@
 			groupBox1 = new GroupBox();
 			txtPassportSeries = new TextBox();
 			label14 = new Label();
+			btnReport = new Button();
 			groupBox1.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -315,9 +316,24 @@
 			label14.TabIndex = 27;
 			label14.Text = "Р/С";
 			// 
+			// btnReport
+			// 
+			btnReport.BackColor = Color.FromArgb(0, 120, 215);
+			btnReport.FlatStyle = FlatStyle.Flat;
+			btnReport.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+			btnReport.ForeColor = Color.White;
+			btnReport.Location = new Point(455, 713);
+			btnReport.Name = "btnReport";
+			btnReport.Size = new Size(328, 57);
+			btnReport.TabIndex = 29;
+			btnReport.Text = "Получить отчет по работнику";
+			btnReport.UseVisualStyleBackColor = false;
+			btnReport.Click += btnReport_Click;
+			// 
 			// WorkerEdit
 			// 
 			ClientSize = new Size(800, 795);
+			Controls.Add(btnReport);
 			Controls.Add(groupBox1);
 			Controls.Add(label1);
 			Controls.Add(txtName);
@@ -366,5 +382,6 @@
 		private GroupBox groupBox1;
 		private Label label14;
 		private TextBox txtPassportSeries;
+		private Button btnReport;
 	}
 }

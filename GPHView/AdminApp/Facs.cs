@@ -75,7 +75,7 @@ namespace AdminApp
 				return;
 			}
 
-			new ReportDates(selected.Id, null).ShowDialog();
+			new ReportDates(selected.Id, null, null).ShowDialog();
 		}
 	}
 }

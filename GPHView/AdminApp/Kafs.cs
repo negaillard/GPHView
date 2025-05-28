@@ -83,7 +83,7 @@ namespace AdminApp
 				return;
 			}
 
-			new ReportDates(null, selected.Id).ShowDialog();
+			new ReportDates(null, selected.Id, null).ShowDialog();
 		}
 	}
 }

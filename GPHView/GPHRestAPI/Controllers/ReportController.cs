@@ -35,5 +35,15 @@ namespace GPHRestAPI.Controllers
 
 			return File(data, "application/pdf", $"Report_Naps_{model.Id}.pdf");
 		}
+
+		[HttpPost("byWorker")]
+		public IActionResult DownloadWorkerReport([FromBody] WorkerReportSearchModel model)
+		{
+			var data = _reportLogic.GenerateWorkerReport(model);
+			if (data == null)
+				return NotFound("Нет данных для отчёта");
+
+			return File(data, "application/pdf", $"Report_Worker_{model.WorkerName}.pdf");
+		}
 	}
 }

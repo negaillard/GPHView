@@ -3,6 +3,7 @@ using Contracts.SearchModels;
 using Contracts.StorageContracts;
 using Contracts.ViewModels;
 using DatabaseImplement.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -83,6 +84,26 @@ namespace DatabaseImplement.Implements
 			kaf.Update(model);
 			context.SaveChanges();
 			return kaf.GetViewModel;
+		}
+
+		public KafViewModel? GetBySubjectId(int subjectId)
+		{
+			using var context = new GPHDatabase();
+
+			var subject = context.Subjects
+				.Include(s => s.Nap)
+				.ThenInclude(n => n.Kaf)
+				.FirstOrDefault(s => s.Id == subjectId);
+
+			if (subject?.Nap?.Kaf == null)
+				return null;
+
+			return new KafViewModel
+			{
+				Id = subject.Nap.Kaf.Id,
+				Name = subject.Nap.Kaf.Name,
+				FacId = subject.Nap.Kaf.FacId
+			};
 		}
 	}
 }

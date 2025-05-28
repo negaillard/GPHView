@@ -62,10 +62,15 @@ namespace AdminApp
 				MessageBox.Show("Изменения применены");
 				this.Close();
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
+		}
+
+		private void btnReport_Click(object sender, EventArgs e)
+		{
+			new ReportDates( null, null, worker.Id).ShowDialog();
 		}
 	}
 }

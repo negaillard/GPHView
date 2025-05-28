@@ -24,10 +24,17 @@ namespace BusinessLogic.Reports
 			if (filter is FacSearchModel fac && fac.DateFrom.HasValue && fac.DateTo.HasValue)
 			{
 				section.AddParagraph($"Период: с {fac.DateFrom:dd.MM.yyyy} по {fac.DateTo:dd.MM.yyyy}");
+				section.AddParagraph($"Факультет: {fac.Name}");
 			}
 			else if (filter is KafSearchModel kaf && kaf.DateFrom.HasValue && kaf.DateTo.HasValue)
 			{
 				section.AddParagraph($"Период: с {kaf.DateFrom:dd.MM.yyyy} по {kaf.DateTo:dd.MM.yyyy}");
+				section.AddParagraph($"Кафедра: {kaf.Name}");
+			}
+			else if (filter is WorkerReportSearchModel worker && worker.StartDate.HasValue && worker.EndDate.HasValue)
+			{
+				section.AddParagraph($"Период: с {worker.StartDate:dd.MM.yyyy} по {worker.EndDate:dd.MM.yyyy}");
+				section.AddParagraph($"Работник: {worker.WorkerName}");
 			}
 
 			var data = CollectData(filter);

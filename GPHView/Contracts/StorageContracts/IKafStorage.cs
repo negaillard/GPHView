@@ -17,5 +17,6 @@ namespace Contracts.StorageContracts
 		KafViewModel? Insert(KafBindingModel model);
 		KafViewModel? Update(KafBindingModel model);
 		KafViewModel? Delete(KafBindingModel model);
+		KafViewModel? GetBySubjectId(int subjectId);
 	}
 }

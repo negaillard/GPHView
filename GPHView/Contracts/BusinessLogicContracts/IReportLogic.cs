@@ -11,5 +11,6 @@ namespace Contracts.BusinessLogicContracts
 	{
 		public byte[] GenerateKafReport(FacSearchModel filter);
 		public byte[] GenerateNapReport(KafSearchModel filter);
+		public byte[] GenerateWorkerReport(WorkerReportSearchModel filter);
 	}
 }

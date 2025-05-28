@@ -36,6 +36,7 @@ builder.Services.AddSingleton<ISessionService, SessionService>();
 builder.Services.AddTransient<IReportLogic, ReportLogic>();
 builder.Services.AddTransient<KafReportGenerator>();
 builder.Services.AddTransient<NapReportGenerator>();
+builder.Services.AddTransient<WorkerReportGenerator>();
 
 
 
