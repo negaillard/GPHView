@@ -73,5 +73,17 @@ namespace AdminApp
 		{
 			LoadData();
 		}
+
+		private void btnReport_Click(object sender, EventArgs e)
+		{
+			var selected = lstKafs.SelectedItem as KafViewModel;
+			if (selected == null)
+			{
+				MessageBox.Show("Не выбран факультет");
+				return;
+			}
+
+			new ReportDates(null, selected.Id).ShowDialog();
+		}
 	}
 }

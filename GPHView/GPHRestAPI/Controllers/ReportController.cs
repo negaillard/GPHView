@@ -16,24 +16,24 @@ namespace GPHRestAPI.Controllers
 			_reportLogic = reportLogic;
 		}
 
-		[HttpGet("byKaf/{facId}")]
-		public IActionResult DownloadKafedraReport(int facId)
+		[HttpPost("byKaf")]
+		public IActionResult DownloadKafReport([FromBody] FacSearchModel model)
 		{
-			var data = _reportLogic.GenerateKafReport(new FacSearchModel { Id = facId });
+			var data = _reportLogic.GenerateKafReport(model);
 			if (data == null)
 				return NotFound("Нет данных для отчёта");
 
-			return File(data, "application/pdf", $"Report_Fac_{facId}.pdf");
+			return File(data, "application/pdf", $"Report_Kafs_{model.Id}.pdf");
 		}
 
-		[HttpGet("byNap/{facId}/{kafId}")]
-		public IActionResult DownloadNapReport(int facId, int kafId)
+		[HttpPost("byNap")]
+		public IActionResult DownloadNapReport([FromBody] KafSearchModel model)
 		{
-			var data = _reportLogic.GenerateNapReport(new KafSearchModel { Id = kafId });
+			var data = _reportLogic.GenerateNapReport(model);
 			if (data == null)
-				return NotFound("Нет данных");
+				return NotFound("Нет данных для отчёта");
 
-			return File(data, "application/pdf", $"Report_{facId}_{kafId}.pdf");
+			return File(data, "application/pdf", $"Report_Naps_{model.Id}.pdf");
 		}
 	}
 }

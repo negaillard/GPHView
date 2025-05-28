@@ -1,10 +1,11 @@
-﻿using MigraDoc.Rendering;
+﻿using Contracts.SearchModels;
+using MigraDoc.DocumentObjectModel;
+using MigraDoc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MigraDoc.DocumentObjectModel;
 
 namespace BusinessLogic.Reports
 {
@@ -19,6 +20,15 @@ namespace BusinessLogic.Reports
 			var document = new Document();
 			var section = document.AddSection();
 			section.AddParagraph(Title).Format.Font.Bold = true;
+
+			if (filter is FacSearchModel fac && fac.DateFrom.HasValue && fac.DateTo.HasValue)
+			{
+				section.AddParagraph($"Период: с {fac.DateFrom:dd.MM.yyyy} по {fac.DateTo:dd.MM.yyyy}");
+			}
+			else if (filter is KafSearchModel kaf && kaf.DateFrom.HasValue && kaf.DateTo.HasValue)
+			{
+				section.AddParagraph($"Период: с {kaf.DateFrom:dd.MM.yyyy} по {kaf.DateTo:dd.MM.yyyy}");
+			}
 
 			var data = CollectData(filter);
 
@@ -43,6 +53,9 @@ namespace BusinessLogic.Reports
 			// Rows
 			foreach (var (_, values) in data)
 			{
+				if (values.Length != columnCount)
+					continue; // пропускаем строки с другим числом ячеек
+
 				var row = table.AddRow();
 				for (int i = 0; i < columnCount; i++)
 					row.Cells[i].AddParagraph(values[i]);

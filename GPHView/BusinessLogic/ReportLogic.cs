@@ -1,4 +1,5 @@
 ﻿using BusinessLogic.Reports.Implements;
+using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Contracts.StorageContracts;
 using MigraDoc.DocumentObjectModel;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace BusinessLogic
 {
-	public class ReportLogic
+	public class ReportLogic : IReportLogic
 	{
 		private readonly KafReportGenerator _kafReportGenerator;
 		private readonly NapReportGenerator _napReportGenerator;

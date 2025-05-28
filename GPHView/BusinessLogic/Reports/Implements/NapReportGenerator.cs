@@ -21,7 +21,7 @@ namespace BusinessLogic.Reports.Implements
 
 		public override string Title => "Отчёт по направлениям";
 
-		protected override List<(string[] Columns, string[] Values)> CollectData(int KafSearchModel filter)
+		protected override List<(string[] Columns, string[] Values)> CollectData(KafSearchModel filter)
 		{
 			var result = new List<(string[], string[])>();
 			var naps = _napStorage.GetFilteredList(new NapSearchModel { KafId = filter.Id });
@@ -31,6 +31,13 @@ namespace BusinessLogic.Reports.Implements
 			foreach (var nap in naps)
 			{
 				var gphs = _gphStorage.GetListByNapId(nap.Id);
+
+				// Фильтрация по дате начала договора
+				if (filter.DateFrom.HasValue)
+					gphs = gphs.Where(g => g.DateStart >= filter.DateFrom.Value).ToList();
+				if (filter.DateTo.HasValue)
+					gphs = gphs.Where(g => g.DateStart <= filter.DateTo.Value).ToList();
+
 				var hours = gphs.Sum(g => g.Hours);
 				result.Add((Array.Empty<string>(), new[] { nap.Name, gphs.Count.ToString(), hours.ToString() }));
 			}

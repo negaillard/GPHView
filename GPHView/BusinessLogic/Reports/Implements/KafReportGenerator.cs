@@ -28,9 +28,17 @@ namespace BusinessLogic.Reports.Implements
 			var kafs = _kafStorage.GetFilteredList(new KafSearchModel { FacId = filter.Id });
 
 			result.Add((new[] { "Кафедра", "Количество договоров", "Часы" }, Array.Empty<string>()));
+
 			foreach (var kaf in kafs)
 			{
 				var gphs = _gphStorage.GetListByKafId(kaf.Id);
+
+				// Применяем фильтрацию по датам начала
+				if (filter.DateFrom.HasValue)
+					gphs = gphs.Where(g => g.DateStart >= filter.DateFrom.Value).ToList();
+				if (filter.DateTo.HasValue)
+					gphs = gphs.Where(g => g.DateStart <= filter.DateTo.Value).ToList();
+
 				var hours = gphs.Sum(g => g.Hours);
 				result.Add((Array.Empty<string>(), new[] { kaf.Name, gphs.Count.ToString(), hours.ToString() }));
 			}

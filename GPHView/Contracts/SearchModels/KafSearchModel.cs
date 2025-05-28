@@ -13,5 +13,8 @@ namespace Contracts.SearchModels
 		public int? FacId { get; set; }
 
 		public int? Id { get; set; }
+
+		public DateTime? DateFrom { get; set; }
+		public DateTime? DateTo { get; set; }
 	}
 }

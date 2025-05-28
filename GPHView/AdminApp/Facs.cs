@@ -65,5 +65,17 @@ namespace AdminApp
 				this.Hide();
 			}
 		}
+
+		private void btnReport_Click(object sender, EventArgs e)
+		{
+			var selected = lstFacs.SelectedItem as FacViewModel;
+			if (selected == null)
+			{
+				MessageBox.Show("Не выбран факультет");
+				return;
+			}
+
+			new ReportDates(selected.Id, null).ShowDialog();
+		}
 	}
 }
