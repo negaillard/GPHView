@@ -31,6 +31,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdminApp", "AdminApp\AdminA
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GPHBlazorServer", "GPHBlazorServer\GPHBlazorServer.csproj", "{078594F8-7F69-45E8-9E3E-DE7E19542739}"
+	ProjectSection(ProjectDependencies) = postProject
+		{94599CF9-4063-4F44-B560-9491294D84F9} = {94599CF9-4063-4F44-B560-9491294D84F9}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

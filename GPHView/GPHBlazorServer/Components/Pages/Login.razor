@@ -1,0 +1,40 @@
+﻿@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager Nav
+
+<h3>Вход</h3>
+
+@if (error != null)
+{
+    <p style="color:red">@error</p>
+}
+
+<EditForm Model="@loginModel" OnValidSubmit="HandleLogin">
+    <InputText @bind-Value="loginModel.Login" placeholder="Логин" class="form-control" />
+    <InputText @bind-Value="loginModel.Password" placeholder="Пароль" class="form-control" type="password" />
+    <button type="submit" class="btn btn-primary mt-2">Войти</button>
+</EditForm>
+
+@code {
+    private LoginModel loginModel = new();
+    private string error;
+
+    private async Task HandleLogin()
+    {
+        var success = await AuthService.LoginAsync(loginModel.Login, loginModel.Password);
+        if (!success)
+        {
+            error = "Неверный логин или пароль.";
+        }
+        else
+        {
+            Nav.NavigateTo("/contracts");
+        }
+    }
+
+    private class LoginModel
+    {
+        public string Login { get; set; }
+        public string Password { get; set; }
+    }
+}

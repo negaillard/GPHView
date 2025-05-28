@@ -1,0 +1,73 @@
+﻿@page "/gphs"
+@inject GphService GphService
+@inject NavigationManager Nav
+
+<h3>Договоры ГПХ</h3>
+
+<div class="mb-3">
+    <input class="form-control mb-2" placeholder="ФИО преподавателя" @bind="searchWorker" />
+    <input class="form-control mb-2" placeholder="Название предмета" @bind="searchSubject" />
+    <button class="btn btn-primary" @onclick="Search">Поиск</button>
+    <button class="btn btn-success ms-2" @onclick="CreateNew">Создать новый договор</button>
+</div>
+
+@if (contracts is null)
+{
+    <p>Загрузка...</p>
+}
+else if (!contracts.Any())
+{
+    <p>Нет договоров.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Преподаватель</th>
+                <th>Предмет</th>
+                <th>Период</th>
+                <th>Часы</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in contracts)
+            {
+                <tr>
+                    <td>@c.WorkerName</td>
+                    <td>@c.SubjectName</td>
+                    <td>@c.DateStart.ToShortDateString() – @c.DateFinish.ToShortDateString()</td>
+                    <td>@c.Hours</td>
+                    <td>@(c.Status ? "Завершён" : "Активный")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private string searchWorker;
+    private string searchSubject;
+    private List<GphViewModel> contracts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadContracts();
+    }
+
+    private async Task LoadContracts()
+    {
+        contracts = await GphService.SearchAsync(searchWorker, searchSubject);
+    }
+
+    private async Task Search()
+    {
+        await LoadContracts();
+    }
+
+    private void CreateNew()
+    {
+        Nav.NavigateTo("/gphs/create");
+    }
+}

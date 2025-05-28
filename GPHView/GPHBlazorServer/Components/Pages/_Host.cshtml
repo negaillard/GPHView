@@ -1,0 +1,18 @@
+﻿@page "/"
+@namespace GPHBlazorServer.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    ...
+    <HeadOutlet />
+</head>
+<body>
+    <Routes /> @* или <App /> если ты используешь App.razor напрямую *@
+    <script src="_framework/blazor.server.js"></script>
+</body>
+</html>
