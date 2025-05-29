@@ -31,6 +31,14 @@ namespace GPHRestAPI.Controllers
 			return worker == null ? NotFound() : Ok(worker);
 		}
 
+		[Authorize]
+		[HttpGet("getbyname")]
+		public IActionResult GetByName([FromQuery] string name)
+		{
+			var worker = _workerLogic.ReadElement(new WorkerSearchModel { Name = name });
+			return worker == null ? NotFound() : Ok(worker);
+		}
+
 		[HttpPost]
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] WorkerBindingModel model)

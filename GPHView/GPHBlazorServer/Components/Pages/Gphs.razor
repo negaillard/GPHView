@@ -1,60 +1,90 @@
 ﻿@page "/gphs"
+@rendermode InteractiveServer
 @inject GphService GphService
+@inject AuthService AuthService
 @inject NavigationManager Nav
 
-<h3>Договоры ГПХ</h3>
-
-<div class="mb-3">
-    <input class="form-control mb-2" placeholder="ФИО преподавателя" @bind="searchWorker" />
-    <input class="form-control mb-2" placeholder="Название предмета" @bind="searchSubject" />
-    <button class="btn btn-primary" @onclick="Search">Поиск</button>
-    <button class="btn btn-success ms-2" @onclick="CreateNew">Создать новый договор</button>
-</div>
-
-@if (contracts is null)
+@if (!_authorized)
 {
-    <p>Загрузка...</p>
-}
-else if (!contracts.Any())
-{
-    <p>Нет договоров.</p>
+    <p>Редирект...</p>
 }
 else
 {
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Преподаватель</th>
-                <th>Предмет</th>
-                <th>Период</th>
-                <th>Часы</th>
-                <th>Статус</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var c in contracts)
-            {
+
+    <h3>Договоры ГПХ</h3>
+
+    <div class="mb-3">
+        <input class="form-control mb-2" placeholder="ФИО преподавателя" @bind="searchWorker" />
+        <input class="form-control mb-2" placeholder="Название предмета" @bind="searchSubject" />
+        <button class="btn btn-primary" @onclick="Search">Поиск</button>
+        <button class="btn btn-success ms-2" @onclick="CreateNew">Создать новый договор</button>
+    </div>
+
+    @if (contracts is null)
+    {
+        <p>Загрузка...</p>
+    }
+    else if (!contracts.Any())
+    {
+        <p>Нет договоров.</p>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead>
                 <tr>
-                    <td>@c.WorkerName</td>
-                    <td>@c.SubjectName</td>
-                    <td>@c.DateStart.ToShortDateString() – @c.DateFinish.ToShortDateString()</td>
-                    <td>@c.Hours</td>
-                    <td>@(c.Status ? "Завершён" : "Активный")</td>
+                    <th>Преподаватель</th>
+                    <th>Предмет</th>
+                    <th>Период</th>
+                    <th>Часы</th>
+                    <th>Статус</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var c in contracts)
+                {
+                    <tr>
+                        <td>@c.WorkerName</td>
+                        <td>@c.SubjectName</td>
+                        <td>@c.DateStart.ToShortDateString() – @c.DateFinish.ToShortDateString()</td>
+                        <td>@c.Hours</td>
+                        <td>@(c.Status ? "Завершён" : "Активный")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
 }
 
 @code {
+    private bool _authorized = false;
+    private bool _checked = false;
     private string searchWorker;
     private string searchSubject;
     private List<GphViewModel> contracts;
 
-    protected override async Task OnInitializedAsync()
+   protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await LoadContracts();
+        if (firstRender && !_checked)
+        {
+            _checked = true;
+
+            await AuthService.InitializeAsync();
+            _authorized = AuthService.IsAuthenticated;
+
+            if (!_authorized)
+            {
+                Nav.NavigateTo("/login", forceLoad: true);
+            }
+            else
+            {
+                await LoadContracts(); // 👈 Только теперь загружаем данные
+                StateHasChanged();
+            }
+        }
     }
+
+    // Убираем OnInitializedAsync — теперь он не нужен
 
     private async Task LoadContracts()
     {

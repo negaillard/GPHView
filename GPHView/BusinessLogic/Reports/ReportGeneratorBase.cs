@@ -21,7 +21,7 @@ namespace BusinessLogic.Reports
 			var section = document.AddSection();
 			section.AddParagraph(Title).Format.Font.Bold = true;
 
-			if (filter is FacSearchModel fac && fac.DateFrom.HasValue && fac.DateTo.HasValue)
+			if (filter is FacSearchModel fac && fac.DateFrom.HasValue && fac.DateTo.HasValue )
 			{
 				section.AddParagraph($"Период: с {fac.DateFrom:dd.MM.yyyy} по {fac.DateTo:dd.MM.yyyy}");
 				section.AddParagraph($"Факультет: {fac.Name}");
