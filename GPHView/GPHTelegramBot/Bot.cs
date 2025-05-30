@@ -226,7 +226,7 @@ namespace GPHTelegramBot
 					{
 						await _bot.SendTextMessageAsync(chatId, "❌ Некорректный выбор факультета. Попробуйте ещё раз.");
 					}
-
+					await SendReportMenu(chatId);
 					return;
 				}
 			}
@@ -344,7 +344,7 @@ namespace GPHTelegramBot
 					{
 						await _bot.SendTextMessageAsync(chatId, "❌ Неверный выбор кафедры. Повторите:");
 					}
-
+					await SendReportMenu(chatId);
 					return;
 				}
 			}
@@ -422,9 +422,16 @@ namespace GPHTelegramBot
 					{
 						await _bot.SendTextMessageAsync(chatId, "Неверный формат даты. Повторите:");
 					}
-
+					await SendReportMenu(chatId);
 					return;
 				}
+			}
+
+			if (message.Text == "/logout")
+			{
+				UserSessionService.ClearSession(chatId);
+				await client.SendTextMessageAsync(chatId, "Вы вышли из системы. До свидания!");
+				return;
 			}
 
 
