@@ -49,11 +49,18 @@ namespace AdminApp
 
 		private async void btnDelete_Click(object sender, EventArgs e)
 		{
-			var selected = lstNaps.SelectedItem as NapViewModel;
-			if (selected != null)
+			try
 			{
-				await APIClient.DeleteRequest($"api/nap/{selected.Id}");
-				LoadData();
+				var selected = lstNaps.SelectedItem as NapViewModel;
+				if (selected != null)
+				{
+					await APIClient.DeleteRequest($"api/nap/{selected.Id}");
+					LoadData();
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 

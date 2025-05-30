@@ -46,11 +46,17 @@ namespace AdminApp
 
 		private async void btnDelete_Click(object sender, EventArgs e)
 		{
-			var selected = lstFacs.SelectedItem as FacViewModel;
-			if (selected != null)
+			try
 			{
-				await APIClient.DeleteRequest($"api/fac/{selected.Id}");
-				LoadData();
+				var selected = lstFacs.SelectedItem as FacViewModel;
+				if (selected != null)
+				{
+					await APIClient.DeleteRequest($"api/fac/{selected.Id}");
+					LoadData();
+				}
+			}
+			catch (Exception ex){
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 

@@ -142,12 +142,16 @@ namespace AdminApp
 				Status = true
 			};
 
+			try
+			{
+				await APIClient.PostRequest<object>("api/gph", model);
 
-
-			await APIClient.PostRequest<object>("api/gph", model);
-
-			MessageBox.Show("Договор успешно создан!", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
-			this.Close();
+				MessageBox.Show("Договор успешно создан!", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				this.Close();
+			}
+			catch (Exception ex){
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private async void cbWorker_TextChanged(object sender, EventArgs e)

@@ -203,9 +203,6 @@ namespace BusinessLogic
 				BankAccountNumber = worker.BankAccountNumber,
 				BankCorrAccount = worker.BankCorrAccount
 			};
-
-			//var generator = new GphContractPdfGenerator();
-			//generator.SavePdf(contractData, filePath);
 		}
 		private void CheckModel(GphBindingModel model, bool withParams = true)
 		{
@@ -219,23 +216,29 @@ namespace BusinessLogic
 			}
 			if (model.DateFinish<model.DateStart)
 			{
-				throw new ArgumentNullException("дата окончания договора не может быть раньше даты начала договора");
+				throw new ArgumentNullException("Дата окончания договора не может быть раньше даты начала договора");
+			}
+			if (DateTime.Now.Date > model.DateStart)
+			{
+				throw new ArgumentNullException("Нельзя создавать договоры задним числом");
 			}
 			if (model.SalaryPerHour <= 0)
 			{
 				throw new ArgumentNullException("Зарплата за час не может быть меньше 0", nameof(model.SalaryPerHour));
 			}
+			if(model.SubjectId <= 0)
+			{
+				throw new ArgumentNullException("Не выбран предмет", nameof(model.SubjectId));
+			}
+			if (model.WorkerId <= 0)
+			{
+				throw new ArgumentNullException("Не выбран работник", nameof(model.WorkerId));
+			}
+			if (model.Hours <= 0)
+			{
+				throw new ArgumentNullException("Не выставлены часы", nameof(model.Hours));
+			}
 			_logger.LogInformation("Gph. SubjectId:{SubjectId}. WorkerId: { WorkerId}. Id: { Id}", model.SubjectId, model.WorkerId, model.Id);
-			//var element = _gphStorage.GetElement(new GphSearchModel
-			//{
-			//	Name = model.Name,
-			//	NapId = model.NapId
-			//});
-
-			//if (element != null && element.Id != model.Id)
-			//{
-			//	throw new InvalidOperationException("Такой предмет на направлении уже есть");
-			//}
 		}
 
 		public PaginatedResult<GphViewModel> Search(GphSearchModel model, int page, int pageSize)

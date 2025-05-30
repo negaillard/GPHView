@@ -20,13 +20,16 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			var result = await APIClient.PostRequest<string>("api/buh", new BuhBindingModel
+			try
 			{
-				Login = txtLogin.Text.Trim(),
-				Password = txtPassword.Text.Trim(),
-			});
-
-			MessageBox.Show(result);
+				var result = await APIClient.PostRequest<string>("api/buh", new BuhBindingModel
+				{
+					Login = txtLogin.Text.Trim(),
+					Password = txtPassword.Text.Trim(),
+				});
+				MessageBox.Show(result);
+			}
+			catch (Exception ex) { MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); }
 
 			this.Close();
 		}

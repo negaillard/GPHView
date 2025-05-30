@@ -49,13 +49,6 @@ namespace AdminApp
 			dtFinish.Value = gph.DateFinish;
 			lbxGroups.DataSource = gph.GroupNames;
 
-			// Группы
-			//foreach (GroupViewModel item in lbGroups.Items)
-			//{
-			//	if (gph.GroupNames.Contains(item.Name))
-			//		lbGroups.SetItemChecked(clbGroups.Items.IndexOf(item), true);
-			//}
-
 			cbxStatus.Checked = gph.Status;
 		}
 
@@ -69,31 +62,43 @@ namespace AdminApp
 
 		private async void cbxStatus_CheckedChanged(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest<object>("api/gph", new GphBindingModel
+			try
 			{
-				Id = _gphId,
-				Status = cbxStatus.Checked,
+				await APIClient.PutRequest<object>("api/gph", new GphBindingModel
+				{
+					Id = _gphId,
+					Status = cbxStatus.Checked,
 
-			});
-
-			// Можно дать уведомление или просто молча принять
-			MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				});
+				MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private async void btnGeneratePdf_Click(object sender, EventArgs e)
 		{
-			var file = await APIClient.GetFile($"api/gph/download-contract/{_gphId}");
-
-			var dialog = new SaveFileDialog
+			try
 			{
-				Filter = "PDF files (*.pdf)|*.pdf",
-				FileName = $"GPH_Contract_{_gphId}.pdf"
-			};
+				var file = await APIClient.GetFile($"api/gph/download-contract/{_gphId}");
 
-			if (dialog.ShowDialog() == DialogResult.OK)
+				var dialog = new SaveFileDialog
+				{
+					Filter = "PDF files (*.pdf)|*.pdf",
+					FileName = $"GPH_Contract_{_gphId}.pdf"
+				};
+
+				if (dialog.ShowDialog() == DialogResult.OK)
+				{
+					File.WriteAllBytes(dialog.FileName, file);
+					MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				}
+			}
+			catch (Exception ex)
 			{
-				File.WriteAllBytes(dialog.FileName, file);
-				MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 	}

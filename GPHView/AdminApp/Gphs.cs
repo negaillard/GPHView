@@ -93,7 +93,7 @@ namespace AdminApp
 			this.Hide();
 			LoadData();
 		}
-		// запасной метод
+
 		private void ConfigureGrid()
 		{
 			dgvGphs.AutoGenerateColumns = false;

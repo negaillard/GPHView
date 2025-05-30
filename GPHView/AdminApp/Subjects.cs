@@ -49,11 +49,17 @@ namespace AdminApp
 
 		private async void btnDelete_Click(object sender, EventArgs e)
 		{
-			var selected = lstSubjects.SelectedItem as SubjectViewModel;
-			if (selected != null)
+			try
 			{
-				await APIClient.DeleteRequest($"api/subject/{selected.Id}");
-				LoadData();
+				var selected = lstSubjects.SelectedItem as SubjectViewModel;
+				if (selected != null)
+				{
+					await APIClient.DeleteRequest($"api/subject/{selected.Id}");
+					LoadData();
+				}
+			}
+			catch (Exception ex) {
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 

@@ -49,12 +49,16 @@ namespace AdminApp
 
 		private async void btnDelete_Click(object sender, EventArgs e)
 		{
-			var selected = lstKafs.SelectedItem as KafViewModel;
-			if (selected != null)
+			try
 			{
-				await APIClient.DeleteRequest($"api/kaf/{selected.Id}");
-				LoadData();
+				var selected = lstKafs.SelectedItem as KafViewModel;
+				if (selected != null)
+				{
+					await APIClient.DeleteRequest($"api/kaf/{selected.Id}");
+					LoadData();
+				}
 			}
+			catch (Exception ex) { MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); }
 		}
 
 		private void btnNaps_Click(object sender, EventArgs e)

@@ -49,14 +49,20 @@ namespace AdminApp
 
 		private async void btnDelete_Click(object sender, EventArgs e)
 		{
-			var selected = lstGroups.SelectedItem as GroupViewModel;
-			if (selected != null)
+			try
 			{
-				await APIClient.DeleteRequest($"api/group/{selected.Id}");
-				LoadData();
+				var selected = lstGroups.SelectedItem as GroupViewModel;
+				if (selected != null)
+				{
+					await APIClient.DeleteRequest($"api/group/{selected.Id}");
+					LoadData();
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
-
 		private void Groups_Load(object sender, EventArgs e)
 		{
 			LoadData();

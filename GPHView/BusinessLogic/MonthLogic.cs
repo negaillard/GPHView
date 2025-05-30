@@ -118,7 +118,7 @@ namespace BusinessLogic
 			}
 			if (model.dateStart > model.dateFinish)
 			{
-				throw new ArgumentNullException("дата окончания не может быть раньше даты начала месяца",
+				throw new ArgumentNullException("Дата окончания не может быть раньше даты начала месяца",
 			   nameof(model.dateFinish));
 			}
 			_logger.LogInformation("Month. DateStart:{dateStart}. DateFinish:{dateFinish}. Id: { Id}",model.dateStart, model.dateFinish, model.Id);

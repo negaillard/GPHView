@@ -124,19 +124,6 @@ namespace AdminApp
 				return;
 			}
 
-			//month.HoursNum = newHours;
-			//month.SalaryPerMonth = newHours * gph.SalaryPerHour;
-
-			//// Отображаем обновлённую зарплату
-			//row.Cells["SalaryPerMonth"].Value = month.SalaryPerMonth.ToString("F2");
-
-			//// Обновляем на сервере
-			//await APIClient.PutRequest<object>("api/month", new MonthBindingModel
-			//{
-			//	Id = month.Id,
-			//	HoursNum = month.HoursNum
-			//});
-
 			try
 			{
 				await APIClient.PutRequest<object>("api/month", new MonthBindingModel

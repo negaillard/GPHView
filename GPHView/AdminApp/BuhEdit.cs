@@ -24,12 +24,15 @@ namespace AdminApp
 
 		private async void btnSave_Click(object sender, EventArgs e)
 		{
-			await APIClient.PutRequest("api/buh", new BuhBindingModel
+			try
 			{
-				Id = buh.Id,
-				Login = txtLogin.Text.Trim(),
-			});
-
+				await APIClient.PutRequest("api/buh", new BuhBindingModel
+				{
+					Id = buh.Id,
+					Login = txtLogin.Text.Trim(),
+				});
+			}
+			catch (Exception ex) { MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); }
 			this.Close();
 		}
 
