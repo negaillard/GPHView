@@ -12,10 +12,12 @@ namespace GPHRestAPI.Controllers
 	public class FacController : ControllerBase
 	{
 		private readonly IFacLogic _facLogic;
+		private readonly ILogger<FacController> _logger;
 
-		public FacController(IFacLogic facLogic)
+		public FacController(IFacLogic facLogic, ILogger<FacController> logger)
 		{
 			_facLogic = facLogic;
+			_logger = logger;
 		}
 
 		// Доступен всем
@@ -23,6 +25,7 @@ namespace GPHRestAPI.Controllers
 		[HttpGet]
 		public IActionResult GetAll()
 		{
+			_logger.LogInformation("Тестовое логирование в Serilog");
 			return Ok(_facLogic.ReadList(null));
 		}
 

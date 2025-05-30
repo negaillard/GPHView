@@ -7,6 +7,7 @@ using DatabaseImplement.Implements;
 using GPHRestAPI;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.OpenApi.Models;
+using Serilog;
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,7 +43,13 @@ builder.Services.AddTransient<WorkerReportGenerator>();
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+Log.Logger = new LoggerConfiguration()
+	.ReadFrom.Configuration(builder.Configuration)
+	.Enrich.FromLogContext()
+	.WriteTo.Console() // чтобы видеть логи при запуске
+	.CreateLogger();
 
+builder.Host.UseSerilog();
 
 // Add services to the container.
 builder.Services.AddAuthentication("DefaultScheme")
