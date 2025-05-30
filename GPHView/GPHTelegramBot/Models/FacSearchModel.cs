@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GPHTelegramBot
+namespace GPHTelegramBot.Models
 {
-	public class FacultyDto
+	public class FacSearchModel
 	{
 		public int? Id { get; set; }
 		public string? Name { get; set; }

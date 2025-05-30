@@ -1,4 +1,5 @@
-﻿using Contracts.SearchModels;
+﻿//using Contracts.SearchModels;
+using GPHTelegramBot.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -189,7 +190,7 @@ namespace GPHTelegramBot
 						var start = _startDates[chatId];
 						var end = _endDates[chatId];
 
-						var requestModel = new FacSearchModel
+						var requestModel = new Models.FacSearchModel
 						{
 							Id = facId,
 							DateFrom = start,
@@ -309,7 +310,7 @@ namespace GPHTelegramBot
 					if (_availableKafs.TryGetValue(chatId, out var kafMap) && kafMap.TryGetValue(message.Text, out var kafId))
 					{
 						var token = UserSessionService.GetToken(chatId);
-						var requestModel = new KafSearchModel
+						var requestModel = new Models.KafSearchModel
 						{
 							Id = kafId,
 							DateFrom = _kafStartDates[chatId],
@@ -386,7 +387,7 @@ namespace GPHTelegramBot
 							await _bot.SendTextMessageAsync(chatId, "Сотрудник не найден");
 							return;
 						}
-						var model = new WorkerReportSearchModel
+						var model = new Models.WorkerReportSearchModel
 						{
 							WorkerId = worker.Id,
 							WorkerName = _workerFullNames[chatId],

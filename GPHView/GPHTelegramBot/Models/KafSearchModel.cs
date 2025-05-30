@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GPHTelegramBot
+namespace GPHTelegramBot.Models
 {
 	public class KafSearchModel
 	{

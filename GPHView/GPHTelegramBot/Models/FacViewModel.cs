@@ -6,14 +6,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GPHTelegramBot
+namespace GPHTelegramBot.Models
 {
-	public class KafViewModel 
+	public class FacViewModel
 	{
-		[DisplayName("Название кафедры")]
+		[DisplayName("Название Факультета")]
 		public string Name { get; set; } = string.Empty;
-
-		public int FacId { get; set; }
 
 		public int Id { get; set; }
 	}
