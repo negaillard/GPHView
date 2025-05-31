@@ -83,7 +83,6 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] WorkerBindingModel model)
 		{
-
 			try
 			{
 				var updated = _workerLogic.Update(model);
