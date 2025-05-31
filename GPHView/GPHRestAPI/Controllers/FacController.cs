@@ -25,7 +25,7 @@ namespace GPHRestAPI.Controllers
 		[HttpGet]
 		public IActionResult GetAll()
 		{
-			_logger.LogInformation("Тестовое логирование в Serilog");
+			_logger.LogInformation("Попытка получения списка факультетов");
 			return Ok(_facLogic.ReadList(null));
 		}
 
@@ -34,8 +34,14 @@ namespace GPHRestAPI.Controllers
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
+			_logger.LogInformation($"Попытка получения факультета по id{id}");
 			var faculty = _facLogic.ReadElement(new FacSearchModel { Id = id });
-			return faculty == null ? NotFound() : Ok(faculty);
+			if (faculty == null) {
+				_logger.LogWarning($"Факультет по id{id} не найден");
+				return NotFound();
+			}
+			_logger.LogInformation($"Факультет по id{id} найден");
+			return Ok(faculty);
 		}
 
 		// Только для админа
@@ -43,9 +49,13 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] FacBindingModel model)
 		{
+			_logger.LogInformation($"Попытка создания факультета c id{model.Id}");
 			if (!_facLogic.Create(model))
+			{
+				_logger.LogWarning($"Факультет c id{model.Id} не был создан");
 				return BadRequest("Ошибка при создании факультета");
-
+			}
+			_logger.LogInformation($"Факультет c id{model.Id} был создан");
 			return Ok("Факультет успешно создан");
 		}
 
@@ -54,9 +64,11 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] FacBindingModel model)
 		{
-			if (!_facLogic.Update(model))
+			if (!_facLogic.Update(model)){
+				_logger.LogWarning($"Факультет c id{model.Id} не был обновлен");
 				return BadRequest("Ошибка при обновлении факультета");
-
+			}
+			_logger.LogInformation($"Факультет c id{model.Id} был обновлен");
 			return Ok("Факультет успешно обновлён");
 		}
 
@@ -66,8 +78,11 @@ namespace GPHRestAPI.Controllers
 		public IActionResult Delete(int id)
 		{
 			if (!_facLogic.Delete(new FacBindingModel { Id = id }))
+			{
+				_logger.LogWarning($"Факультет c id{id} не был удален");
 				return BadRequest("Ошибка при удалении факультета");
-
+			}
+			_logger.LogInformation($"Факультет c id{id} был удален");
 			return Ok("Факультет успешно удалён");
 		}
 	}

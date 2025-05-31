@@ -12,10 +12,12 @@ namespace GPHRestAPI.Controllers
 	public class BuhController : ControllerBase
 	{
 		private readonly IBuhLogic _buhLogic;
+		private readonly ILogger<BuhController> _logger;
 
-		public BuhController(IBuhLogic buhLogic)
+		public BuhController(IBuhLogic buhLogic, ILogger<BuhController> logger)
 		{
 			_buhLogic = buhLogic;
+			_logger = logger;
 		}
 
 		// 🔒 Только для админа
@@ -23,6 +25,7 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult GetAll()
 		{
+			_logger.LogInformation("Попытка получения списка бухгалтеров");
 			return Ok(_buhLogic.ReadList(null));
 		}
 
@@ -31,8 +34,15 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult GetById(int id)
 		{
+			_logger.LogInformation($"Попытка получения бухгалтера по id{id}");
 			var buh = _buhLogic.ReadElement(new BuhSearchModel { Id = id });
-			return buh == null ? NotFound() : Ok(buh);
+			if (buh == null)
+			{
+				_logger.LogWarning($"Бухгалтер по id{id} не найден");
+				return NotFound();
+			}
+			_logger.LogInformation($"Бухгалтер по id{id} найден");
+			return Ok(buh);
 		}
 
 		// 🔒 Только для админа
@@ -40,9 +50,12 @@ namespace GPHRestAPI.Controllers
 		[HttpPost]
 		public IActionResult Create([FromBody] BuhBindingModel model)
 		{
+			_logger.LogInformation($"Попытка создания бухгалтера c id{model.Id}");
 			if (!_buhLogic.Create(model))
-				return BadRequest("Ошибка при создании клиента");
-
+			{
+				_logger.LogWarning($"Бухгалтер c id{model.Id} не был создан");
+				return BadRequest("Ошибка при создании бухгалтера");
+			}
 			return Ok("Клиент успешно создан");
 		}
 
@@ -52,9 +65,12 @@ namespace GPHRestAPI.Controllers
 		public IActionResult Update([FromBody] BuhBindingModel model)
 		{
 			if (!_buhLogic.Update(model))
-				return BadRequest("Ошибка при обновлении клиента");
-
-			return Ok("Клиент обновлён");
+			{
+				_logger.LogWarning($"Бухгалтер c id{model.Id} не был обновлен");
+				return BadRequest("Ошибка при обновлении бухгалтер");
+			}
+			_logger.LogInformation($"Бухгалтер c id{model.Id} был обновлен");
+			return Ok("Бухгалтер обновлён");
 		}
 
 		// 🔒 Только для админа
@@ -63,15 +79,19 @@ namespace GPHRestAPI.Controllers
 		public IActionResult Delete(int id)
 		{
 			if (!_buhLogic.Delete(new BuhBindingModel { Id = id }))
-				return BadRequest("Ошибка при удалении клиента");
-
-			return Ok("Клиент удалён");
+			{
+				_logger.LogWarning($"Бухгалтер c id{id} не был удален");
+				return BadRequest("Ошибка при удалении бухгалтер");
+			}
+			_logger.LogInformation($"Бухгалтер c id{id} был удален");
+			return Ok("Бухгалтер удалён");
 		}
 
 		[AuthorizeAdmin]
 		[HttpGet("search")]
 		public IActionResult Search([FromQuery] PageWorkerSearchModel model)
 		{
+			_logger.LogInformation($"Попытка поиска бухгалтера");
 			return Ok(_buhLogic.Search(model));
 		}
 	}
