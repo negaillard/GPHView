@@ -56,6 +56,7 @@ namespace GPHRestAPI.Controllers
 				_logger.LogWarning($"Бухгалтер c id{model.Id} не был создан");
 				return BadRequest("Ошибка при создании бухгалтера");
 			}
+			_logger.LogInformation($"Бухгалтер c id{model.Id} был создан");
 			return Ok("Клиент успешно создан");
 		}
 
