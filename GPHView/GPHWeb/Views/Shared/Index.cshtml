@@ -1,0 +1,78 @@
+﻿@model GphSearchResult
+
+@{
+    ViewData["Title"] = "Договоры ГПХ";
+}
+
+<h2>Договоры ГПХ</h2>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row mb-2">
+        <div class="col-md-6">
+            <input type="text" name="search" value="@Model.SearchQuery" class="form-control"
+                   placeholder="ФИО или предмет" />
+        </div>
+        <div class="col-md-3">
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="onlyActive"
+                       name="onlyActive" value="true" @(Model.OnlyActive ? "checked" : "") />
+                <label class="form-check-label" for="onlyActive">Только активные</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Поиск</button>
+            <a asp-action="Index" class="btn btn-secondary">Сброс</a>
+        </div>
+    </div>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">Создать договор</a>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model.Gphs.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ФИО</th>
+                <th>Предмет</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Gphs)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.WorkerName</td>
+                    <td>@item.SubjectName</td>
+                    <td>@(item.Status ? "Активен" : "Неактивен")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@i"
+                       asp-route-search="@Model.SearchQuery"
+                       asp-route-onlyActive="@Model.OnlyActive">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+else
+{
+    <p>Нет договоров для отображения.</p>
+}

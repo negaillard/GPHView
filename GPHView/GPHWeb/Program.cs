@@ -1,7 +1,18 @@
+using GPHWeb;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSession(options =>
+{
+	options.IdleTimeout = TimeSpan.FromMinutes(30); // время жизни сессии
+	options.Cookie.HttpOnly = true;
+	options.Cookie.IsEssential = true;
+});
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddHttpClient<APIClient>();
 
 var app = builder.Build();
 
@@ -13,6 +24,10 @@ if (!app.Environment.IsDevelopment())
 	app.UseHsts();
 }
 
+
+
+app.UseSession();
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -22,6 +37,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
 	name: "default",
-	pattern: "{controller=Home}/{action=Index}/{id?}");
+	pattern: "{controller=Gph}/{action=Index}/{id?}");
 
 app.Run();
