@@ -1,13 +1,24 @@
 ﻿using Contracts.ViewModels;
+using Newtonsoft.Json;
 
 namespace GPHWeb.Models
 {
 	public class GphSearchResult
 	{
-		public List<GphViewModel> Gphs { get; set; } = new();
+		[JsonProperty("items")]
+		public List<GphViewModel> Items { get; set; } = new();
+
+		[JsonProperty("totalPages")]
 		public int TotalPages { get; set; }
-		public int Page { get; set; }
+
+		[JsonProperty("currentPage")]
+		public int CurrentPage { get; set; }
+
+		// для UI, не часть JSON
+		[JsonIgnore]
 		public string? SearchQuery { get; set; }
-		//public bool OnlyActive { get; set; }
+
+		[JsonIgnore]
+		public bool OnlyActive { get; set; }
 	}
 }

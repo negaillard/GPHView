@@ -1,0 +1,158 @@
+﻿@using Contracts.ViewModels
+@model GphCreateModel
+@{
+    ViewData["Title"] = "Создание договора ГПХ";
+    Layout = "_Layout";
+}
+
+<h2>Создание договора ГПХ</h2>
+
+<form asp-action="GphCreate" method="post" id="gphForm">
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="FacId">Факультет</label>
+            <select asp-for="FacId" class="form-select" id="facSelect">
+                <option value="">Выберите факультет</option>
+                @foreach (var fac in (List<FacViewModel>)ViewBag.Faculties)
+                {
+                    <option value="@fac.Id">@fac.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="KafId">Кафедра</label>
+            <select asp-for="KafId" class="form-select" id="kafSelect"></select>
+        </div>
+        <div class="col-md-4">
+            <label for="NapId">Направление</label>
+            <select asp-for="NapId" class="form-select" id="napSelect"></select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="SubjectId">Предмет</label>
+            <select asp-for="SubjectId" class="form-select" id="subjectSelect"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Группы</label>
+            <div id="groupsCheckboxes" class="form-check"></div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="WorkerId">Преподаватель</label>
+        <select asp-for="WorkerId" class="form-select" id="workerSelect"></select>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label asp-for="DateStart">Дата начала</label>
+            <input asp-for="DateStart" type="date" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DateFinish">Дата окончания</label>
+            <input asp-for="DateFinish" type="date" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label asp-for="Hours">Часы</label>
+            <input asp-for="Hours" class="form-control" type="number" min="1" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="SalaryPerHour">Ставка (₽/час)</label>
+            <input asp-for="SalaryPerHour" class="form-control" type="number" min="1" step="0.01" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Сохранить</button>
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <script>
+        // Загружаем подкафедры, направления, предметы, группы
+        $('#facSelect').on('change', function () {
+            const facId = $(this).val();
+            $('#kafSelect').empty();
+            $('#napSelect').empty();
+            $('#subjectSelect').empty();
+            $('#groupsCheckboxes').empty();
+            if (!facId) return;
+
+            $.get('/Gph/GetKafs', { facId }, function (data) {
+                $('#kafSelect').append(data.map(k => `<option value="${k.id}">${k.name}</option>`));
+            });
+            if (data.length > 0) {
+                $('#kafSelect').val(data[0].id).trigger('change');
+            }
+        });
+
+        $('#kafSelect').on('change', function () {
+            const kafId = $(this).val();
+            $('#napSelect').empty();
+            $('#subjectSelect').empty();
+            $('#groupsCheckboxes').empty();
+            if (!kafId) return;
+
+            $.get('/Gph/GetNaps', { kafId }, function (data) {
+                $('#napSelect').append(data.map(n => `<option value="${n.id}">${n.name}</option>`));
+            });
+
+            if (data.length > 0) {
+                $('#napSelect').val(data[0].id).trigger('change');
+            }
+        });
+
+        $('#napSelect').on('change', function () {
+            const napId = $(this).val();
+            $('#subjectSelect').empty();
+            $('#groupsCheckboxes').empty();
+            if (!napId) return;
+
+            $.get('/Gph/GetSubjects', { napId }, function (data) {
+                $('#subjectSelect').append(data.map(s => `<option value="${s.id}">${s.name}</option>`));
+            });
+
+            if (data.length > 0) {
+                $('#subjectSelect').val(data[0].id).trigger('change');
+            }
+
+            $.get('/Gph/GetGroups', { napId }, function (groups) {
+                groups.forEach(g => {
+                    const checkbox = `
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="GroupIds" value="${g.id}" id="group_${g.id}">
+                            <label class="form-check-label" for="group_${g.id}">${g.name}</label>
+                        </div>`;
+                    $('#groupsCheckboxes').append(checkbox);
+                });
+            });
+        });
+
+        // Преподаватель select2
+        $('#workerSelect').select2({
+            placeholder: "Введите ФИО",
+            minimumInputLength: 2,
+            ajax: {
+                url: '/Gph/SearchWorkers',
+                dataType: 'json',
+                delay: 300,
+                data: function (params) {
+                    return {
+                        term: params.term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+                }
+            }
+        });
+    </script>
+}

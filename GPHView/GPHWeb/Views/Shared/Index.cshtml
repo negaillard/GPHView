@@ -26,14 +26,14 @@
     </div>
 </form>
 
-<a asp-action="Create" class="btn btn-success mb-3">Создать договор</a>
+<a asp-action="GphCreate" class="btn btn-success mb-3">Создать договор</a>
 
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger">@ViewBag.Error</div>
 }
 
-@if (Model.Gphs.Any())
+@if (Model.Items.Any())
 {
     <table class="table table-bordered">
         <thead>
@@ -41,17 +41,21 @@
                 <th>ID</th>
                 <th>ФИО</th>
                 <th>Предмет</th>
-                <th>Статус</th>
+                <th>Группы</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var item in Model.Gphs)
+            @foreach (var item in Model.Items)
             {
                 <tr>
                     <td>@item.Id</td>
                     <td>@item.WorkerName</td>
                     <td>@item.SubjectName</td>
-                    <td>@(item.Status ? "Активен" : "Неактивен")</td>
+                    <td>@item.GroupNamesDisplay</td>
+                    <td>@item.DateStart</td>
+                    <td>@item.DateFinish</td>
                 </tr>
             }
         </tbody>
