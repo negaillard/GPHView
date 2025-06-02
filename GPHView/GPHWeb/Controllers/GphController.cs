@@ -39,7 +39,7 @@ namespace GPHWeb.Controllers
 			}
 			catch (Exception ex)
 			{
-				ViewBag.Error = ex.Message;
+				ViewBag.Error = "Ошибка при загрузке списка договоров: " + ex.Message;
 				return View(new GphSearchResult());
 			}
 		}
@@ -50,15 +50,22 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
-			ViewBag.Faculties = faculties;
-			var model = new GphCreateModel
+			try
+			{
+				var faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
+				ViewBag.Faculties = faculties;
+			}
+			catch (Exception ex)
+			{
+				TempData["Error"] = "Ошибка при загрузке факультетов: " + ex.Message;
+				ViewBag.Faculties = new List<FacViewModel>();
+			}
+
+			return View(new GphCreateModel
 			{
 				DateStart = DateTime.Today,
 				DateFinish = DateTime.Today
-			};
-
-			return View(model); // пустая форма
+			});
 		}
 
 		[HttpPost]
@@ -70,8 +77,15 @@ namespace GPHWeb.Controllers
 
 			if (!ModelState.IsValid)
 			{
-				var faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
-				ViewBag.Faculties = faculties;
+				try
+				{
+					var faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
+					ViewBag.Faculties = faculties;
+				}
+				catch
+				{
+					ViewBag.Faculties = new List<FacViewModel>();
+				}
 				return View(model);
 			}
 
@@ -94,9 +108,15 @@ namespace GPHWeb.Controllers
 			}
 			catch (Exception ex)
 			{
-				ModelState.AddModelError("", ex.Message);
-				var faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
-				ViewBag.Faculties = faculties;
+				ModelState.AddModelError("", "Ошибка при создании договора: " + ex.Message);
+				try
+				{
+					ViewBag.Faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
+				}
+				catch
+				{
+					ViewBag.Faculties = new List<FacViewModel>();
+				}
 				return View(model);
 			}
 		}
@@ -104,8 +124,15 @@ namespace GPHWeb.Controllers
 		[HttpGet]
 		public async Task<IActionResult> GetKafs(int facId)
 		{
-			var kafs = await _apiClient.GetAsync<List<KafViewModel>>($"api/kaf/byFacId/{facId}");
-			return Json(kafs);
+			try
+			{
+				var kafs = await _apiClient.GetAsync<List<KafViewModel>>($"api/kaf/byFacId/{facId}");
+				return Json(kafs);
+			}
+			catch
+			{
+				return Json(new List<KafViewModel>());
+			}
 		}
 
 		[HttpGet]
@@ -115,8 +142,15 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var naps = await _apiClient.GetAsync<List<NapViewModel>>($"api/nap/byKafId/{kafId}");
-			return Json(naps);
+			try
+			{
+				var naps = await _apiClient.GetAsync<List<NapViewModel>>($"api/nap/byKafId/{kafId}");
+				return Json(naps);
+			}
+			catch
+			{
+				return Json(new List<NapViewModel>());
+			}
 		}
 
 		[HttpGet]
@@ -126,8 +160,15 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var subjects = await _apiClient.GetAsync<List<SubjectViewModel>>($"api/subject/byNapId/{napId}");
-			return Json(subjects);
+			try
+			{
+				var subjects = await _apiClient.GetAsync<List<SubjectViewModel>>($"api/subject/byNapId/{napId}");
+				return Json(subjects);
+			}
+			catch
+			{
+				return Json(new List<SubjectViewModel>());
+			}
 		}
 
 		[HttpGet]
@@ -137,8 +178,15 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var groups = await _apiClient.GetAsync<List<GroupViewModel>>($"api/group/byNapId/{napId}");
-			return Json(groups);
+			try
+			{
+				var groups = await _apiClient.GetAsync<List<GroupViewModel>>($"api/group/byNapId/{napId}");
+				return Json(groups);
+			}
+			catch
+			{
+				return Json(new List<GroupViewModel>());
+			}
 		}
 
 		[HttpGet]
@@ -148,8 +196,16 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var data = await _apiClient.GetAsync<List<WorkerViewModel>>($"api/worker/search?Name={term}&Page=1&PageSize=10");
-			return Json(data);
+			try
+			{
+				var data = await _apiClient.GetAsync<List<WorkerViewModel>>(
+					$"api/worker/search?Name={term}&Page=1&PageSize=10");
+				return Json(data);
+			}
+			catch
+			{
+				return Json(new List<WorkerViewModel>());
+			}
 		}
 
 		[HttpGet]
@@ -159,16 +215,18 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var data = await _apiClient.GetAsync<PaginatedResult<WorkerViewModel>>(
-				$"api/worker/search?query={WebUtility.UrlEncode(term)}&Page=1&PageSize=10");
-
-			var result = data.Items.Select(w => new
+			try
 			{
-				id = w.Id,
-				text = w.Name
-			});
+				var data = await _apiClient.GetAsync<PaginatedResult<WorkerViewModel>>(
+					$"api/worker/search?query={WebUtility.UrlEncode(term)}&Page=1&PageSize=10");
 
-			return Json(result);
+				var result = data.Items.Select(w => new { id = w.Id, text = w.Name });
+				return Json(result);
+			}
+			catch
+			{
+				return Json(new List<object>());
+			}
 		}
 
 		[HttpGet]
@@ -178,36 +236,40 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			// Загрузить данные договора по id из базы или API
-			var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{id}");
-			var subject = await _apiClient.GetAsync<SubjectViewModel>($"api/subject/{gph.SubjectId}");
-			var nap = await _apiClient.GetAsync<NapViewModel>($"api/nap/{subject.NapId}");
-			var kaf = await _apiClient.GetAsync<KafViewModel>($"api/kaf/{nap.KafId}");
-			var fac = await _apiClient.GetAsync<FacViewModel>($"api/fac/{kaf.FacId}");
-
-			if (gph == null)
-				return NotFound();
-
-			// Подготовить модель для представления (ViewModel), например GphViewModel
-			var model = new ContractViewModel
+			try
 			{
-				Id = gph.Id,
-				FacName = fac.Name,
-				KafName = kaf.Name,
-				NapName = nap.Name,
-				Hours = gph.Hours,
-				SalaryPerHour = gph.SalaryPerHour,
+				var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{id}");
+				if (gph == null)
+					return NotFound();
 
-				SubjectName= gph.SubjectName,
-				WorkerName =gph.WorkerName,
+				var subject = await _apiClient.GetAsync<SubjectViewModel>($"api/subject/{gph.SubjectId}");
+				var nap = await _apiClient.GetAsync<NapViewModel>($"api/nap/{subject.NapId}");
+				var kaf = await _apiClient.GetAsync<KafViewModel>($"api/kaf/{nap.KafId}");
+				var fac = await _apiClient.GetAsync<FacViewModel>($"api/fac/{kaf.FacId}");
 
-				DateStart = gph.DateStart,
-				DateFinish = gph.DateFinish,
-				Status = gph.Status,
-				GroupNames = gph.GroupNames,
-			};
+				var model = new ContractViewModel
+				{
+					Id = gph.Id,
+					FacName = fac.Name,
+					KafName = kaf.Name,
+					NapName = nap.Name,
+					Hours = gph.Hours,
+					SalaryPerHour = gph.SalaryPerHour,
+					SubjectName = gph.SubjectName,
+					WorkerName = gph.WorkerName,
+					DateStart = gph.DateStart,
+					DateFinish = gph.DateFinish,
+					Status = gph.Status,
+					GroupNames = gph.GroupNames,
+				};
 
-			return View(model); // Вернуть форму с заблокированными полями
+				return View(model);
+			}
+			catch (Exception ex)
+			{
+				TempData["Error"] = "Ошибка при загрузке договора: " + ex.Message;
+				return RedirectToAction("Index");
+			}
 		}
 
 		[HttpPost]
@@ -217,25 +279,27 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			// Получаем договор по id (пример, зависит от твоей реализации)
-			var contract = await _apiClient.GetAsync<GphViewModel>($"api/gph/{id}");
-			if (contract == null)
+			try
 			{
-				return NotFound();
+				var contract = await _apiClient.GetAsync<GphViewModel>($"api/gph/{id}");
+				if (contract == null)
+					return NotFound();
+
+				contract.Status = Status;
+
+				await _apiClient.PutAsync<object>("api/gph", new GphBindingModel
+				{
+					Id = id,
+					Status = contract.Status,
+				});
+
+				return RedirectToAction("GphView", new { id });
 			}
-
-			// Обновляем статус (например, 1 = активен, 0 = неактивен)
-			contract.Status = Status ? true : false;
-
-			// Сохраняем изменения
-			await _apiClient.PutAsync<object>("api/gph", new GphBindingModel
+			catch (Exception ex)
 			{
-				Id = id,
-				Status = contract.Status,
-			});
-
-			// Перенаправляем на страницу просмотра договора
-			return RedirectToAction("GphView", new { id });
+				TempData["Error"] = "Ошибка при изменении статуса договора: " + ex.Message;
+				return RedirectToAction("GphView", new { id });
+			}
 		}
 
 		[HttpPost]
@@ -256,8 +320,9 @@ namespace GPHWeb.Controllers
 			catch (Exception ex)
 			{
 				TempData["Error"] = "Ошибка при скачивании договора: " + ex.Message;
-				return RedirectToAction("View", new { id });
+				return RedirectToAction("GphView", new { id });
 			}
 		}
 	}
+
 }

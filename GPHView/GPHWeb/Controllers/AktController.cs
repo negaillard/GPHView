@@ -24,23 +24,30 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{gphId}");
-			var akt = await _apiClient.GetAsync<AktViewModel>($"api/akt/byGph/{gphId}");
-			//var months = await _apiClient.GetAsync<List<MonthViewModel>>($"api/month");
-
-			if (gph == null || akt == null)
-				return NotFound();
-
-			var aktViewModel = new WebAktViewModel
+			try
 			{
-				GphId = gphId,
-				WorkerName = gph.WorkerName,
-				DateStart = gph.DateStart,
-				DateFinish = gph.DateFinish,
-				Months = akt.Months,
-			};
+				var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{gphId}");
+				var akt = await _apiClient.GetAsync<AktViewModel>($"api/akt/byGph/{gphId}");
 
-			return View(aktViewModel);
+				if (gph == null || akt == null)
+					return NotFound("Договор или акт не найдены");
+
+				var aktViewModel = new WebAktViewModel
+				{
+					GphId = gphId,
+					WorkerName = gph.WorkerName,
+					DateStart = gph.DateStart,
+					DateFinish = gph.DateFinish,
+					Months = akt.Months,
+				};
+
+				return View(aktViewModel);
+			}
+			catch (Exception ex)
+			{
+				TempData["Error"] = "Ошибка при получении данных акта: " + ex.Message;
+				return View("Error");
+			}
 		}
 
 		[HttpPost]
@@ -50,21 +57,20 @@ namespace GPHWeb.Controllers
 			if (string.IsNullOrEmpty(token))
 				return RedirectToAction("Login", "Auth");
 
-			var month = await _apiClient.GetAsync<MonthViewModel>($"api/month/{id}");
-			if (month == null)
-				return NotFound("Месяц не найден");
-			
-
-			var today = DateTime.Today;
-			if (today < month.dateStart || today > month.dateFinish)
-				return BadRequest("Изменение количества часов запрещено вне диапазона текущего месяца");
-
-			var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{gphId}");
-			if (gph == null)
-				return BadRequest("Ошибка получения договора");
-
 			try
 			{
+				var month = await _apiClient.GetAsync<MonthViewModel>($"api/month/{id}");
+				if (month == null)
+					return NotFound("Месяц не найден");
+
+				var today = DateTime.Today;
+				if (today < month.dateStart || today > month.dateFinish)
+					return BadRequest("Изменение количества часов запрещено вне диапазона текущего месяца");
+
+				var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{gphId}");
+				if (gph == null)
+					return BadRequest("Ошибка получения договора");
+
 				await _apiClient.PutAsync<object>("api/month", new MonthBindingModel
 				{
 					Id = month.Id,
@@ -101,7 +107,7 @@ namespace GPHWeb.Controllers
 			catch (Exception ex)
 			{
 				TempData["Error"] = "Ошибка при скачивании акта: " + ex.Message;
-				return RedirectToAction("View", new { gphid });
+				return RedirectToAction(nameof(AktView), new { gphId = gphid });
 			}
 		}
 	}
