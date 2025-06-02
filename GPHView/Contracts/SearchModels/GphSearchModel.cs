@@ -28,5 +28,7 @@ namespace Contracts.SearchModels
 		/// </summary>
 		public string? WorkerName { get; set; }
 		public string? SubjectName {  get; set; }
+
+		public string? GeneralQuery { get; set; } 
 	}
 }

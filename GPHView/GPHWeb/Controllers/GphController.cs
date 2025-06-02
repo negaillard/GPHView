@@ -25,8 +25,7 @@ namespace GPHWeb.Controllers
 				return RedirectToAction("Login", "Auth");
 
 			var url = $"api/gph/search?" +
-					  $"workerFullName={WebUtility.UrlEncode(search ?? "")}" +
-					  $"&subjectName={WebUtility.UrlEncode(search ?? "")}" +
+					  $"generalQuery={WebUtility.UrlEncode(search ?? "")}" +
 					  $"&status={(onlyActive ? "true" : "")}" +
 					  $"&page={page}&pageSize=20";
 

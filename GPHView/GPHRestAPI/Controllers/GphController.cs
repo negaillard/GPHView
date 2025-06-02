@@ -88,8 +88,7 @@ namespace GPHRestAPI.Controllers
 		[HttpGet("search")]
 		public IActionResult Search(
 			[FromQuery] int? id,
-			[FromQuery] string? workerFullName,
-			[FromQuery] string? subjectName,
+			[FromQuery] string? generalQuery,
 			[FromQuery] bool? status,
 			[FromQuery] int page = 1,
 			[FromQuery] int pageSize = 20)
@@ -98,8 +97,7 @@ namespace GPHRestAPI.Controllers
 			var result = _gphLogic.Search(new GphSearchModel
 			{
 				Id = id,
-				WorkerName = workerFullName,
-				SubjectName = subjectName,
+				GeneralQuery = generalQuery,
 				Status = status
 			}, page, pageSize);
 

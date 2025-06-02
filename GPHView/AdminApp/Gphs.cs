@@ -31,8 +31,7 @@ namespace AdminApp
 
 			var result = await APIClient.GetRequest<PaginatedResult<GphViewModel>>(
 				$"api/gph/search?" +
-				$"workerFullName={searchText}" +
-				$"&subjectName={searchText}" +
+				$"generalQuery={searchText}" +
 				$"&status={(status.HasValue ? status.ToString() : "")}" +
 				$"&page={_page}" +
 				$"&pageSize={PageSize}");

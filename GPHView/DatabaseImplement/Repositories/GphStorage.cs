@@ -53,6 +53,11 @@ namespace DatabaseImplement.Implements
 			if (!string.IsNullOrEmpty(model.SubjectName))
 				query = query.Where(x => x.Subject.Name.Contains(model.SubjectName));
 
+			if (!string.IsNullOrEmpty(model.GeneralQuery))
+				query = query.Where(x =>
+						x.Worker.Name.Contains(model.GeneralQuery) ||
+						x.Subject.Name.Contains(model.GeneralQuery));
+
 			if (model.Status.HasValue)
 				query = query.Where(x => x.Status == model.Status);
 
