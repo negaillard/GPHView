@@ -44,6 +44,7 @@
                 <th>Группы</th>
                 <th>Дата начала</th>
                 <th>Дата окончания</th>
+                <th>Действия</th> 
             </tr>
         </thead>
         <tbody>
@@ -56,6 +57,11 @@
                     <td>@item.GroupNamesDisplay</td>
                     <td>@item.DateStart</td>
                     <td>@item.DateFinish</td>
+                    <td>
+                    <a asp-action="GphView" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                        Просмотр
+                    </a>
+                    </td>
                 </tr>
             }
         </tbody>

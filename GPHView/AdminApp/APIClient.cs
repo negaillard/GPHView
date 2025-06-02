@@ -87,7 +87,6 @@ namespace AdminApp
 		public static async Task<byte[]> GetFile(string requestUrl)
 		{
 			SetToken();
-			using var client = new HttpClient();
 			var response = await _client.GetAsync(requestUrl);
 			response.EnsureSuccessStatusCode();
 			return await response.Content.ReadAsByteArrayAsync();

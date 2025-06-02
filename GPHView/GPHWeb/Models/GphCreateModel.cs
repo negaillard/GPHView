@@ -37,5 +37,7 @@ namespace GPHWeb.Models
 		[Required]
 		[Range(1, 100000)]
 		public double SalaryPerHour { get; set; }
+
+
 	}
 }

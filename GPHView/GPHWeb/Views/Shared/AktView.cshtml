@@ -1,0 +1,111 @@
+﻿@model WebAktViewModel
+
+<h2>Просмотр акта</h2>
+
+<div class="mb-3">
+    <label class="form-label">Номер договора (ID):</label>
+    <input class="form-control" name="gphId" value="@Model.GphId" readonly />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Преподаватель:</label>
+    <input class="form-control" value="@Model.WorkerName" disabled />
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Дата начала:</label>
+        <input class="form-control" value="@Model.DateStart.ToShortDateString()" disabled />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Дата окончания:</label>
+        <input class="form-control" value="@Model.DateFinish.ToShortDateString()" disabled />
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" name="GphId" value="@Model.GphId" />
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Отработанные часы</th>
+                <th>ЗП за месяц</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Months.Count; i++)
+            {
+                <tr data-month-id="@Model.Months[i].Id">
+                    <td>
+                        <input class="form-control" name="dateStart" value="@Model.Months[i].dateStart.ToShortDateString()" disabled />
+                    </td>
+                    <td>
+                        <input class="form-control" name="dateFinish" value="@Model.Months[i].dateFinish.ToShortDateString()" disabled />
+                    </td>
+                    <td>
+                        <input type="number" name="HoursNum" value="@Model.Months[i].HoursNum" class="form-control hours-input" />
+                    </td>
+                    <td>
+                        <input class="form-control salary" name="SalaryPerMonth" value="@Model.Months[i].SalaryPerMonth" disabled />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @* <button id="saveBtn" type="button" class="btn btn-primary">Сохранить изменения</button> *@
+</form>
+
+<div class="d-flex mt-4">
+    <button id="saveBtn" type="button" class="btn btn-primary">
+        Сохранить изменения
+    </button>
+
+    <form asp-action="DownloadAkt" method="post" class="ms-2">
+        <input type="hidden" name="gphId" value="@Model.GphId" />
+        <button type="submit" class="btn btn-success d-flex align-items-center gap-2">
+            <i class="bi bi-download"></i>
+            <span>Скачать акт (PDF)</span>
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+<script>
+    document.querySelectorAll('.hours-input').forEach(input => {
+        input.dataset.oldValue = input.value;
+
+        input.addEventListener('change', async function () {
+            const oldValue = parseInt(this.dataset.oldValue);
+            const newValue = parseInt(this.value);
+
+            if (isNaN(newValue) || newValue < 0) {
+                alert("Введите корректное количество часов");
+                this.value = oldValue;
+                return;
+            }
+
+            if (newValue === oldValue) return;
+
+            const row = this.closest('tr');
+            const monthId = row.dataset.monthId;
+
+            const response = await fetch(`/Akt/UpdateMonthHours?id=${monthId}&newHours=${newValue}&gphId=${@Model.GphId}`, {
+                method: "POST"
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                row.querySelector('.salary').value = result.salary.toFixed(2);
+                this.dataset.oldValue = newValue;
+            } else {
+                const error = await response.text();
+                alert("Ошибка: " + error);
+                this.value = oldValue;
+            }
+        });
+    });
+</script>
+}
+
+

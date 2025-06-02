@@ -1,0 +1,73 @@
+﻿@model ContractViewModel
+
+<h2>Просмотр договора ГПХ</h2>
+
+<form asp-action="GphView" method="post">
+    <div class="mb-3">
+        <label>Факультет</label>
+        <input class="form-control" value="@Model.FacName" disabled />
+    </div>
+    <div class="mb-3">
+        <label>Кафедра</label>
+        <input class="form-control" value="@Model.KafName" disabled />
+    </div>
+    <div class="mb-3">
+        <label>Направление</label>
+        <input class="form-control" value="@Model.NapName" disabled />
+    </div>
+    <div class="mb-3">
+        <label>Предмет</label>
+        <input class="form-control" value="@Model.SubjectName" disabled />
+    </div>
+    <div class="mb-3">
+        <label>Преподаватель</label>
+        <input class="form-control" value="@Model.WorkerName" disabled />
+    </div>
+    <div class="mb-3">
+        <label>Группы</label>
+        <input class="form-control" value="@Model.GroupNamesDisplay" disabled />
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label>Дата начала</label>
+            <input type="date" class="form-control" value="@Model.DateStart.ToString("yyyy-MM-dd")" disabled />
+        </div>
+        <div class="col-md-6">
+            <label>Дата окончания</label>
+            <input type="date" class="form-control" value="@Model.DateFinish.ToString("yyyy-MM-dd")" disabled />
+        </div>
+    </div>
+    <div class="mb-3">
+        <label>Часы</label>
+        <input class="form-control" value="@Model.Hours" disabled />
+    </div>
+    <div class="mb-3">
+        <label>Оплата за час</label>
+        <input class="form-control" value="@Model.SalaryPerHour" disabled />
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="statusCheckbox" name="status" value="true" @(Model.Status ? "checked" : "") disabled />
+        <label class="form-check-label" for="statusCheckbox">Активен</label>
+    </div>
+</form>
+
+<div class="d-flex gap-2 mt-4">
+    <form asp-action="DownloadContract" method="post" class="m-0">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-download"></i> Скачать договор (PDF)
+        </button>
+    </form>
+
+    <a asp-controller="Akt" asp-action="AktView" asp-route-gphId="@Model.Id" class="btn btn-secondary">
+        Перейти к акту
+    </a>
+
+    <form asp-action="GphView" method="post" class="m-0">
+        <input type="hidden" name="status" value="@(Model.Status ? "false" : "true")" />
+        <button type="submit" class="btn btn-primary">
+            @(Model.Status ? "Деактивировать" : "Активировать")
+        </button>
+    </form>
+</div>
