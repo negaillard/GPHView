@@ -130,5 +130,20 @@ namespace GPHWeb.Controllers
 			var data = await _apiClient.GetAsync<List<WorkerViewModel>>($"api/worker/search?Name={term}&Page=1&PageSize=10");
 			return Json(data);
 		}
+
+		[HttpGet]
+		public async Task<IActionResult> SearchWorkers(string term)
+		{
+			var data = await _apiClient.GetAsync<List<WorkerViewModel>>(
+				$"api/worker/search?Name={WebUtility.UrlEncode(term)}&Page=1&PageSize=10");
+
+			var result = data.Select(w => new
+			{
+				id = w.Id,
+				text = w.Name
+			});
+
+			return Json(result);
+		}
 	}
 }

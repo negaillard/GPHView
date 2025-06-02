@@ -42,7 +42,10 @@
 
     <div class="mb-3">
         <label for="WorkerId">Преподаватель</label>
-        <select asp-for="WorkerId" class="form-select" id="workerSelect"></select>
+        <select asp-for="WorkerId" class="form-control" id="workerSelect" style="width: 100%">
+            <option></option> <!-- ОБЯЗАТЕЛЬНО для select2 -->
+        </select>
+        <span asp-validation-for="WorkerId" class="text-danger"></span>
     </div>
 
     <div class="row mb-3">
@@ -75,84 +78,96 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <script>
+  function clearSelects(level) {
+    if (level <= 1) $('#kafSelect').empty();
+    if (level <= 2) $('#napSelect').empty();
+    if (level <= 3) {
+        $('#subjectSelect').empty();
+        $('#groupsCheckboxes').empty();
+    }
+}
         // Загружаем подкафедры, направления, предметы, группы
-        $('#facSelect').on('change', function () {
-            const facId = $(this).val();
-            $('#kafSelect').empty();
-            $('#napSelect').empty();
-            $('#subjectSelect').empty();
-            $('#groupsCheckboxes').empty();
-            if (!facId) return;
+  $('#facSelect').on('change', function () {
+    const facId = $(this).val();
+    clearSelects(1);
+    if (!facId) return;
 
-            $.get('/Gph/GetKafs', { facId }, function (data) {
-                $('#kafSelect').append(data.map(k => `<option value="${k.id}">${k.name}</option>`));
-            });
-            if (data.length > 0) {
-                $('#kafSelect').val(data[0].id).trigger('change');
-            }
+    $.get('/Gph/GetKafs', { facId }, function (kafs) {
+        if (!kafs.length) return;
+        kafs.forEach(k => {
+            $('#kafSelect').append(new Option(k.name, k.id));
         });
 
-        $('#kafSelect').on('change', function () {
-            const kafId = $(this).val();
-            $('#napSelect').empty();
-            $('#subjectSelect').empty();
-            $('#groupsCheckboxes').empty();
-            if (!kafId) return;
+        const firstKafId = kafs[0].id;
+        $('#kafSelect').val(firstKafId);
 
-            $.get('/Gph/GetNaps', { kafId }, function (data) {
-                $('#napSelect').append(data.map(n => `<option value="${n.id}">${n.name}</option>`));
-            });
+        // 💥 вручную вызываем следующий шаг
+        loadNaps(firstKafId);
+    });
+});
 
-            if (data.length > 0) {
-                $('#napSelect').val(data[0].id).trigger('change');
-            }
+function loadNaps(kafId) {
+    clearSelects(2);
+    $.get('/Gph/GetNaps', { kafId }, function (naps) {
+        if (!naps.length) return;
+        naps.forEach(n => {
+            $('#napSelect').append(new Option(n.name, n.id));
         });
 
-        $('#napSelect').on('change', function () {
-            const napId = $(this).val();
-            $('#subjectSelect').empty();
-            $('#groupsCheckboxes').empty();
-            if (!napId) return;
+        const firstNapId = naps[0].id;
+        $('#napSelect').val(firstNapId);
 
-            $.get('/Gph/GetSubjects', { napId }, function (data) {
-                $('#subjectSelect').append(data.map(s => `<option value="${s.id}">${s.name}</option>`));
-            });
+        loadSubjectsAndGroups(firstNapId);
+    });
+}
 
-            if (data.length > 0) {
-                $('#subjectSelect').val(data[0].id).trigger('change');
-            }
-
-            $.get('/Gph/GetGroups', { napId }, function (groups) {
-                groups.forEach(g => {
-                    const checkbox = `
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="GroupIds" value="${g.id}" id="group_${g.id}">
-                            <label class="form-check-label" for="group_${g.id}">${g.name}</label>
-                        </div>`;
-                    $('#groupsCheckboxes').append(checkbox);
-                });
-            });
+function loadSubjectsAndGroups(napId) {
+    clearSelects(3);
+    $.get('/Gph/GetSubjects', { napId }, function (subjects) {
+        subjects.forEach(s => {
+            $('#subjectSelect').append(new Option(s.name, s.id));
         });
+    });
 
-        // Преподаватель select2
-        $('#workerSelect').select2({
-            placeholder: "Введите ФИО",
-            minimumInputLength: 2,
-            ajax: {
-                url: '/Gph/SearchWorkers',
-                dataType: 'json',
-                delay: 300,
-                data: function (params) {
-                    return {
-                        term: params.term
-                    };
-                },
-                processResults: function (data) {
-                    return {
-                        results: data
-                    };
+    $.get('/Gph/GetGroups', { napId }, function (groups) {
+        groups.forEach(g => {
+            const checkbox = `
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="GroupIds" value="${g.id}" id="group_${g.id}">
+                    <label class="form-check-label" for="group_${g.id}">${g.name}</label>
+                </div>`;
+            $('#groupsCheckboxes').append(checkbox);
+        });
+    });
+}
+
+            $('#kafSelect').on('change', function () {
+                const kafId = $(this).val();
+                loadNaps(kafId);
+            });
+
+            $('#napSelect').on('change', function () {
+                const napId = $(this).val();
+                loadSubjectsAndGroups(napId);
+            });
+
+           $(document).ready(function () {
+            $('#workerSelect').select2({
+                placeholder: "Введите ФИО преподавателя",
+                allowClear: true,
+                minimumInputLength: 2,
+                ajax: {
+                    url: '/Gph/SearchWorkers',
+                    dataType: 'json',
+                    delay: 300,
+                    data: function (params) {
+                        return { term: params.term };
+                    },
+                    processResults: function (data) {
+                        return { results: data };
+                    }
                 }
-            }
+            });
         });
     </script>
 }
