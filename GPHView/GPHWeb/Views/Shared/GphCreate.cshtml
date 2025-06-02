@@ -41,10 +41,9 @@
     </div>
 
     <div class="mb-3">
-        <label for="WorkerId">Преподаватель</label>
-        <select asp-for="WorkerId" class="form-control" id="workerSelect" style="width: 100%">
-            <option></option> <!-- ОБЯЗАТЕЛЬНО для select2 -->
-        </select>
+        <label for="workerInput">Преподаватель</label>
+        <input type="text" id="workerInput" class="form-control" autocomplete="off" placeholder="Введите ФИО преподавателя" />
+        <input type="hidden" asp-for="WorkerId" id="workerId" />
         <span asp-validation-for="WorkerId" class="text-danger"></span>
     </div>
 
@@ -74,8 +73,19 @@
 </form>
 
 @section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <link href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <script>
+    $(document).ready(function () {
+        console.log("jQuery loaded");
+        console.log("Select2 is", typeof $.fn.select2); // <-- должно быть "function"
+    });
+</script>
 
     <script>
   function clearSelects(level) {
@@ -151,23 +161,34 @@ function loadSubjectsAndGroups(napId) {
                 loadSubjectsAndGroups(napId);
             });
 
-           $(document).ready(function () {
-            $('#workerSelect').select2({
-                placeholder: "Введите ФИО преподавателя",
-                allowClear: true,
-                minimumInputLength: 2,
-                ajax: {
-                    url: '/Gph/SearchWorkers',
-                    dataType: 'json',
-                    delay: 300,
-                    data: function (params) {
-                        return { term: params.term };
-                    },
-                    processResults: function (data) {
-                        return { results: data };
-                    }
+           $(function() {
+    $("#workerInput").autocomplete({
+        source: function(request, response) {
+            $.ajax({
+                url: '/Gph/SearchWorkers',
+                dataType: 'json',
+                data: { term: request.term },
+                success: function(data) {
+                    response($.map(data, function(item) {
+                        return {
+                            label: item.text,
+                            value: item.text,
+                            id: item.id
+                        };
+                    }));
                 }
             });
-        });
+        },
+        minLength: 2,
+        select: function(event, ui) {
+            $("#workerId").val(ui.item.id);
+        },
+        change: function(event, ui) {
+            if (!ui.item) {
+                $("#workerId").val('');
+            }
+        }
+    });
+});
     </script>
 }

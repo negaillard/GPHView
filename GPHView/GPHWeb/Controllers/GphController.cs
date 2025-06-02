@@ -53,8 +53,13 @@ namespace GPHWeb.Controllers
 
 			var faculties = await _apiClient.GetAsync<List<FacViewModel>>("api/fac");
 			ViewBag.Faculties = faculties;
+			var model = new GphCreateModel
+			{
+				DateStart = DateTime.Today,
+				DateFinish = DateTime.Today
+			};
 
-			return View(new GphCreateModel()); // пустая форма
+			return View(model); // пустая форма
 		}
 
 		[HttpPost]
@@ -133,11 +138,11 @@ namespace GPHWeb.Controllers
 
 		[HttpGet]
 		public async Task<IActionResult> SearchWorkers(string term)
-		{
-			var data = await _apiClient.GetAsync<List<WorkerViewModel>>(
-				$"api/worker/search?Name={WebUtility.UrlEncode(term)}&Page=1&PageSize=10");
+{
+			var data = await _apiClient.GetAsync<PaginatedResult<WorkerViewModel>>(
+				$"api/worker/search?query={WebUtility.UrlEncode(term)}&Page=1&PageSize=10");
 
-			var result = data.Select(w => new
+			var result = data.Items.Select(w => new
 			{
 				id = w.Id,
 				text = w.Name
