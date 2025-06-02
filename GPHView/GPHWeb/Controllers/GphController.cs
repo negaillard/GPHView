@@ -86,7 +86,8 @@ namespace GPHWeb.Controllers
 					DateStart = model.DateStart,
 					DateFinish = model.DateFinish,
 					Hours = model.Hours,
-					SalaryPerHour = model.SalaryPerHour
+					SalaryPerHour = model.SalaryPerHour,
+					Status = true
 				};
 
 				await _apiClient.PostAsync<string>("api/gph", binding);
