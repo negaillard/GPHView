@@ -145,6 +145,13 @@ namespace GPHTelegramBot
 				{
 					if (DateTime.TryParse(message.Text, out var endDate))
 					{
+						var startDate = _startDates[chatId];
+						if (endDate < startDate)
+						{
+							await _bot.SendTextMessageAsync(chatId, "❌ Дата окончания не может быть раньше даты начала. Введите корректную дату окончания:");
+							return;
+						}
+
 						_endDates[chatId] = endDate;
 						_reportStage[chatId] = "report_fac_faculty";
 
@@ -238,6 +245,7 @@ namespace GPHTelegramBot
 				{
 					if (DateTime.TryParse(message.Text, out var date))
 					{
+
 						_kafStartDates[chatId] = date;
 						_reportStage[chatId] = "report_kaf_end";
 						await _bot.SendTextMessageAsync(chatId, "Введите дату окончания (ГГГГ-ММ-ДД):");
@@ -251,9 +259,16 @@ namespace GPHTelegramBot
 
 				if (stage2 == "report_kaf_end")
 				{
-					if (DateTime.TryParse(message.Text, out var date))
+					if (DateTime.TryParse(message.Text, out var dateEnd))
 					{
-						_kafEndDates[chatId] = date;
+						var startDate = _kafStartDates[chatId];
+						if (dateEnd < startDate)
+						{
+							await _bot.SendTextMessageAsync(chatId, "❌ Дата окончания не может быть раньше даты начала. Введите корректную дату окончания:");
+							return;
+						}
+
+						_kafEndDates[chatId] = dateEnd;
 						_reportStage[chatId] = "report_kaf_faculty";
 
 						// Загружаем факультеты
@@ -379,6 +394,13 @@ namespace GPHTelegramBot
 				{
 					if (DateTime.TryParse(message.Text, out var dateEnd))
 					{
+						var startDate = _workerStartDates[chatId];
+						if (dateEnd < startDate)
+						{
+							await _bot.SendTextMessageAsync(chatId, "❌ Дата окончания не может быть раньше даты начала. Повторите ввод:");
+							return;
+						}
+
 						var token = UserSessionService.GetToken(chatId);
 						var encoded = Uri.EscapeDataString(_workerFullNames[chatId]);
 						var worker = await _apiClient.GetAsync<WorkerViewModel>($"api/worker/getbyname?name={encoded}", token);

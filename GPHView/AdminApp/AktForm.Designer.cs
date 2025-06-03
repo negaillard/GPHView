@@ -143,6 +143,7 @@
 			dgvMonths.Size = new Size(1099, 343);
 			dgvMonths.TabIndex = 1;
 			dgvMonths.CellEndEdit += dgvMonths_CellEndEdit;
+			dgvMonths.DataError += dgvMonths_DataError;
 			// 
 			// btnGeneratePdf
 			// 

@@ -112,7 +112,7 @@ namespace GPHRestAPI.Controllers
 			{
 				_logger.LogInformation($"Формирование договора, выгрузка документа по номеру: {id}");
 				var data = _gphLogic.GetContractData(id); // собираем GphContractData
-				var generator = new GphContractPdfGenerator();
+				var generator = new NewGphPdfGenerator();
 
 				using var stream = new MemoryStream();
 				var document = generator.CreateDocument(data);

@@ -100,8 +100,17 @@ namespace AdminApp
 			var month = row.DataBoundItem as MonthViewModel;
 			if (month == null) return;
 
+			// Проверка на пустое значение
+			var cellValue = row.Cells["HoursNum"].Value?.ToString()?.Trim();
+			if (string.IsNullOrEmpty(cellValue))
+			{
+				MessageBox.Show("Поле количества часов не может быть пустым");
+				row.Cells["HoursNum"].Value = month.HoursNum;
+				return;
+			}
+
 			// Парсим новое значение
-			if (!int.TryParse(row.Cells["HoursNum"].Value?.ToString(), out int newHours))
+			if (!int.TryParse(cellValue, out int newHours))
 			{
 				MessageBox.Show("Введите корректное количество часов");
 				row.Cells["HoursNum"].Value = month.HoursNum;
@@ -131,11 +140,11 @@ namespace AdminApp
 					Id = month.Id,
 					HoursNum = newHours,
 					SalaryPerMonth = newHours * gph.SalaryPerHour,
-					// эти поля не меняются
 					AktId = month.AktId,
 					dateStart = month.dateStart,
 					dateFinish = month.dateFinish,
 				});
+
 				month.SalaryPerMonth = newHours * gph.SalaryPerHour;
 				row.Cells["SalaryPerMonth"].Value = month.SalaryPerMonth.ToString("F2");
 			}
@@ -143,9 +152,18 @@ namespace AdminApp
 			{
 				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 				row.Cells["HoursNum"].Value = month.HoursNum;
-
 			}
+		}
 
+		private void dgvMonths_DataError(object sender, DataGridViewDataErrorEventArgs e)
+		{
+			// подавляем ошибку привязки данных
+			if (e.Exception is ArgumentException && e.Context == DataGridViewDataErrorContexts.Commit)
+			{
+				MessageBox.Show("Пожалуйста, введите целое число в поле 'Часы'.");
+				e.ThrowException = false;
+				e.Cancel = true;
+			}
 		}
 
 		private async void btnGeneratePdf_Click(object sender, EventArgs e)

@@ -24,7 +24,19 @@ namespace BusinessLogic
 		private readonly IMonthLogic _monthLogic;
 		private readonly IWorkerStorage _workerStorage;
 		private readonly ISubjectStorage _subjectStorage;
-		public GphLogic(ILogger<GphLogic> logger, IGphStorage gphStorage, IAktLogic aktLogic, IMonthLogic monthLogic, IWorkerStorage workerStorage, ISubjectStorage subjectStorage	)
+		private readonly INapStorage _napStorage;
+		private readonly IKafStorage _kafStorage;
+		private readonly IFacStorage _facStorage;
+
+		public GphLogic(ILogger<GphLogic> logger, 
+						IGphStorage gphStorage, 
+						IAktLogic aktLogic, 
+						IMonthLogic monthLogic, 
+						IWorkerStorage workerStorage, 
+						ISubjectStorage subjectStorage, 
+						INapStorage napStorage, 
+						IKafStorage kafStorage,
+						IFacStorage facStorage)
 		{
 			_logger = logger;
 			_gphStorage = gphStorage;
@@ -32,6 +44,9 @@ namespace BusinessLogic
 			_monthLogic = monthLogic;
 			_workerStorage = workerStorage;
 			_subjectStorage = subjectStorage;
+			_napStorage = napStorage;
+			_kafStorage = kafStorage;
+			_facStorage = facStorage;
 		}
 		public List<GphViewModel>? ReadList(GphSearchModel? model)
 		{
@@ -181,12 +196,28 @@ namespace BusinessLogic
 			if (subject == null)
 				throw new Exception("Предмет не найден");
 
+			var nap = _napStorage.GetElement(new NapSearchModel { Id = subject.NapId });
+			if (nap == null)
+				throw new Exception("Направление не найдено");
+
+			var kaf = _kafStorage.GetElement(new KafSearchModel { Id = nap.KafId });
+			if (kaf == null)
+				throw new Exception("Кафедра не найдена");
+
+			var fac = _facStorage.GetElement(new FacSearchModel { Id = kaf.FacId });
+			if (kaf == null)
+				throw new Exception("Факультет не найден");
+
 			return new GphContractData
 			{
 				GphId = gph.Id,
+				FacultyName = fac.Name,
+				KafName = kaf.Name,
+				NapName = nap.Name,
 				WorkerName = worker.Name,
 				WorkerPost = worker.Post,
 				WorkerRank = worker.Rank,
+				WorkerRegistrationAddress = worker.RegistrationAddress,
 				SubjectName = subject.Name,
 				GroupNames = gph.GroupNames,
 				DateStart = gph.DateStart,

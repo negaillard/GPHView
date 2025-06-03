@@ -9,10 +9,15 @@ namespace Contracts.BindingModels
 	public class GphContractData
 	{
 		public int GphId { get; set; }
+		public string FacultyName { get; set; } = string.Empty;
+		public string KafName { get; set; } = string.Empty;
+		public string NapName { get; set; } = string.Empty;
 		public string WorkerName { get; set; } = string.Empty;
 		public string WorkerPost { get; set; } = string.Empty;
 		public string WorkerRank { get; set; } = string.Empty;
 		public string SubjectName { get; set; } = string.Empty;
+		public string WorkerRegistrationAddress { get; set; } = string.Empty;
+
 		public List<string> GroupNames { get; set; } = new();
 		public DateTime DateStart { get; set; }
 		public DateTime DateFinish { get; set; }
@@ -27,5 +32,6 @@ namespace Contracts.BindingModels
 		public string BankBik { get; set; } = string.Empty;
 		public string BankAccountNumber { get; set; } = string.Empty;
 		public string BankCorrAccount { get; set; } = string.Empty;
+		
 	}
 }
