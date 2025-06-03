@@ -27,21 +27,62 @@ namespace BusinessLogic.Reports.Implements
 			var result = new List<(string[], string[])>();
 			var kafs = _kafStorage.GetFilteredList(new KafSearchModel { FacId = filter.Id });
 
-			result.Add((new[] { "Кафедра", "Количество договоров", "Часы" }, Array.Empty<string>()));
+			// Заголовки таблицы
+			result.Add((
+				new[] { "Кафедра", "Количество договоров", "Часы", "% от общего количества часов" },
+				Array.Empty<string>()));
+
+			int totalContracts = 0;
+			int totalHours = 0;
+
+			// Промежуточный список, чтобы потом добавить итоговую строку
+			var kafData = new List<(string KafName, int Contracts, int Hours)>();
 
 			foreach (var kaf in kafs)
 			{
 				var gphs = _gphStorage.GetListByKafId(kaf.Id);
 
-				// Применяем фильтрацию по датам начала
 				if (filter.DateFrom.HasValue)
 					gphs = gphs.Where(g => g.DateStart >= filter.DateFrom.Value).ToList();
 				if (filter.DateTo.HasValue)
 					gphs = gphs.Where(g => g.DateStart <= filter.DateTo.Value).ToList();
 
 				var hours = gphs.Sum(g => g.Hours);
-				result.Add((Array.Empty<string>(), new[] { kaf.Name, gphs.Count.ToString(), hours.ToString() }));
+				var contracts = gphs.Count;
+
+				totalHours += hours;
+				totalContracts += contracts;
+
+				kafData.Add((kaf.Name, contracts, hours));
 			}
+
+			// Добавляем строки отчёта с вычислением процентов
+			foreach (var row in kafData)
+			{
+				double percent = totalHours > 0 ? (100.0 * row.Hours / totalHours) : 0;
+				result.Add((
+					Array.Empty<string>(),
+					new[]
+					{
+				row.KafName,
+				row.Contracts.ToString(),
+				row.Hours.ToString(),
+				percent.ToString("F2") + "%"
+					}
+				));
+			}
+
+			// Итоговая строка
+			result.Add((
+				Array.Empty<string>(),
+				new[]
+				{
+			"ИТОГО",
+			totalContracts.ToString(),
+			totalHours.ToString(),
+			"100%"
+				}
+			));
 
 			return result;
 		}

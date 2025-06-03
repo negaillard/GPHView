@@ -24,7 +24,9 @@ namespace BusinessLogic.Reports.Implements
 		protected override List<(string[] Columns, string[] Values)> CollectData(WorkerReportSearchModel filter)
 		{
 			var result = new List<(string[], string[])>();
-			result.Add((new[] { "Кафедра", "Договоров", "Часы" }, Array.Empty<string>()));
+			result.Add((
+				new[] { "Кафедра", "Договоров", "Часы", "% от всех часов" },
+				Array.Empty<string>()));
 
 			// Получаем все ГПХ-договоры по сотруднику за указанный период
 			var gphs = _gphStorage.GetFullList()
@@ -33,13 +35,13 @@ namespace BusinessLogic.Reports.Implements
 							g.DateStart <= filter.EndDate)
 				.ToList();
 
-			// Группируем по кафедре
+			// Группируем по предметам (SubjectId), получаем кафедры
 			var grouped = gphs
-				.GroupBy(g => g.SubjectId) // получаем по SubjectId
+				.GroupBy(g => g.SubjectId)
 				.Select(g =>
 				{
-					var kafId = _kafStorage.GetBySubjectId(g.Key)?.Id ?? 0;
-					var kafName = _kafStorage.GetElement(new KafSearchModel { Id = kafId })?.Name ?? "Неизвестно";
+					var kaf = _kafStorage.GetBySubjectId(g.Key);
+					var kafName = _kafStorage.GetElement(new KafSearchModel { Id = kaf?.Id ?? 0 })?.Name ?? "Неизвестно";
 					return new
 					{
 						KafName = kafName,
@@ -53,12 +55,34 @@ namespace BusinessLogic.Reports.Implements
 					Kaf = k.Key,
 					TotalContracts = k.Sum(x => x.Count),
 					TotalHours = k.Sum(x => x.Hours)
-				});
+				})
+				.ToList();
 
+			// Подсчёт общих часов
+			int totalContracts = grouped.Sum(x => x.TotalContracts);
+			int totalHours = grouped.Sum(x => x.TotalHours);
+
+			// Добавление строк
 			foreach (var item in grouped)
 			{
-				result.Add((Array.Empty<string>(), new[] { item.Kaf, item.TotalContracts.ToString(), item.TotalHours.ToString() }));
-			}
+				double percent = totalHours > 0 ? (100.0 * item.TotalHours / totalHours) : 0;
+				result.Add((Array.Empty<string>(), new[]
+				{
+					item.Kaf,
+					item.TotalContracts.ToString(),
+					item.TotalHours.ToString(),
+					percent.ToString("F2") + "%"
+					}));
+				}
+
+			// Итоговая строка
+			result.Add((Array.Empty<string>(), new[]
+			{
+		"ИТОГО",
+		totalContracts.ToString(),
+		totalHours.ToString(),
+		"100%"
+	}));
 
 			return result;
 		}

@@ -50,7 +50,7 @@ namespace BusinessLogic.Reports
 			table.Borders.Width = 0.75;
 
 			for (int i = 0; i < columnCount; i++)
-				table.AddColumn("5cm");
+				table.AddColumn("4cm");
 
 			// Header
 			var header = table.AddRow();

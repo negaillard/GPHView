@@ -26,7 +26,13 @@ namespace BusinessLogic.Reports.Implements
 			var result = new List<(string[], string[])>();
 			var naps = _napStorage.GetFilteredList(new NapSearchModel { KafId = filter.Id });
 
-			result.Add((new[] { "Направление", "Количество договоров", "Часы" }, Array.Empty<string>()));
+			result.Add((new[] { "Направление", "Количество договоров", "Часы", "% от общего количества часов" }, Array.Empty<string>()));
+
+			int totalContracts = 0;
+			int totalHours = 0;
+
+			// Промежуточный список, чтобы потом добавить итоговую строку
+			var napData = new List<(string NapName, int Contracts, int Hours)>();
 
 			foreach (var nap in naps)
 			{
@@ -39,8 +45,41 @@ namespace BusinessLogic.Reports.Implements
 					gphs = gphs.Where(g => g.DateStart <= filter.DateTo.Value).ToList();
 
 				var hours = gphs.Sum(g => g.Hours);
-				result.Add((Array.Empty<string>(), new[] { nap.Name, gphs.Count.ToString(), hours.ToString() }));
+				var contracts = gphs.Count;
+
+				totalHours += hours;
+				totalContracts += contracts;
+
+				napData.Add((nap.Name, contracts, hours));
 			}
+
+			// Добавляем строки отчёта с вычислением процентов
+			foreach (var row in napData)
+			{
+				double percent = totalHours > 0 ? (100.0 * row.Hours / totalHours) : 0;
+				result.Add((
+					Array.Empty<string>(),
+					new[]
+					{
+				row.NapName,
+				row.Contracts.ToString(),
+				row.Hours.ToString(),
+				percent.ToString("F2") + "%"
+					}
+				));
+			}
+
+			// Итоговая строка
+			result.Add((
+				Array.Empty<string>(),
+				new[]
+				{
+			"ИТОГО",
+			totalContracts.ToString(),
+			totalHours.ToString(),
+			"100%"
+				}
+			));
 
 			return result;
 		}
