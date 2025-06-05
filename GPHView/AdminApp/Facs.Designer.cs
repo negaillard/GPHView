@@ -26,6 +26,9 @@
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
+		/// 
+		private Size originalFormSize;
+		private Dictionary<Control, Rectangle> originalControlBounds = new();
 		private void InitializeComponent()
 		{
 			lstFacs = new ListBox();
@@ -135,11 +138,13 @@
 			Controls.Add(btnEdit);
 			Controls.Add(btnCreate);
 			Controls.Add(lstFacs);
-			FormBorderStyle = FormBorderStyle.FixedDialog;
-			MaximizeBox = false;
+			FormBorderStyle = FormBorderStyle.FixedSingle;
+			MaximizeBox = true;
 			Name = "Facs";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Факультеты";
+			Load += Facs_Load;
+			Resize += Facs_Resize;
 			ResumeLayout(false);
 		}
 

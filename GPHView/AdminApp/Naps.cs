@@ -16,6 +16,44 @@ namespace AdminApp
 		private readonly int _kafId;
 		private List<NapViewModel> _naps = new();
 
+		private void Naps_Resize(object sender, EventArgs e)
+		{
+			if (WindowState == FormWindowState.Maximized)
+			{
+				ScaleControls();
+			}
+			else if (WindowState == FormWindowState.Normal)
+			{
+				ResetControlSizes();
+			}
+		}
+
+		private void ScaleControls()
+		{
+			float xRatio = (float)ClientSize.Width / originalFormSize.Width;
+			float yRatio = (float)ClientSize.Height / originalFormSize.Height;
+
+			foreach (var pair in originalControlBounds)
+			{
+				var ctrl = pair.Key;
+				var bounds = pair.Value;
+
+				ctrl.SetBounds(
+					(int)(bounds.X * xRatio),
+					(int)(bounds.Y * yRatio),
+					(int)(bounds.Width * xRatio),
+					(int)(bounds.Height * yRatio)
+				);
+			}
+		}
+
+		private void ResetControlSizes()
+		{
+			foreach (var pair in originalControlBounds)
+			{
+				pair.Key.Bounds = pair.Value;
+			}
+		}
 		public Naps(int kafId)
 		{
 			_kafId = kafId;
@@ -91,6 +129,12 @@ namespace AdminApp
 		private void Naps_Load(object sender, EventArgs e)
 		{
 			LoadData();
+			originalFormSize = this.ClientSize;
+
+			foreach (Control ctrl in Controls)
+			{
+				originalControlBounds[ctrl] = ctrl.Bounds;
+			}
 		}
 	}
 }

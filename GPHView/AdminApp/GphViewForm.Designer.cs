@@ -29,7 +29,8 @@ namespace AdminApp
 		/// the contents of this method with the code editor.
 		/// </summary>
 
-
+		private Size originalFormSize;
+		private Dictionary<Control, Rectangle> originalControlBounds = new();
 		private void InitializeComponent()
 		{
 			label1 = new Label();
@@ -324,7 +325,10 @@ namespace AdminApp
 			Name = "GphViewForm";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Просмотр договора";
+			FormBorderStyle = FormBorderStyle.FixedSingle;
+			MaximizeBox = true;
 			Load += GphViewForm_Load;
+			Resize += GphViewForm_Resize;
 			ResumeLayout(false);
 			PerformLayout();
 		}

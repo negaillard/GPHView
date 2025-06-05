@@ -26,6 +26,9 @@
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
+		/// 
+		private Size originalFormSize;
+		private Dictionary<Control, Rectangle> originalControlBounds = new();
 		private void InitializeComponent()
 		{
 			txtSearch = new TextBox();
@@ -175,6 +178,10 @@
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Работники";
 			((System.ComponentModel.ISupportInitialize)dgvGphs).EndInit();
+			FormBorderStyle = FormBorderStyle.FixedSingle;
+			MaximizeBox = true;
+			Load += Gphs_Load;
+			Resize += Gphs_Resize;
 			ResumeLayout(false);
 			PerformLayout();
 		}

@@ -17,6 +17,57 @@ namespace AdminApp
 		{
 			InitializeComponent();
 		}
+		private void MainForm_Load(object sender, EventArgs e)
+		{
+			// Сохраняем исходный размер формы и положения всех контролов
+			originalFormSize = this.ClientSize;
+
+			foreach (Control ctrl in Controls)
+			{
+				originalControlBounds[ctrl] = ctrl.Bounds;
+			}
+		}
+
+		private void MainForm_Resize(object sender, EventArgs e)
+		{
+			// При развороте — масштабируем кнопки
+			// При возврате — восстанавливаем оригинальные размеры
+			if (WindowState == FormWindowState.Maximized)
+			{
+				ScaleControls();
+			}
+			else if (WindowState == FormWindowState.Normal)
+			{
+				ResetControlSizes();
+			}
+		}
+
+		private void ScaleControls()
+		{
+			float xRatio = (float)ClientSize.Width / originalFormSize.Width;
+			float yRatio = (float)ClientSize.Height / originalFormSize.Height;
+
+			foreach (var pair in originalControlBounds)
+			{
+				Control ctrl = pair.Key;
+				Rectangle original = pair.Value;
+
+				ctrl.SetBounds(
+					(int)(original.X * xRatio),
+					(int)(original.Y * yRatio),
+					(int)(original.Width * xRatio),
+					(int)(original.Height * yRatio)
+				);
+			}
+		}
+
+		private void ResetControlSizes()
+		{
+			foreach (var pair in originalControlBounds)
+			{
+				pair.Key.Bounds = pair.Value;
+			}
+		}
 
 		private void btnFacs_Click(object sender, EventArgs e)
 		{

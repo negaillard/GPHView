@@ -26,6 +26,9 @@
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
+		/// 
+		private Size originalFormSize;
+		private Dictionary<Control, Rectangle> originalControlBounds = new();
 		private void InitializeComponent()
 		{
 			groupBox1 = new GroupBox();
@@ -175,6 +178,9 @@
 			groupBox1.ResumeLayout(false);
 			groupBox1.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)dgvMonths).EndInit();
+			FormBorderStyle = FormBorderStyle.FixedSingle;
+			MaximizeBox = true;
+			Resize += AktForm_Resize;
 			ResumeLayout(false);
 		}
 

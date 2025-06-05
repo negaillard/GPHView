@@ -26,6 +26,9 @@
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
+		/// 
+		private Size originalFormSize;
+		private Dictionary<Control, Rectangle> originalControlBounds = new();
 		private void InitializeComponent()
 		{
 			lstSubjects = new ListBox();
@@ -116,9 +119,10 @@
 			Name = "Subjects";
 			Text = "Предметы";
 			StartPosition = FormStartPosition.CenterScreen;
-			FormBorderStyle = FormBorderStyle.FixedDialog;
-			MaximizeBox = false;
+			FormBorderStyle = FormBorderStyle.FixedSingle;
+			MaximizeBox = true;
 			Load += Subjects_Load;
+			Resize += Subjects_Resize;
 			ResumeLayout(false);
 		}
 

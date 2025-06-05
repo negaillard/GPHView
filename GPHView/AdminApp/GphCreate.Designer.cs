@@ -26,6 +26,9 @@
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
+		/// 
+		private Size originalFormSize;
+		private Dictionary<Control, Rectangle> originalControlBounds = new();
 		private void InitializeComponent()
 		{
 			label1 = new Label();
@@ -294,7 +297,10 @@
 			Name = "GphCreate";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Создание договора";
+			FormBorderStyle = FormBorderStyle.FixedSingle;
+			MaximizeBox = true;
 			Load += GphCreate_Load;
+			Resize += GphCreate_Resize;
 			ResumeLayout(false);
 			PerformLayout();
 		}
