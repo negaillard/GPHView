@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -25,6 +26,20 @@ namespace AdminApp
 		{
 			try
 			{
+				string subjectName = txtName.Text.Trim();
+
+				// Проверка: название должно содержать только кириллические буквы, пробелы или дефис
+				if (string.IsNullOrWhiteSpace(subjectName) || !Regex.IsMatch(subjectName, @"^[А-Яа-яЁё\s\-]+$"))
+				{
+					MessageBox.Show(
+						"Название предмета должно содержать только буквы кириллицы и может включать пробелы или дефис.",
+						"Некорректное название",
+						MessageBoxButtons.OK,
+						MessageBoxIcon.Warning
+					);
+					return;
+				}
+
 				var result = await APIClient.PostRequest<string>("api/subject", new SubjectBindingModel
 				{
 					Name = txtName.Text.Trim(),

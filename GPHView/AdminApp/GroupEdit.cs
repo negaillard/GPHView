@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -26,6 +27,19 @@ namespace AdminApp
 		{
 			try
 			{
+				string groupName = txtName.Text.Trim();
+
+				// Разрешены: кириллица, цифры, дефис, пробел
+				if (string.IsNullOrWhiteSpace(groupName) || !Regex.IsMatch(groupName, @"^[А-Яа-яЁё0-9\- ]+$"))
+				{
+					MessageBox.Show(
+						"Название группы может содержать только буквы кириллицы, цифры, пробелы и дефис.",
+						"Некорректное название",
+						MessageBoxButtons.OK,
+						MessageBoxIcon.Warning
+					);
+					return;
+				}
 				await APIClient.PutRequest("api/group", new GroupBindingModel
 				{
 					Id = group.Id,

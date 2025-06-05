@@ -32,7 +32,12 @@ namespace AdminApp
 			var dateFrom = dtStart.Value.Date;
 			var dateTo = dtFinish.Value.Date;
 
-			
+			if (dateFrom > dateTo)
+			{
+				MessageBox.Show("Дата начала не может быть позже даты окончания.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
+			}
+
 			if (_facId.HasValue)
 			{
 				var fac = await APIClient.GetRequest<FacViewModel>($"api/fac/{_facId}");
