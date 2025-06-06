@@ -50,14 +50,21 @@ namespace GPHRestAPI.Controllers
 		[HttpPost]
 		public IActionResult Create([FromBody] BuhBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания бухгалтера c id{model.Id}");
-			if (!_buhLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Бухгалтер c id{model.Id} не был создан");
-				return BadRequest("Ошибка при создании бухгалтера");
+				_logger.LogInformation($"Попытка создания бухгалтера c id{model.Id}");
+				if (!_buhLogic.Create(model))
+				{
+					_logger.LogWarning($"Бухгалтер c id{model.Id} не был создан");
+					return BadRequest("Ошибка при создании бухгалтера");
+				}
+				_logger.LogInformation($"Бухгалтер c id{model.Id} был создан");
+				return Ok("Клиент успешно создан");
 			}
-			_logger.LogInformation($"Бухгалтер c id{model.Id} был создан");
-			return Ok("Клиент успешно создан");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании бухгатера" + ex.Message);
+			}
 		}
 
 		// 🔒 Только для админа
@@ -65,13 +72,20 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] BuhBindingModel model)
 		{
-			if (!_buhLogic.Update(model))
+			try
 			{
-				_logger.LogWarning($"Бухгалтер c id{model.Id} не был обновлен");
-				return BadRequest("Ошибка при обновлении бухгалтер");
+				if (!_buhLogic.Update(model))
+				{
+					_logger.LogWarning($"Бухгалтер c id{model.Id} не был обновлен");
+					return BadRequest("Ошибка при обновлении бухгалтер");
+				}
+				_logger.LogInformation($"Бухгалтер c id{model.Id} был обновлен");
+				return Ok("Бухгалтер обновлён");
 			}
-			_logger.LogInformation($"Бухгалтер c id{model.Id} был обновлен");
-			return Ok("Бухгалтер обновлён");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении бухгалтера" + ex.Message);
+			}
 		}
 
 		// 🔒 Только для админа

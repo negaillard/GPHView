@@ -52,27 +52,41 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] GroupBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания группы c id{model.Id}");
-			if (!_groupLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Группа c id{model.Id} не была создана");
-				return BadRequest("Ошибка при создании группы");
+				_logger.LogInformation($"Попытка создания группы c id{model.Id}");
+				if (!_groupLogic.Create(model))
+				{
+					_logger.LogWarning($"Группа c id{model.Id} не была создана");
+					return BadRequest("Ошибка при создании группы");
+				}
+				_logger.LogInformation($"Группа c id{model.Id} была создана");
+				return Ok("Группа создана");
 			}
-			_logger.LogInformation($"Группа c id{model.Id} была создана");
-			return Ok("Группа создана");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании группы" + ex.Message);
+			}
 		}
 
 		[HttpPut]
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] GroupBindingModel model)
 		{
-			if (!_groupLogic.Update(model))
+			try
 			{
-				_logger.LogWarning($"Группа c id{model.Id} не была обновлена");
-				return BadRequest("Ошибка при обновлении группы");
+				if (!_groupLogic.Update(model))
+				{
+					_logger.LogWarning($"Группа c id{model.Id} не была обновлена");
+					return BadRequest("Ошибка при обновлении группы");
+				}
+				_logger.LogInformation($"Группа c id{model.Id} был обновлена");
+				return Ok("Группа обновлена");
 			}
-			_logger.LogInformation($"Группа c id{model.Id} был обновлена");
-			return Ok("Группа обновлена");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении группы" + ex.Message);
+			}
 		}
 
 		[HttpDelete("{id}")]

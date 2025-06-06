@@ -49,14 +49,21 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] FacBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания факультета c id{model.Id}");
-			if (!_facLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Факультет c id{model.Id} не был создан");
-				return BadRequest("Ошибка при создании факультета");
+				_logger.LogInformation($"Попытка создания факультета c id{model.Id}");
+				if (!_facLogic.Create(model))
+				{
+					_logger.LogWarning($"Факультет c id{model.Id} не был создан");
+					return BadRequest("Ошибка при создании факультета");
+				}
+				_logger.LogInformation($"Факультет c id{model.Id} был создан");
+				return Ok("Факультет успешно создан");
 			}
-			_logger.LogInformation($"Факультет c id{model.Id} был создан");
-			return Ok("Факультет успешно создан");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании факультета" + ex.Message);
+			}
 		}
 
 		// Только для админа
@@ -64,12 +71,20 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] FacBindingModel model)
 		{
-			if (!_facLogic.Update(model)){
-				_logger.LogWarning($"Факультет c id{model.Id} не был обновлен");
-				return BadRequest("Ошибка при обновлении факультета");
+			try
+			{
+				if (!_facLogic.Update(model))
+				{
+					_logger.LogWarning($"Факультет c id{model.Id} не был обновлен");
+					return BadRequest("Ошибка при обновлении факультета");
+				}
+				_logger.LogInformation($"Факультет c id{model.Id} был обновлен");
+				return Ok("Факультет успешно обновлён");
 			}
-			_logger.LogInformation($"Факультет c id{model.Id} был обновлен");
-			return Ok("Факультет успешно обновлён");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении факультета" + ex.Message);
+			}
 		}
 
 		// Только для админа

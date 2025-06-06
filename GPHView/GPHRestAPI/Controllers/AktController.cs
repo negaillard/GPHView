@@ -26,8 +26,15 @@ namespace GPHRestAPI.Controllers
 		[HttpGet]
 		public IActionResult GetAll()
 		{
-			_logger.LogInformation("Попытка получения списка актов");
-			return Ok(_aktLogic.ReadList(null));
+			try
+			{
+				_logger.LogInformation("Попытка получения списка актов");
+				return Ok(_aktLogic.ReadList(null));
+			}
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при получении списка актов" + ex.Message);
+			}
 		}
 
 		[Authorize]
@@ -62,14 +69,21 @@ namespace GPHRestAPI.Controllers
 		[HttpPost]
 		public IActionResult Create([FromBody] AktBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания акта c id{model.Id} по договору {model.GphId}");
-			if (!_aktLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Акт c id{model.Id} по договору {model.GphId} не был создан");
-				return BadRequest("Ошибка при создании акта");
+				_logger.LogInformation($"Попытка создания акта c id{model.Id} по договору {model.GphId}");
+				if (!_aktLogic.Create(model))
+				{
+					_logger.LogWarning($"Акт c id{model.Id} по договору {model.GphId} не был создан");
+					return BadRequest("Ошибка при создании акта");
+				}
+				_logger.LogInformation($"Акт c id{model.Id} по договору {model.GphId} был создан");
+				return Ok("Акт создан");
 			}
-			_logger.LogInformation($"Акт c id{model.Id} по договору {model.GphId} был создан");
-			return Ok("Акт создан");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании акта" + ex.Message);
+			}
 		}
 
 		[Authorize]

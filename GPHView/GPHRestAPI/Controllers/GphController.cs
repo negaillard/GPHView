@@ -33,48 +33,73 @@ namespace GPHRestAPI.Controllers
 		[HttpGet("{id}")]
 		public IActionResult GetById(int id)
 		{
-			_logger.LogInformation($"Попытка получения договора по id{id}");
-			var gph = _gphLogic.ReadElement(new GphSearchModel { Id = id });
-			if(gph == null)
+			try
 			{
-				_logger.LogWarning($"Договор по id{id} не найден");
-				return NotFound();
+				_logger.LogInformation($"Попытка получения договора по id{id}");
+				var gph = _gphLogic.ReadElement(new GphSearchModel { Id = id });
+				if (gph == null)
+				{
+					_logger.LogWarning($"Договор по id{id} не найден");
+					return NotFound();
+				}
+				_logger.LogInformation($"Договор по id{id} найден");
+				return Ok(gph);
 			}
-			_logger.LogInformation($"Договор по id{id} найден");
-			return Ok(gph);
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка получения договора" + ex.Message);
+			}
+
 		}
 
 		[Authorize]
 		[HttpPost]
 		public IActionResult Create([FromBody] GphBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания Договора c id{model.Id}");
-			Console.WriteLine(model);
-			if (!_gphLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Договор c id{model.Id} не был создан");
-				return BadRequest("Ошибка при создании договора");
+				_logger.LogInformation($"Попытка создания Договора c id{model.Id}");
+				Console.WriteLine(model);
+				if (!_gphLogic.Create(model))
+				{
+					_logger.LogWarning($"Договор c id{model.Id} не был создан");
+					return BadRequest("Ошибка при создании договора");
+				}
+				_logger.LogInformation($"Договор c id{model.Id} был создан");
+				return Ok("Договор создан");
 			}
-			_logger.LogInformation($"Договор c id{model.Id} был создан");
-			return Ok("Договор создан");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании договора" + ex.Message);
+			}
 		}
 
 		[Authorize]
 		[HttpPut]
 		public IActionResult Update([FromBody] GphBindingModel model)
 		{
-			if (!_gphLogic.Update(model))
+			try
 			{
-				_logger.LogWarning($"Договор c id{model.Id} не был обновлен");
-				return BadRequest("Ошибка при обновлении договора");
+				if (!_gphLogic.Update(model))
+				{
+					_logger.LogWarning($"Договор c id{model.Id} не был обновлен");
+					return BadRequest("Ошибка при обновлении договора");
+				}
+				_logger.LogInformation($"Договор c id{model.Id} был обновлен");
+				return Ok("Договор обновлён");
 			}
-			_logger.LogInformation($"Договор c id{model.Id} был обновлен");
-			return Ok("Договор обновлён");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении  договора" + ex.Message);
+			}
 		}
 		[Authorize]
 		[HttpDelete("{id}")]
 		public IActionResult Delete(int id)
 		{
+			try
+			{
+							
 			if (!_gphLogic.Delete(new GphBindingModel { Id = id }))
 			{
 				_logger.LogWarning($"Договор c id{id} не был удален");
@@ -82,6 +107,11 @@ namespace GPHRestAPI.Controllers
 			}
 			_logger.LogInformation($"Договор	 c id{id} был удален");
 			return Ok("Договор удалён");
+			}
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при удалении договора" + ex.Message);
+			}
 		}
 
 		[Authorize]

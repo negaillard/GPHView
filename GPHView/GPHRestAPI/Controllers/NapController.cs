@@ -55,27 +55,41 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] NapBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания направления c id{model.Id}");
-			if (!_napLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Направление c id{model.Id} не было создано");
-				return BadRequest("Ошибка при создании направления");
+				_logger.LogInformation($"Попытка создания направления c id{model.Id}");
+				if (!_napLogic.Create(model))
+				{
+					_logger.LogWarning($"Направление c id{model.Id} не было создано");
+					return BadRequest("Ошибка при создании направления");
+				}
+				_logger.LogInformation($"Направление c id{model.Id} было создано");
+				return Ok("Направление создано");
 			}
-			_logger.LogInformation($"Направление c id{model.Id} было создано");
-			return Ok("Направление создано");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании направления" + ex.Message);
+			}
 		}
 
 		[HttpPut]
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] NapBindingModel model)
 		{
-			if (!_napLogic.Update(model))
+			try
 			{
-				_logger.LogWarning($"Направление c id{model.Id} не было обновлено");
-				return BadRequest("Ошибка при обновлении направления");
+				if (!_napLogic.Update(model))
+				{
+					_logger.LogWarning($"Направление c id{model.Id} не было обновлено");
+					return BadRequest("Ошибка при обновлении направления");
+				}
+				_logger.LogInformation($"Напрвление c id{model.Id} было обновлено");
+				return Ok("Направление обновлено");
 			}
-			_logger.LogInformation($"Напрвление c id{model.Id} было обновлено");
-			return Ok("Направление обновлено");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении направления" + ex.Message);
+			}
 		}
 
 		[HttpDelete("{id}")]

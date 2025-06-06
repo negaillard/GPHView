@@ -58,14 +58,21 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] KafBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания кафедры c id{model.Id}");
-			if (!_kafLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Кафедра c id{model.Id} не была создана");
-				return BadRequest("Ошибка при создании кафедры");
+				_logger.LogInformation($"Попытка создания кафедры c id{model.Id}");
+				if (!_kafLogic.Create(model))
+				{
+					_logger.LogWarning($"Кафедра c id{model.Id} не была создана");
+					return BadRequest("Ошибка при создании кафедры");
+				}
+				_logger.LogInformation($"Кафедра c id{model.Id} была создана");
+				return Ok("Кафедра успешно создана");
 			}
-			_logger.LogInformation($"Кафедра c id{model.Id} была создана");
-			return Ok("Кафедра успешно создана");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании кафедры" + ex.Message);
+			}
 		}
 
 		// 🔒 Только для админа
@@ -73,13 +80,20 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] KafBindingModel model)
 		{
-			if (!_kafLogic.Update(model))
+			try
 			{
-				_logger.LogWarning($"Кафедра c id{model.Id} не была обновлена");
-				return BadRequest("Ошибка при обновлении кафедры");
+				if (!_kafLogic.Update(model))
+				{
+					_logger.LogWarning($"Кафедра c id{model.Id} не была обновлена");
+					return BadRequest("Ошибка при обновлении кафедры");
+				}
+				_logger.LogInformation($"Кафедра c id{model.Id} была обновлена");
+				return Ok("Кафедра успешно обновлена");
 			}
-			_logger.LogInformation($"Кафедра c id{model.Id} была обновлена");
-			return Ok("Кафедра успешно обновлена");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении кафедры" + ex.Message);
+			}
 		}
 
 		// 🔒 Только для админа

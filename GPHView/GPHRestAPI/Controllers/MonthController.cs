@@ -46,14 +46,21 @@ namespace GPHRestAPI.Controllers
 		[HttpPost]
 		public IActionResult Create([FromBody] MonthBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания месяц c id{model.Id}");
-			if (!_monthLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Месяц c id{model.Id} не был создан");
-				return BadRequest("Ошибка при создании месяца");
+				_logger.LogInformation($"Попытка создания месяц c id{model.Id}");
+				if (!_monthLogic.Create(model))
+				{
+					_logger.LogWarning($"Месяц c id{model.Id} не был создан");
+					return BadRequest("Ошибка при создании месяца");
+				}
+				_logger.LogInformation($"Месяц c id{model.Id} был создан");
+				return Ok("Месяц создан");
 			}
-			_logger.LogInformation($"Месяц c id{model.Id} был создан");
-			return Ok("Месяц создан");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании месяца" + ex.Message);
+			}
 		}
 
 		[Authorize]

@@ -55,27 +55,41 @@ namespace GPHRestAPI.Controllers
 		[AuthorizeAdmin]
 		public IActionResult Create([FromBody] SubjectBindingModel model)
 		{
-			_logger.LogInformation($"Попытка создания предмета c id{model.Id}");
-			if (!_subjectLogic.Create(model))
+			try
 			{
-				_logger.LogWarning($"Предмет c id{model.Id} не был создан");
-				return BadRequest("Ошибка при создании предмета");
+				_logger.LogInformation($"Попытка создания предмета c id{model.Id}");
+				if (!_subjectLogic.Create(model))
+				{
+					_logger.LogWarning($"Предмет c id{model.Id} не был создан");
+					return BadRequest("Ошибка при создании предмета");
+				}
+				_logger.LogInformation($"Предмет c id{model.Id} был создан");
+				return Ok("Предмет создан");
 			}
-			_logger.LogInformation($"Предмет c id{model.Id} был создан");
-			return Ok("Предмет создан");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при создании предмета" + ex.Message);
+			}
 		}
 
 		[HttpPut]
 		[AuthorizeAdmin]
 		public IActionResult Update([FromBody] SubjectBindingModel model)
 		{
-			if (!_subjectLogic.Update(model))
+			try
 			{
-				_logger.LogWarning($"Предмет c id{model.Id} не был обновлен");
-				return BadRequest("Ошибка при обновлении предмета");
+				if (!_subjectLogic.Update(model))
+				{
+					_logger.LogWarning($"Предмет c id{model.Id} не был обновлен");
+					return BadRequest("Ошибка при обновлении предмета");
+				}
+				_logger.LogInformation($"Предмет c id{model.Id} был обновлен");
+				return Ok("Предмет обновлен");
 			}
-			_logger.LogInformation($"Предмет c id{model.Id} был обновлен");
-			return Ok("Предмет обновлен");
+			catch (Exception ex)
+			{
+				return BadRequest("Ошибка при обновлении предмета" + ex.Message);
+			}
 		}
 
 		[HttpDelete("{id}")]
