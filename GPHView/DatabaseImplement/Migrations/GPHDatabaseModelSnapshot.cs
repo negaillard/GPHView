@@ -246,11 +246,29 @@ namespace DatabaseImplement.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ExamHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KonsHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LabHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LecHours")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("NapId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PractHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ZachHours")
                         .HasColumnType("int");
 
                     b.HasKey("Id");

@@ -232,6 +232,7 @@
 			txtHours.Font = new Font("Segoe UI", 12F);
 			txtHours.Location = new Point(714, 204);
 			txtHours.Name = "txtHours";
+			txtHours.ReadOnly = true;
 			txtHours.Size = new Size(151, 34);
 			txtHours.TabIndex = 17;
 			// 
@@ -294,11 +295,10 @@
 			Controls.Add(label9);
 			Controls.Add(txtRate);
 			Controls.Add(btnSave);
+			FormBorderStyle = FormBorderStyle.FixedSingle;
 			Name = "GphCreate";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Создание договора";
-			FormBorderStyle = FormBorderStyle.FixedSingle;
-			MaximizeBox = true;
 			Load += GphCreate_Load;
 			Resize += GphCreate_Resize;
 			ResumeLayout(false);

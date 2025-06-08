@@ -29,11 +29,14 @@ namespace DatabaseImplement.Implements
 		public SubjectViewModel? GetElement(SubjectSearchModel model)
 		{
 			using var context = new GPHDatabase();
-			return context.Subjects
-			.FirstOrDefault(x =>
-			(!string.IsNullOrEmpty(model.Name) && x.Name == model.Name) ||
-			(model.Id.HasValue && x.Id == model.Id))
-			?.GetViewModel;
+			var query = context.Subjects.AsQueryable();
+
+			if (!string.IsNullOrEmpty(model.Name) && model.NapId.HasValue)
+				query = query.Where(x => x.Name == model.Name && x.NapId == model.NapId);
+			else if (model.Id.HasValue)
+				query = query.Where(x => x.Id == model.Id);
+
+			return query.FirstOrDefault()?.GetViewModel;
 		}
 
 		public List<SubjectViewModel> GetFilteredList(SubjectSearchModel model)

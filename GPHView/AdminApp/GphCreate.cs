@@ -1,6 +1,7 @@
 ﻿using Contracts.BindingModels;
 using Contracts.SearchModels;
 using Contracts.ViewModels;
+using DatabaseImplement.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -168,14 +169,42 @@ namespace AdminApp
 				return;
 			}
 
-			if (!int.TryParse(txtHours.Text, out int hours) || !double.TryParse(txtRate.Text, out double rate))
+			if (!double.TryParse(txtRate.Text, out double rate))
 			{
 				MessageBox.Show("Введите корректные часы и ставку");
 				return;
 			}
-			var subjectId = (int?)cbSubject.SelectedValue;
+			int subjectHoursSum = 0;
+			int lecHours = 0;
+			int konsHours = 0;
+			int examHours = 0;
+			int labHours = 0;
+			int zachHours = 0;
+			int practHours = 0;
+			try
+			{
+				var subjectId = (int)cbSubject.SelectedValue;
 
+				var subject = await APIClient.GetRequest<SubjectViewModel>($"api/subject/{subjectId}");
+				subjectHoursSum = subject.KonsHours
+									+ subject.LecHours
+									+ subject.ExamHours
+									+ subject.LabHours
+									+ subject.ZachHours
+									+ subject.PractHours;
+				lecHours = subject.LecHours;
+				konsHours = subject.KonsHours;
+				examHours = subject.ExamHours;
+				labHours = subject.LabHours;
+				zachHours = subject.ZachHours;
+				practHours = subject.PractHours;
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, "Не удалось получить часы предмета", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 
+			txtHours.Text = subjectHoursSum.ToString();
 			var model = new GphBindingModel
 			{
 				WorkerId = (int)cbWorker.SelectedValue,
@@ -184,7 +213,12 @@ namespace AdminApp
 				DateStart = dtStart.Value.Date,
 				DateFinish = dtFinish.Value.Date,
 				SalaryPerHour = rate,
-				Hours = hours,
+				LecHours = lecHours,
+				ExamHours = examHours,
+				LabHours = labHours,
+				ZachHours = zachHours,
+				PractHours = practHours,
+				KonsHours = konsHours,
 				Status = true
 			};
 

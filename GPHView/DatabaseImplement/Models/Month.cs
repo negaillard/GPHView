@@ -20,7 +20,22 @@ namespace DatabaseImplement.Models
 		[Required]
 		public DateTime dateFinish { get; set; }
 		[Required]
-		public int HoursNum { get; set; }
+		public int LecHours { get; set; }
+
+		[Required]
+		public int LabHours { get; set; }
+
+		[Required]
+		public int KonsHours { get; set; }
+
+		[Required]
+		public int ExamHours { get; set; }
+
+		[Required]
+		public int PractHours { get; set; }
+
+		[Required]
+		public int ZachHours { get; set; }
 		[Required]
 		public double SalaryPerMonth { get; set; }
 		[Required]
@@ -36,7 +51,12 @@ namespace DatabaseImplement.Models
 			return new Month()
 			{
 				Id = model.Id,
-				HoursNum = model.HoursNum,
+				LecHours = model.LecHours,
+				LabHours = model.LabHours,
+				KonsHours = model.KonsHours,
+				ExamHours = model.ExamHours,
+				PractHours = model.PractHours,
+				ZachHours = model.ZachHours,
 				SalaryPerMonth = model.SalaryPerMonth,
 				AktId = model.AktId,
 				dateStart = model.dateStart,
@@ -48,7 +68,12 @@ namespace DatabaseImplement.Models
 			return new Month
 			{
 				Id = model.Id,
-				HoursNum = model.HoursNum,
+				LecHours = model.LecHours,
+				LabHours = model.LabHours,
+				KonsHours = model.KonsHours,
+				ExamHours = model.ExamHours,
+				PractHours = model.PractHours,
+				ZachHours = model.ZachHours,
 				SalaryPerMonth = model.SalaryPerMonth,
 				AktId = model.AktId,
 				dateStart = model.dateStart,
@@ -61,13 +86,17 @@ namespace DatabaseImplement.Models
 			{
 				return;
 			}
-			HoursNum = model.HoursNum;
 			SalaryPerMonth = model.SalaryPerMonth;
 		}
 		public MonthViewModel GetViewModel => new()
 		{
 			Id = Id,
-			HoursNum = HoursNum,
+			LecHours = LecHours,
+			KonsHours = KonsHours,
+			ExamHours = ExamHours,
+			PractHours = PractHours,
+			ZachHours = ZachHours,
+			LabHours = LabHours,
 			SalaryPerMonth = SalaryPerMonth,
 			AktId = AktId,
 			dateStart = dateStart,

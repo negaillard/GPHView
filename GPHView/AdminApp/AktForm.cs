@@ -195,7 +195,7 @@ namespace AdminApp
 			catch (Exception ex)
 			{
 				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-				row.Cells["HoursNum"].Value = month.HoursNum;
+				
 			}
 		}
 

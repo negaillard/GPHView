@@ -11,9 +11,20 @@ namespace Contracts.ViewModels
 	{		
 		public DateTime dateStart { get; set; }
 		public DateTime dateFinish { get; set; }
-		public int HoursNum {get; set;}
 		public double SalaryPerMonth {get; set;}
 		public int Id { get; set; }
 		public int AktId { get; set; }
+
+		public int LecHours { get; set; }
+
+		public int LabHours { get; set; }
+
+		public int KonsHours { get; set; }
+
+		public int ExamHours { get; set; }
+
+		public int PractHours { get; set; }
+
+		public int ZachHours { get; set; }
 	}
 }

@@ -90,7 +90,7 @@ namespace BusinessLogic
 		{
 			CheckModel(model);
 
-			// 1. Создание самого договора
+			// 1. Создание договора
 			var gph = _gphStorage.Insert(model);
 			if (gph == null)
 			{
@@ -111,10 +111,10 @@ namespace BusinessLogic
 				throw new Exception("Не удалось получить только что созданный акт");
 
 			// 3. Генерация месяцев
-			DateTime currentStart = model.DateStart;
-			DateTime contractEnd = model.DateFinish;
+			var currentStart = model.DateStart;
+			var contractEnd = model.DateFinish;
+			var monthRanges = new List<(DateTime start, DateTime end)>();
 
-			// Определим конец первого месяца
 			DateTime firstMonthEnd;
 			if (currentStart.Day < 20)
 			{
@@ -125,41 +125,65 @@ namespace BusinessLogic
 				var nextMonth = currentStart.AddMonths(1);
 				firstMonthEnd = new DateTime(nextMonth.Year, nextMonth.Month, 20);
 			}
-
 			if (firstMonthEnd > contractEnd)
 				firstMonthEnd = contractEnd;
 
-			// Добавляем первый месяц
-			_monthLogic.Create(new MonthBindingModel
-			{
-				AktId = akt.Id,
-				dateStart = currentStart,
-				dateFinish = firstMonthEnd,
-				HoursNum = 0
-			});
-
+			monthRanges.Add((currentStart, firstMonthEnd));
 			currentStart = firstMonthEnd.AddDays(1);
 
-			// Остальные месяцы
 			while (currentStart <= contractEnd)
 			{
-				DateTime nextEnd = new DateTime(currentStart.Year, currentStart.Month+1, 20);
+				var nextEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
 				if (nextEnd > contractEnd)
 					nextEnd = contractEnd;
 
+				monthRanges.Add((currentStart, nextEnd));
+				currentStart = nextEnd.AddDays(1);
+			}
+
+			int monthCount = monthRanges.Count;
+
+			// Расчёт по видам часов
+			var lecDistribution = Distribute(model.LecHours, monthCount);
+			var labDistribution = Distribute(model.LabHours, monthCount);
+			var konsDistribution = Distribute(model.KonsHours, monthCount);
+			var examDistribution = Distribute(model.ExamHours, monthCount);
+			var practDistribution = Distribute(model.PractHours, monthCount);
+			var zachDistribution = Distribute(model.ZachHours, monthCount);
+
+			// Создание месяцев
+			for (int i = 0; i < monthCount; i++)
+			{
+				var range = monthRanges[i];
 				_monthLogic.Create(new MonthBindingModel
 				{
 					AktId = akt.Id,
-					dateStart = currentStart,
-					dateFinish = nextEnd,
-					HoursNum = 0
+					dateStart = range.start,
+					dateFinish = range.end,
+					LecHours = lecDistribution[i],
+					LabHours = labDistribution[i],
+					KonsHours = konsDistribution[i],
+					ExamHours = examDistribution[i],
+					PractHours = practDistribution[i],
+					ZachHours = zachDistribution[i]
 				});
-
-				currentStart = nextEnd.AddDays(1);
 			}
 
 			return true;
 		}
+
+		/// <summary>
+		/// Равномерно распределяет часы по месяцам. Остаток кладётся в последний месяц.
+		/// </summary>
+		private List<int> Distribute(int total, int count)
+		{
+			var baseValue = total / count;
+			var remainder = total % count;
+			var result = Enumerable.Repeat(baseValue, count).ToList();
+			result[^1] += remainder; // Добавляем остаток в последний месяц
+			return result;
+		}
+
 
 		public bool Update(GphBindingModel model)
 		{
@@ -222,7 +246,7 @@ namespace BusinessLogic
 				GroupNames = gph.GroupNames,
 				DateStart = gph.DateStart,
 				DateFinish = gph.DateFinish,
-				Hours = gph.Hours,
+				Hours = gph.LecHours,
 				SalaryPerHour = gph.SalaryPerHour,
 				Inn = worker.INN,
 				PassportSeries = worker.PassportSeries,
@@ -265,9 +289,29 @@ namespace BusinessLogic
 			{
 				throw new ArgumentNullException("Не выбран работник", nameof(model.WorkerId));
 			}
-			if (model.Hours <= 0)
+			if (model.LecHours < 0)
 			{
-				throw new ArgumentNullException("Не выставлены часы", nameof(model.Hours));
+				throw new ArgumentNullException("Не выставлены часы лекций", nameof(model.LecHours));
+			}
+			if (model.LabHours < 0)
+			{
+				throw new ArgumentNullException("Не выставлены часы лабораторных", nameof(model.LabHours));
+			}
+			if (model.PractHours < 0)
+			{
+				throw new ArgumentNullException("Не выставлены часы практических", nameof(model.PractHours));
+			}
+			if (model.KonsHours < 0)
+			{
+				throw new ArgumentNullException("Не выставлены часы консультаций", nameof(model.KonsHours));
+			}
+			if (model.ZachHours < 0)
+			{
+				throw new ArgumentNullException("Не выставлены часы зачетов", nameof(model.ZachHours));
+			}
+			if (model.ExamHours < 0)
+			{
+				throw new ArgumentNullException("Не выставлены часы экзаменов", nameof(model.ExamHours));
 			}
 			_logger.LogInformation("Gph. SubjectId:{SubjectId}. WorkerId: { WorkerId}. Id: { Id}", model.SubjectId, model.WorkerId, model.Id);
 		}

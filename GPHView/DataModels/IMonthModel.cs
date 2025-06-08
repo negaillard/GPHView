@@ -10,7 +10,12 @@ namespace DataModels
 	{
 		DateTime dateStart { get; }
 		DateTime dateFinish { get; }
-		int HoursNum { get; }
+		int LecHours { get; }
+		int LabHours { get; }
+		int KonsHours { get; }
+		int ExamHours { get; }
+		int PractHours { get; }
+		int ZachHours { get; }
 		double SalaryPerMonth { get; }
 		int AktId { get; }
 	}

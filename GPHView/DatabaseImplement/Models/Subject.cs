@@ -18,6 +18,24 @@ namespace DatabaseImplement.Models
 		public string Name { get; set; } = string.Empty;
 
 		[Required]
+		public int LecHours { get; set; }
+
+		[Required]
+		public int LabHours { get; set; }
+
+		[Required]
+		public int KonsHours { get; set; }
+
+		[Required]
+		public int ExamHours { get; set; }
+
+		[Required]
+		public int PractHours { get; set; }
+
+		[Required]
+		public int ZachHours { get; set; }
+
+		[Required]
 		public int NapId { get; private set; }
 		public virtual Nap? Nap { get; private set; }
 
@@ -35,6 +53,12 @@ namespace DatabaseImplement.Models
 				Id = model.Id,
 				Name = model.Name,
 				NapId = model.NapId,
+				LecHours = model.LecHours,
+				LabHours = model.LabHours,
+				KonsHours = model.KonsHours,
+				ExamHours = model.ExamHours,
+				PractHours = model.PractHours,
+				ZachHours = model.ZachHours,
 			};
 		}
 		public static Subject Create(SubjectViewModel model)
@@ -44,6 +68,12 @@ namespace DatabaseImplement.Models
 				Id = model.Id,
 				Name = model.Name,
 				NapId=model.NapId,
+				LecHours = model.LecHours,
+				KonsHours = model.KonsHours,
+				ExamHours = model.ExamHours,
+				PractHours = model.PractHours,
+				ZachHours = model.ZachHours,
+				LabHours = model.LabHours,
 			};
 		}
 		public void Update(SubjectBindingModel model)
@@ -53,12 +83,26 @@ namespace DatabaseImplement.Models
 				return;
 			}
 			Name = model.Name;
+			LecHours = model.LecHours;
+			KonsHours = model.KonsHours;
+			ExamHours = model.ExamHours;
+			PractHours = model.PractHours;
+			ZachHours = model.ZachHours;
+			LabHours = model.LabHours;
 		}
 		public SubjectViewModel GetViewModel => new()
 		{
 			Id = Id,
 			Name = Name,
 			NapId = NapId,
+			LecHours = LecHours,
+			KonsHours = KonsHours,
+			ExamHours = ExamHours,
+			PractHours = PractHours,
+			ZachHours = ZachHours,
+			LabHours = LabHours,
 		};
+
+		
 	}
 }

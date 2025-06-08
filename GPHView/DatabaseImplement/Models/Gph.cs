@@ -30,7 +30,22 @@ namespace DatabaseImplement.Models
 		[Required]
 		public bool Status { get; private set; }
 		[Required]
-		public int Hours { get; private set; }
+		public int LecHours { get; set; }
+
+		[Required]
+		public int LabHours { get; set; }
+
+		[Required]
+		public int KonsHours { get; set; }
+
+		[Required]
+		public int ExamHours { get; set; }
+
+		[Required]
+		public int PractHours { get; set; }
+
+		[Required]
+		public int ZachHours { get; set; }
 
 		[ForeignKey("GphId")]
 		public virtual List<GphGroup> GphGroups { get; set; } = new();
@@ -49,7 +64,12 @@ namespace DatabaseImplement.Models
 				DateFinish = model.DateFinish,
 				SalaryPerHour = model.SalaryPerHour,
 				Status = model.Status,
-				Hours = model.Hours,
+				LecHours = model.LecHours,
+				LabHours = model.LabHours,
+				KonsHours = model.KonsHours,
+				ExamHours = model.ExamHours,
+				PractHours = model.PractHours,
+				ZachHours = model.ZachHours,
 			};
 		}
 		public static Gph Create(GphViewModel model)
@@ -63,7 +83,12 @@ namespace DatabaseImplement.Models
 				DateFinish = model.DateFinish,
 				SalaryPerHour = model.SalaryPerHour,
 				Status = model.Status,
-				Hours = model.Hours,
+				LecHours = model.LecHours,
+				LabHours = model.LabHours,
+				KonsHours = model.KonsHours,
+				ExamHours = model.ExamHours,
+				PractHours = model.PractHours,
+				ZachHours = model.ZachHours,
 			};
 		}
 		public void Update(GphBindingModel model)
@@ -85,7 +110,12 @@ namespace DatabaseImplement.Models
 			Status = Status,
 			WorkerName = Worker?.Name,
 			SubjectName = Subject?.Name,
-			Hours = Hours,
+			LecHours = LecHours,
+			KonsHours = KonsHours,
+			ExamHours = ExamHours,
+			PractHours = PractHours,
+			ZachHours = ZachHours,
+			LabHours = LabHours,
 			GroupNames = GphGroups?.Select(gg => gg.Group?.Name ?? "").ToList() ?? new List<string>()
 		};
 	}

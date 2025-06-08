@@ -21,11 +21,20 @@ namespace Contracts.ViewModels
 		[DisplayName("Статус договора")]
 		public bool Status { get; set;}
 
-		//public Dictionary<int, IGroupModel> GphGroups { get; set; } = new();
 		[DisplayName("Номер договора")]
 		public int Id {get; set;}
-		[DisplayName("Колво часов в договоре")]
-		public int Hours { get; set; }
+		[DisplayName("Часы лекций")]
+		public int LecHours { get; set; }
+		[DisplayName("Часы лабораторных")]
+		public int LabHours { get; set; }
+		[DisplayName("Часы консультаций")]
+		public int KonsHours { get; set; }
+		[DisplayName("Часы экзамена")]
+		public int ExamHours { get; set; }
+		[DisplayName("Часы практических")]
+		public int PractHours { get; set; }
+		[DisplayName("Часы зачетов")]
+		public int ZachHours { get; set; }
 
 		public List<string> GroupNames { get; set; } = new();
 		public string WorkerName { get; set; } = string.Empty;
