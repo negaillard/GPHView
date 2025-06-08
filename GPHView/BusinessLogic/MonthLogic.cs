@@ -74,20 +74,6 @@ namespace BusinessLogic
 				throw new Exception("Редактирование возможно только в пределах текущего месяца");
 			}
 
-			var akt = _aktStorage.GetElement(new AktSearchModel { Id = model.AktId });
-			if (akt == null) throw new Exception("Акт не найден");
-
-			var gph = _gphStorage.GetElement(new GphSearchModel { Id = akt.GphId });
-			if (gph == null) throw new Exception("Договор ГПХ не найден");
-
-			int totalHours = _monthStorage.GetFilteredList(new MonthSearchModel { AktId = akt.Id })
-				.Sum(m => m.Id == model.Id ? model.HoursNum : m.HoursNum);
-
-			if (totalHours > gph.Hours)
-			{
-				throw new Exception($"Общее количество часов по акту превышает лимит в договоре: {gph.Hours}");
-			}
-
 			if (_monthStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");
