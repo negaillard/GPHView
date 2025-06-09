@@ -52,11 +52,14 @@ namespace AdminApp
 						IsSigned = true,
 						dateSign = DateTime.Now,
 					});
+					btnSign.Enabled = false;
+					_month.IsSigned = true;
 					MessageBox.Show("Акт подписан");
 				}
 				catch (Exception ex) {
 					MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-				}	
+				}
+				LoadData();
 			}
 		}
 

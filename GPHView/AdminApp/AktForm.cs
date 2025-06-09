@@ -82,9 +82,6 @@ namespace AdminApp
 				Close();
 				return;
 			}
-
-			
-
 			// Привязка данных
 			dgvMonths.DataSource = akt.Months;
 
