@@ -1,4 +1,5 @@
-﻿using Contracts.ViewModels;
+﻿using Contracts.BindingModels;
+using Contracts.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,6 +24,52 @@ namespace AdminApp
 
 		private void MonthDetailsForm_Load(object sender, EventArgs e)
 		{
+			LoadData();
+		}
+
+		private async void btnSign_Click(object sender, EventArgs e)
+		{
+			if (btnSign.Enabled)
+			{
+				if (_month.dateFinish > DateTime.Now) {
+					MessageBox.Show("Акт нельзя подписать до окончания его срока");
+					return;
+				}
+				try
+				{
+					await APIClient.PutRequest("api/month", new MonthBindingModel
+					{
+						Id = _month.Id,
+						dateStart = _month.dateStart,
+						dateFinish = _month.dateFinish,
+						LecHours = _month.LecHours,
+						LabHours = _month.LabHours,
+						KonsHours = _month.KonsHours,
+						ExamHours = _month.ExamHours,
+						PractHours = _month.PractHours,
+						ZachHours = _month.ZachHours,
+						SalaryPerMonth = _month.SalaryPerMonth,
+						IsSigned = true,
+						dateSign = DateTime.Now,
+					});
+					MessageBox.Show("Акт подписан");
+				}
+				catch (Exception ex) {
+					MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}	
+			}
+		}
+
+		private void LoadData()
+		{
+			if (_month.IsSigned)
+			{
+				btnSign.Enabled = false;
+			}
+			else
+			{
+				btnGeneratePdf.Enabled = false;
+			}
 			txtStart.Text = _month.dateStart.ToShortDateString();
 			txtFinish.Text = _month.dateFinish.ToShortDateString();
 
@@ -35,7 +82,6 @@ namespace AdminApp
 
 			txtSalary.Text = _month.SalaryPerMonth.ToString("F2");
 		}
-
 	}
 
 }

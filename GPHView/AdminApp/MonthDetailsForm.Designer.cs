@@ -47,6 +47,7 @@
 			label8 = new Label();
 			label9 = new Label();
 			btnGeneratePdf = new Button();
+			btnSign = new Button();
 			SuspendLayout();
 			// 
 			// label1
@@ -227,18 +228,34 @@
 			btnGeneratePdf.FlatStyle = FlatStyle.Flat;
 			btnGeneratePdf.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
 			btnGeneratePdf.ForeColor = Color.White;
-			btnGeneratePdf.Location = new Point(89, 444);
+			btnGeneratePdf.Location = new Point(7, 444);
 			btnGeneratePdf.Name = "btnGeneratePdf";
-			btnGeneratePdf.Size = new Size(250, 40);
+			btnGeneratePdf.Size = new Size(188, 40);
 			btnGeneratePdf.TabIndex = 25;
 			btnGeneratePdf.Text = "Экспорт в PDF";
 			btnGeneratePdf.UseVisualStyleBackColor = false;
+			// 
+			// btnSign
+			// 
+			btnSign.BackColor = Color.DodgerBlue;
+			btnSign.FlatAppearance.BorderSize = 0;
+			btnSign.FlatStyle = FlatStyle.Flat;
+			btnSign.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+			btnSign.ForeColor = Color.White;
+			btnSign.Location = new Point(229, 444);
+			btnSign.Name = "btnSign";
+			btnSign.Size = new Size(188, 40);
+			btnSign.TabIndex = 26;
+			btnSign.Text = "Подписать";
+			btnSign.UseVisualStyleBackColor = false;
+			btnSign.Click += btnSign_Click;
 			// 
 			// MonthDetailsForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(429, 496);
+			ClientSize = new Size(429, 517);
+			Controls.Add(btnSign);
 			Controls.Add(btnGeneratePdf);
 			Controls.Add(label9);
 			Controls.Add(label8);
@@ -258,12 +275,12 @@
 			Controls.Add(txtStart);
 			Controls.Add(label2);
 			Controls.Add(label1);
-			Name = "MonthDetailsForm";
-			Text = "Данные по акту";
-			Load += MonthDetailsForm_Load;
-			StartPosition = FormStartPosition.CenterScreen;
 			FormBorderStyle = FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
+			Name = "MonthDetailsForm";
+			StartPosition = FormStartPosition.CenterScreen;
+			Text = "Данные по акту";
+			Load += MonthDetailsForm_Load;
 			ResumeLayout(false);
 			PerformLayout();
 		}
@@ -289,5 +306,6 @@
 		private Label label8;
 		private Label label9;
 		private Button btnGeneratePdf;
+		private Button btnSign;
 	}
 }

@@ -142,6 +142,8 @@ namespace BusinessLogic
 				PractHours = 0,
 				ZachHours = 0,
 				SalaryPerMonth = 0,
+				IsSigned = false,
+				dateSign = null
 			});
 
 			currentStart = firstMonthEnd.AddDays(1);
@@ -164,6 +166,8 @@ namespace BusinessLogic
 					PractHours = 0,
 					ZachHours = 0,
 					SalaryPerMonth = 0,
+					IsSigned = false,
+					dateSign = null
 				});
 
 				currentStart = nextEnd.AddDays(1);
@@ -209,7 +213,9 @@ namespace BusinessLogic
 					ExamHours = examDistribution[i],
 					PractHours = practDistribution[i],
 					ZachHours = zachDistribution[i],
-					SalaryPerMonth = salary
+					SalaryPerMonth = salary,
+					IsSigned = false,
+					dateSign = null
 				});
 			}
 			return true;

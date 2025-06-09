@@ -128,6 +128,14 @@ namespace AdminApp
 				Name = "SalaryPerMonth",
 				ReadOnly = true
 			});
+			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				DataPropertyName = "dateSign",
+				HeaderText = "Дата подписания",
+				DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" },
+				Name = "dateSign",
+				ReadOnly = true
+			});
 		}
 
 		private void dgvMonths_DataError(object sender, DataGridViewDataErrorEventArgs e)
@@ -138,23 +146,6 @@ namespace AdminApp
 				MessageBox.Show("Пожалуйста, введите целое число в поле 'Часы'.");
 				e.ThrowException = false;
 				e.Cancel = true;
-			}
-		}
-
-		private async void btnGeneratePdf_Click(object sender, EventArgs e)
-		{
-			var file = await APIClient.GetFile($"api/akt/download-akt/{_gphId}");
-
-			var dialog = new SaveFileDialog
-			{
-				Filter = "PDF files (*.pdf)|*.pdf",
-				FileName = $"Akt_{_gphId}.pdf"
-			};
-
-			if (dialog.ShowDialog() == DialogResult.OK)
-			{
-				File.WriteAllBytes(dialog.FileName, file);
-				MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
 			}
 		}
 

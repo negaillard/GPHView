@@ -36,8 +36,16 @@ namespace DatabaseImplement.Models
 
 		[Required]
 		public int ZachHours { get; set; }
+
+		[Required]
+		public bool IsSigned { get; set; }
+
+		[Required]
+		public DateTime? dateSign { get; set; }
+
 		[Required]
 		public double SalaryPerMonth { get; set; }
+
 		[Required]
 		public int AktId {get; set; }
 		public virtual Akt Akt { get; set; } 
@@ -61,6 +69,8 @@ namespace DatabaseImplement.Models
 				AktId = model.AktId,
 				dateStart = model.dateStart,
 				dateFinish = model.dateFinish,
+				IsSigned = model.IsSigned,
+				dateSign = model.dateSign,
 			};
 		}
 		public static Month Create(MonthViewModel model)
@@ -78,6 +88,8 @@ namespace DatabaseImplement.Models
 				AktId = model.AktId,
 				dateStart = model.dateStart,
 				dateFinish = model.dateFinish,
+				IsSigned = model.IsSigned,
+				dateSign = model.dateSign,
 			};
 		}
 		public void Update(MonthBindingModel model)
@@ -93,6 +105,8 @@ namespace DatabaseImplement.Models
 			PractHours = model.PractHours;
 			ZachHours = model.ZachHours;
 			SalaryPerMonth = model.SalaryPerMonth;
+			IsSigned = model.IsSigned;
+			dateSign = model.dateSign;
 		}
 		public MonthViewModel GetViewModel => new()
 		{
@@ -107,6 +121,8 @@ namespace DatabaseImplement.Models
 			AktId = AktId,
 			dateStart = dateStart,
 			dateFinish = dateFinish,
+			IsSigned = IsSigned,
+			dateSign = dateSign,
 		};
 		
 	}

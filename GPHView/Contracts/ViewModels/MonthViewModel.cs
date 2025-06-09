@@ -26,5 +26,9 @@ namespace Contracts.ViewModels
 		public int PractHours { get; set; }
 
 		public int ZachHours { get; set; }
+
+		public bool IsSigned { get; set; }
+
+		public DateTime? dateSign { get; set; }
 	}
 }

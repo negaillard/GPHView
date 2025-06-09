@@ -16,5 +16,7 @@ namespace Contracts.BusinessLogicContracts
 		bool Create(MonthBindingModel model);
 		bool Update(MonthBindingModel model);
 		bool Delete(MonthBindingModel model);
+
+		MonthPdfData GetMonthData(int gphId);
 	}
 }

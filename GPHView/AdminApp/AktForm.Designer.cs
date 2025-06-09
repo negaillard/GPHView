@@ -41,7 +41,6 @@
 			label4 = new Label();
 			txtFinish = new TextBox();
 			dgvMonths = new DataGridView();
-			btnGeneratePdf = new Button();
 			groupBox1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)dgvMonths).BeginInit();
 			SuspendLayout();
@@ -145,30 +144,14 @@
 			dgvMonths.RowHeadersWidth = 51;
 			dgvMonths.Size = new Size(1099, 343);
 			dgvMonths.TabIndex = 1;
-			dgvMonths.DataError += dgvMonths_DataError;
 			dgvMonths.CellDoubleClick += dgvMonths_CellDoubleClick;
-			// 
-			// btnGeneratePdf
-			// 
-			btnGeneratePdf.BackColor = Color.DodgerBlue;
-			btnGeneratePdf.FlatAppearance.BorderSize = 0;
-			btnGeneratePdf.FlatStyle = FlatStyle.Flat;
-			btnGeneratePdf.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-			btnGeneratePdf.ForeColor = Color.White;
-			btnGeneratePdf.Location = new Point(861, 486);
-			btnGeneratePdf.Name = "btnGeneratePdf";
-			btnGeneratePdf.Size = new Size(250, 40);
-			btnGeneratePdf.TabIndex = 24;
-			btnGeneratePdf.Text = "Экспорт в PDF";
-			btnGeneratePdf.UseVisualStyleBackColor = false;
-			btnGeneratePdf.Click += btnGeneratePdf_Click;
+			dgvMonths.DataError += dgvMonths_DataError;
 			// 
 			// AktForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1123, 533);
-			Controls.Add(btnGeneratePdf);
 			Controls.Add(dgvMonths);
 			Controls.Add(groupBox1);
 			FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -195,6 +178,5 @@
 		private Label label1;
 		private TextBox txtId;
 		private DataGridView dgvMonths;
-		private Button btnGeneratePdf;
 	}
 }

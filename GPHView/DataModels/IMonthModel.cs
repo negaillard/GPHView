@@ -18,5 +18,7 @@ namespace DataModels
 		int ZachHours { get; }
 		double SalaryPerMonth { get; }
 		int AktId { get; }
+		bool IsSigned {  get; }
+		DateTime? dateSign { get; }
 	}
 }
