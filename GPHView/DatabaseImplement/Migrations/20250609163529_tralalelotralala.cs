@@ -22,8 +22,8 @@ namespace DatabaseImplement.Migrations
                 name: "dateSign",
                 table: "Months",
                 type: "datetime2",
-                nullable: true,
-                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                nullable: true
+                );
         }
 
         /// <inheritdoc />
