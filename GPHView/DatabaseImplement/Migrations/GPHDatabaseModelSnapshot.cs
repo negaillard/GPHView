@@ -215,6 +215,9 @@ namespace DatabaseImplement.Migrations
                     b.Property<int>("ExamHours")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsSigned")
+                        .HasColumnType("bit");
+
                     b.Property<int>("KonsHours")
                         .HasColumnType("int");
 
@@ -234,6 +237,10 @@ namespace DatabaseImplement.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("dateFinish")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("dateSign")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("dateStart")

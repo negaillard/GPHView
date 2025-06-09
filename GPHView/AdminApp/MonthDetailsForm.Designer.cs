@@ -234,6 +234,7 @@
 			btnGeneratePdf.TabIndex = 25;
 			btnGeneratePdf.Text = "Экспорт в PDF";
 			btnGeneratePdf.UseVisualStyleBackColor = false;
+			btnGeneratePdf.Click += btnGeneratePdf_Click;
 			// 
 			// btnSign
 			// 

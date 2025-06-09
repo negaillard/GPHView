@@ -82,6 +82,30 @@ namespace AdminApp
 
 			txtSalary.Text = _month.SalaryPerMonth.ToString("F2");
 		}
+
+		private async void btnGeneratePdf_Click(object sender, EventArgs e)
+		{
+			try
+			{
+				var file = await APIClient.GetFile($"api/month/download-month/{_month.Id}");
+
+				var dialog = new SaveFileDialog
+				{
+					Filter = "PDF files (*.pdf)|*.pdf",
+					FileName = $"Akt_{_month.Id}.pdf"
+				};
+
+				if (dialog.ShowDialog() == DialogResult.OK)
+				{
+					File.WriteAllBytes(dialog.FileName, file);
+					MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+		}
 	}
 
 }
