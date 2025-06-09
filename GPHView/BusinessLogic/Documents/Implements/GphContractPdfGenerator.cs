@@ -30,7 +30,7 @@ namespace BusinessLogic.Documents.Implements
 
 			section.AddParagraph("2. Предмет договора").Format.Font.Bold = true;
 			section.AddParagraph($"Исполнитель оказывает услуги по преподаванию дисциплины {data.SubjectName} в группах: {string.Join(", ", data.GroupNames)}");
-			section.AddParagraph($"Срок: с {data.DateStart:dd.MM.yyyy} по {data.DateFinish:dd.MM.yyyy}, {data.Hours} ч. по ставке {data.SalaryPerHour:F2} руб./ч");
+			section.AddParagraph($"Срок: с {data.DateStart:dd.MM.yyyy} по {data.DateFinish:dd.MM.yyyy},  ч. по ставке {data.SalaryPerHour:F2} руб./ч");
 
 			section.AddParagraph("3. Обязанности сторон").Format.Font.Bold = true;
 			section.AddParagraph("3.1. Заказчик обязуется...\n3.2. Исполнитель обязуется...");

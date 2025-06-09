@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Contracts.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,7 +22,7 @@ namespace Contracts.BindingModels
 		public List<string> GroupNames { get; set; } = new();
 		public DateTime DateStart { get; set; }
 		public DateTime DateFinish { get; set; }
-		public int Hours { get; set; }
+		public List<MonthViewModel> Months { get; set; } = new();
 		public double SalaryPerHour { get; set; }
 		public string Inn { get; set; } = string.Empty;
 		public string PassportSeries { get; set; } = string.Empty;
@@ -31,7 +32,6 @@ namespace Contracts.BindingModels
 		public string BankName { get; set; } = string.Empty;
 		public string BankBik { get; set; } = string.Empty;
 		public string BankAccountNumber { get; set; } = string.Empty;
-		public string BankCorrAccount { get; set; } = string.Empty;
-		
+		public string BankCorrAccount { get; set; } = string.Empty;	
 	}
 }

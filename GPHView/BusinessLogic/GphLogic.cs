@@ -27,6 +27,7 @@ namespace BusinessLogic
 		private readonly INapStorage _napStorage;
 		private readonly IKafStorage _kafStorage;
 		private readonly IFacStorage _facStorage;
+		private readonly IAktStorage _aktStorage;
 
 		public GphLogic(ILogger<GphLogic> logger, 
 						IGphStorage gphStorage, 
@@ -36,7 +37,8 @@ namespace BusinessLogic
 						ISubjectStorage subjectStorage, 
 						INapStorage napStorage, 
 						IKafStorage kafStorage,
-						IFacStorage facStorage)
+						IFacStorage facStorage,
+						IAktStorage aktStorage)
 		{
 			_logger = logger;
 			_gphStorage = gphStorage;
@@ -47,6 +49,7 @@ namespace BusinessLogic
 			_napStorage = napStorage;
 			_kafStorage = kafStorage;
 			_facStorage = facStorage;
+			_aktStorage = aktStorage;
 		}
 		public List<GphViewModel>? ReadList(GphSearchModel? model)
 		{
@@ -253,6 +256,14 @@ namespace BusinessLogic
 			if (gph == null)
 				throw new Exception("Договор не найден");
 
+			var akt = _aktStorage.GetElement(new AktSearchModel { GphId = gphId });
+			if (akt == null)
+				throw new Exception("Список актов не найден");
+
+			var months = _monthLogic.ReadList(new MonthSearchModel { AktId = akt.Id });
+			if (months == null || months.Count == 0)
+				throw new Exception("Не удалось получить сгенерированные месяцы");
+
 			var worker = _workerStorage.GetElement(new WorkerSearchModel { Id = gph.WorkerId });
 			if (worker == null)
 				throw new Exception("Работник не найден");
@@ -287,7 +298,7 @@ namespace BusinessLogic
 				GroupNames = gph.GroupNames,
 				DateStart = gph.DateStart,
 				DateFinish = gph.DateFinish,
-				Hours = gph.LecHours,
+				Months = months,
 				SalaryPerHour = gph.SalaryPerHour,
 				Inn = worker.INN,
 				PassportSeries = worker.PassportSeries,
