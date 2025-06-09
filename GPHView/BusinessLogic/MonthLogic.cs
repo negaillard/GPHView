@@ -18,13 +18,15 @@ namespace BusinessLogic
 		private readonly IMonthStorage _monthStorage;
 		private readonly IAktStorage _aktStorage;
 		private readonly IGphStorage _gphStorage;
+		private readonly IWorkerStorage _workerStorage;
 
-		public MonthLogic(ILogger<MonthLogic> logger, IMonthStorage monthStorage, IAktStorage aktStorage, IGphStorage gphStorage)
+		public MonthLogic(ILogger<MonthLogic> logger, IMonthStorage monthStorage, IAktStorage aktStorage, IGphStorage gphStorage, IWorkerStorage workerStorage)
 		{
 			_logger = logger;
 			_monthStorage = monthStorage;
 			_aktStorage = aktStorage;
 			_gphStorage = gphStorage;
+			_workerStorage = workerStorage;
 		}
 		public List<MonthViewModel>? ReadList(MonthSearchModel? model)
 		{
@@ -116,56 +118,40 @@ namespace BusinessLogic
 		}
 
 
-		public GphContractData GetContractData(int gphId)
+		public MonthPdfData GetMonthData(int monthId)
 		{
-			var gph = _gphStorage.GetElement(new GphSearchModel { Id = gphId });
-			if (gph == null)
-				throw new Exception("Договор не найден");
+			var month = _monthStorage.GetElement(new MonthSearchModel { Id = monthId });
+			if (month == null)
+				throw new Exception("Акт не найден");
 
-			var akt = _aktStorage.GetElement(new AktSearchModel { GphId = gphId });
+			var akt = _aktStorage.GetElement(new AktSearchModel { Id = month.AktId });
 			if (akt == null)
 				throw new Exception("Список актов не найден");
 
-			var months = _monthLogic.ReadList(new MonthSearchModel { AktId = akt.Id });
-			if (months == null || months.Count == 0)
-				throw new Exception("Не удалось получить сгенерированные месяцы");
+			var gph = _gphStorage.GetElement(new GphSearchModel { Id = akt.GphId });
+			if (gph == null)
+				throw new Exception("Договор не найден");
 
 			var worker = _workerStorage.GetElement(new WorkerSearchModel { Id = gph.WorkerId });
 			if (worker == null)
 				throw new Exception("Работник не найден");
+			
 
-			var subject = _subjectStorage.GetElement(new SubjectSearchModel { Id = gph.SubjectId });
-			if (subject == null)
-				throw new Exception("Предмет не найден");
-
-			var nap = _napStorage.GetElement(new NapSearchModel { Id = subject.NapId });
-			if (nap == null)
-				throw new Exception("Направление не найдено");
-
-			var kaf = _kafStorage.GetElement(new KafSearchModel { Id = nap.KafId });
-			if (kaf == null)
-				throw new Exception("Кафедра не найдена");
-
-			var fac = _facStorage.GetElement(new FacSearchModel { Id = kaf.FacId });
-			if (kaf == null)
-				throw new Exception("Факультет не найден");
-
-			return new GphContractData
+			return new MonthPdfData
 			{
-				GphId = gph.Id,
-				FacultyName = fac.Name,
-				KafName = kaf.Name,
-				NapName = nap.Name,
+				MonthId = month.Id,
+				GphId = month.Id,// поменять
+
 				WorkerName = worker.Name,
-				WorkerPost = worker.Post,
-				WorkerRank = worker.Rank,
 				WorkerRegistrationAddress = worker.RegistrationAddress,
-				SubjectName = subject.Name,
-				GroupNames = gph.GroupNames,
-				DateStart = gph.DateStart,
-				DateFinish = gph.DateFinish,
-				Months = months,
-				SalaryPerHour = gph.SalaryPerHour,
+
+				dateStart = month.dateStart,
+				dateFinish = month.dateFinish,
+				dateSign = month.dateSign ?? DateTime.MinValue,// так делать лучше не стоит
+				gphDateStart = gph.DateStart,
+
+				SalaryPerMonth = month.SalaryPerMonth,
+
 				Inn = worker.INN,
 				PassportSeries = worker.PassportSeries,
 				PassportNumber = worker.PassportNumber,

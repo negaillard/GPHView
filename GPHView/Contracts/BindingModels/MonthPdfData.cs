@@ -18,6 +18,7 @@ namespace Contracts.BindingModels
 		public DateTime gphDateStart { get; set; }
 		public DateTime dateStart { get; set; }
 		public DateTime dateFinish { get; set; }
+		public DateTime dateSign { get; set; }
 
 		public string Inn { get; set; } = string.Empty;
 		public string PassportSeries { get; set; } = string.Empty;

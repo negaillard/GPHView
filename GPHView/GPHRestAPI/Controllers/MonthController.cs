@@ -1,8 +1,11 @@
-﻿using Contracts.BindingModels;
+﻿using BusinessLogic;
+using BusinessLogic.Documents.Implements;
+using Contracts.BindingModels;
 using Contracts.BusinessLogicContracts;
 using Contracts.SearchModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MigraDoc.Rendering;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace GPHRestAPI.Controllers
@@ -95,6 +98,33 @@ namespace GPHRestAPI.Controllers
 			}
 			_logger.LogInformation($"Месяц c id{id} был удален");
 			return Ok("Месяц удалён");
+		}
+
+		[Authorize]
+		[HttpGet("download-month/{id}")]
+		public IActionResult DownloadContract(int id)
+		{
+			try
+			{
+				_logger.LogInformation($"Формирование акта, выгрузка документа по номеру: {id}");
+				var data = _monthLogic.GetMonthData(id); 
+				var generator = new MonthPdfGenerator();
+
+				using var stream = new MemoryStream();
+				var document = generator.CreateDocument(data);
+				var renderer = new PdfDocumentRenderer(true) { Document = document };
+				renderer.RenderDocument();
+				renderer.PdfDocument.Save(stream, false);
+				stream.Position = 0;
+
+				string filename = $"Akt_{id}.pdf";
+				return File(stream.ToArray(), "application/pdf", filename);
+			}
+			catch (Exception ex)
+			{
+				_logger.LogWarning($"Акт c id{id} не был сформирован");
+				return BadRequest("Не удалось сформировать акт" + ex.Message);
+			}
 		}
 	}
 }
