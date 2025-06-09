@@ -138,6 +138,11 @@ namespace AdminApp
 			var gphCreateForm = new GphCreate();
 			gphCreateForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
 			gphCreateForm.Show();
+			gphCreateForm.FormClosed += (s, args) =>
+			{
+				// Тут обновляем данные на текущей форме
+				LoadData(); // или любой твой метод обновления UI
+			};
 			this.Hide();
 			LoadData();
 		}

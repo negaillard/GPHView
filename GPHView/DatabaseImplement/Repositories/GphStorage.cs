@@ -63,7 +63,7 @@ namespace DatabaseImplement.Implements
 
 			return query.ToList()
 				.Select(x => x.GetViewModel)
-				.OrderByDescending(g => g.DateStart)
+				.OrderByDescending(g => g.Id)
 				.ToList();
 		}
 

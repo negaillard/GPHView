@@ -31,12 +31,16 @@ namespace AdminApp
 		{
 			if (btnSign.Enabled)
 			{
-				if (_month.dateFinish > DateTime.Now) {
+				if (_month.dateFinish > DateTime.Now)
+				{
 					MessageBox.Show("Акт нельзя подписать до окончания его срока");
 					return;
 				}
 				try
 				{
+					// Блокируем кнопку сразу, чтобы пользователь не нажал повторно
+					btnSign.Enabled = false;
+
 					await APIClient.PutRequest("api/month", new MonthBindingModel
 					{
 						Id = _month.Id,
@@ -52,27 +56,32 @@ namespace AdminApp
 						IsSigned = true,
 						dateSign = DateTime.Now,
 					});
-					btnSign.Enabled = false;
+
+					// Обновляем состояние модели
 					_month.IsSigned = true;
+
+					// Разрешаем генерацию PDF
+					btnGeneratePdf.Enabled = true;
+
 					MessageBox.Show("Акт подписан");
 				}
-				catch (Exception ex) {
+				catch (Exception ex)
+				{
 					MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+					// Если ошибка — возвращаем кнопку обратно
+					btnSign.Enabled = true;
 				}
-				LoadData();
+
+				LoadData(); // если он нужен, но он сам по себе выключает btnGeneratePdf при _month.IsSigned == false
 			}
 		}
 
 		private void LoadData()
 		{
-			if (_month.IsSigned)
-			{
-				btnSign.Enabled = false;
-			}
-			else
-			{
-				btnGeneratePdf.Enabled = false;
-			}
+			btnSign.Enabled = !_month.IsSigned;
+			btnGeneratePdf.Enabled = _month.IsSigned;
+
 			txtStart.Text = _month.dateStart.ToShortDateString();
 			txtFinish.Text = _month.dateFinish.ToShortDateString();
 

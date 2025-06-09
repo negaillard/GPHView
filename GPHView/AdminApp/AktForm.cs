@@ -60,6 +60,17 @@ namespace AdminApp
 		}
 		private async void AktForm_Load(object sender, EventArgs e)
 		{
+			await LoadData();
+
+			originalFormSize = this.ClientSize;
+			foreach (Control ctrl in Controls)
+			{
+				originalControlBounds[ctrl] = ctrl.Bounds;
+			}
+		}
+
+		private async Task LoadData()
+		{
 			ConfigureGrid();
 
 			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
@@ -82,15 +93,8 @@ namespace AdminApp
 				Close();
 				return;
 			}
-			// Привязка данных
-			dgvMonths.DataSource = akt.Months;
 
-			// Сохраняем размеры
-			originalFormSize = this.ClientSize;
-			foreach (Control ctrl in Controls)
-			{
-				originalControlBounds[ctrl] = ctrl.Bounds;
-			}
+			dgvMonths.DataSource = akt.Months;
 		}
 
 		private void ConfigureGrid()
@@ -158,6 +162,11 @@ namespace AdminApp
 				return;
 			}
 			var form = new MonthDetailsForm(month);
+			form.FormClosed += (s, args) =>
+			{
+				// Тут обновляем данные на текущей форме
+				LoadData(); // или любой твой метод обновления UI
+			};
 			form.ShowDialog(); // модальное окно
 		}
 	}
