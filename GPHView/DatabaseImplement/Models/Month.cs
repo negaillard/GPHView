@@ -86,6 +86,12 @@ namespace DatabaseImplement.Models
 			{
 				return;
 			}
+			LecHours = model.LecHours;
+			LabHours = model.LabHours;
+			KonsHours = model.KonsHours;
+			ExamHours = model.ExamHours;
+			PractHours = model.PractHours;
+			ZachHours = model.ZachHours;
 			SalaryPerMonth = model.SalaryPerMonth;
 		}
 		public MonthViewModel GetViewModel => new()

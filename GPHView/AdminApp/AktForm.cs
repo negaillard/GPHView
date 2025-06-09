@@ -61,6 +61,7 @@ namespace AdminApp
 		private async void AktForm_Load(object sender, EventArgs e)
 		{
 			ConfigureGrid();
+
 			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
 			if (gph == null)
 			{
@@ -74,7 +75,6 @@ namespace AdminApp
 			txtStart.Text = gph.DateStart.ToShortDateString();
 			txtFinish.Text = gph.DateFinish.ToShortDateString();
 
-			// 2. Получаем список месяцев акта
 			var akt = await APIClient.GetRequest<AktViewModel>($"api/akt/byGph/{gph.Id}");
 			if (akt == null)
 			{
@@ -83,10 +83,13 @@ namespace AdminApp
 				return;
 			}
 
+			
+
+			// Привязка данных
 			dgvMonths.DataSource = akt.Months;
 
+			// Сохраняем размеры
 			originalFormSize = this.ClientSize;
-
 			foreach (Control ctrl in Controls)
 			{
 				originalControlBounds[ctrl] = ctrl.Bounds;
@@ -119,84 +122,12 @@ namespace AdminApp
 
 			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
 			{
-				DataPropertyName = "HoursNum",
-				HeaderText = "Часы",
-				Name = "HoursNum",
-				ReadOnly = false
-			});
-
-			dgvMonths.Columns.Add(new DataGridViewTextBoxColumn
-			{
 				DataPropertyName = "SalaryPerMonth",
 				HeaderText = "Зарплата",
 				DefaultCellStyle = new DataGridViewCellStyle { Format = "N2" }, // 2 знака после запятой
 				Name = "SalaryPerMonth",
 				ReadOnly = true
 			});
-		}
-
-		private async void dgvMonths_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-		{
-			if (e.RowIndex < 0 || e.ColumnIndex != 2) // Только HoursNum
-				return;
-
-			var row = dgvMonths.Rows[e.RowIndex];
-			var month = row.DataBoundItem as MonthViewModel;
-			if (month == null) return;
-
-			// Проверка на пустое значение
-			var cellValue = row.Cells["HoursNum"].Value?.ToString()?.Trim();
-			if (string.IsNullOrEmpty(cellValue))
-			{
-				MessageBox.Show("Поле количества часов не может быть пустым");
-				row.Cells["HoursNum"].Value = month.HoursNum;
-				return;
-			}
-
-			// Парсим новое значение
-			if (!int.TryParse(cellValue, out int newHours))
-			{
-				MessageBox.Show("Введите корректное количество часов");
-				row.Cells["HoursNum"].Value = month.HoursNum;
-				return;
-			}
-
-			var today = DateTime.Today;
-			if (today < month.dateStart || today > month.dateFinish)
-			{
-				MessageBox.Show("Изменение количества часов запрещено вне диапазона текущего месяца");
-				row.Cells["HoursNum"].Value = month.HoursNum;
-				return;
-			}
-
-			// Получаем договор (чтобы взять ставку)
-			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
-			if (gph == null)
-			{
-				MessageBox.Show("Ошибка получения договора");
-				return;
-			}
-
-			try
-			{
-				await APIClient.PutRequest<object>("api/month", new MonthBindingModel
-				{
-					Id = month.Id,
-					HoursNum = newHours,
-					SalaryPerMonth = newHours * gph.SalaryPerHour,
-					AktId = month.AktId,
-					dateStart = month.dateStart,
-					dateFinish = month.dateFinish,
-				});
-
-				month.SalaryPerMonth = newHours * gph.SalaryPerHour;
-				row.Cells["SalaryPerMonth"].Value = month.SalaryPerMonth.ToString("F2");
-			}
-			catch (Exception ex)
-			{
-				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-				
-			}
 		}
 
 		private void dgvMonths_DataError(object sender, DataGridViewDataErrorEventArgs e)
@@ -225,6 +156,21 @@ namespace AdminApp
 				File.WriteAllBytes(dialog.FileName, file);
 				MessageBox.Show("Файл успешно сохранён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
 			}
+		}
+
+		private void dgvMonths_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+		{
+			if (e.RowIndex < 0)
+				return;
+
+			var month = dgvMonths.Rows[e.RowIndex].DataBoundItem as MonthViewModel;
+			if (month == null)
+			{
+				MessageBox.Show("Месяц не найден");
+				return;
+			}
+			var form = new MonthDetailsForm(month);
+			form.ShowDialog(); // модальное окно
 		}
 	}
 }

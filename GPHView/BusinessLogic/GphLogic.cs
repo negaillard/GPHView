@@ -90,7 +90,7 @@ namespace BusinessLogic
 		{
 			CheckModel(model);
 
-			// 1. Создание договора
+			// 1. Создание самого договора
 			var gph = _gphStorage.Insert(model);
 			if (gph == null)
 			{
@@ -110,10 +110,9 @@ namespace BusinessLogic
 			if (akt == null)
 				throw new Exception("Не удалось получить только что созданный акт");
 
-			// 3. Генерация месяцев
-			var currentStart = model.DateStart;
-			var contractEnd = model.DateFinish;
-			var monthRanges = new List<(DateTime start, DateTime end)>();
+			// 3. Генерация месяцев (оставляем как есть)
+			DateTime currentStart = model.DateStart;
+			DateTime contractEnd = model.DateFinish;
 
 			DateTime firstMonthEnd;
 			if (currentStart.Day < 20)
@@ -128,22 +127,57 @@ namespace BusinessLogic
 			if (firstMonthEnd > contractEnd)
 				firstMonthEnd = contractEnd;
 
-			monthRanges.Add((currentStart, firstMonthEnd));
+			_monthLogic.Create(new MonthBindingModel
+			{
+				AktId = akt.Id,
+				dateStart = currentStart,
+				dateFinish = firstMonthEnd,
+				LecHours = 0,
+				LabHours = 0,
+				KonsHours = 0,
+				ExamHours =	0,
+				PractHours = 0,
+				ZachHours = 0,
+				SalaryPerMonth = 0,
+			});
+
 			currentStart = firstMonthEnd.AddDays(1);
 
 			while (currentStart <= contractEnd)
 			{
-				var nextEnd = new DateTime(currentStart.Year, currentStart.Month, 20);
+				DateTime nextEnd = new DateTime(currentStart.Year, currentStart.Month + 1, 20);
 				if (nextEnd > contractEnd)
 					nextEnd = contractEnd;
 
-				monthRanges.Add((currentStart, nextEnd));
+				_monthLogic.Create(new MonthBindingModel
+				{
+					AktId = akt.Id,
+					dateStart = currentStart,
+					dateFinish = nextEnd,
+					LecHours = 0,
+					LabHours = 0,
+					KonsHours = 0,
+					ExamHours = 0,
+					PractHours = 0,
+					ZachHours = 0,
+					SalaryPerMonth = 0,
+				});
+
 				currentStart = nextEnd.AddDays(1);
 			}
 
-			int monthCount = monthRanges.Count;
+			// Получаем месяцы
+			// Получаем месяцы
+			var months = _monthLogic.ReadList(new MonthSearchModel { AktId = akt.Id });
+			if (months == null || months.Count == 0)
+				throw new Exception("Не удалось получить сгенерированные месяцы");
 
-			// Расчёт по видам часов
+			int monthCount = months.Count;
+
+			// Получаем ставку из договора
+			double ratePerHour = model.SalaryPerHour;
+
+			// Распределяем часы
 			var lecDistribution = Distribute(model.LecHours, monthCount);
 			var labDistribution = Distribute(model.LabHours, monthCount);
 			var konsDistribution = Distribute(model.KonsHours, monthCount);
@@ -151,36 +185,43 @@ namespace BusinessLogic
 			var practDistribution = Distribute(model.PractHours, monthCount);
 			var zachDistribution = Distribute(model.ZachHours, monthCount);
 
-			// Создание месяцев
+			// Обновляем каждый месяц
 			for (int i = 0; i < monthCount; i++)
 			{
-				var range = monthRanges[i];
-				_monthLogic.Create(new MonthBindingModel
+				int totalHours = lecDistribution[i] + labDistribution[i] + konsDistribution[i] +
+								 examDistribution[i] + practDistribution[i] + zachDistribution[i];
+
+				double salary = totalHours * ratePerHour;
+
+				var m = months[i];
+				_monthLogic.Update(new MonthBindingModel
 				{
-					AktId = akt.Id,
-					dateStart = range.start,
-					dateFinish = range.end,
+					Id = m.Id,
+					AktId = m.AktId,
+					dateStart = m.dateStart,
+					dateFinish = m.dateFinish,
 					LecHours = lecDistribution[i],
 					LabHours = labDistribution[i],
 					KonsHours = konsDistribution[i],
 					ExamHours = examDistribution[i],
 					PractHours = practDistribution[i],
-					ZachHours = zachDistribution[i]
+					ZachHours = zachDistribution[i],
+					SalaryPerMonth = salary
 				});
 			}
-
 			return true;
 		}
+
 
 		/// <summary>
 		/// Равномерно распределяет часы по месяцам. Остаток кладётся в последний месяц.
 		/// </summary>
-		private List<int> Distribute(int total, int count)
+		private List<int> Distribute(int total, int parts)
 		{
-			var baseValue = total / count;
-			var remainder = total % count;
-			var result = Enumerable.Repeat(baseValue, count).ToList();
-			result[^1] += remainder; // Добавляем остаток в последний месяц
+			var result = Enumerable.Repeat(total / parts, parts).ToList();
+			int remainder = total % parts;
+			for (int i = 0; i < remainder; i++)
+				result[i]++;
 			return result;
 		}
 

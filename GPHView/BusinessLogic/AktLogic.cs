@@ -84,7 +84,7 @@ namespace BusinessLogic
 				WorkerRank = worker.Rank,
 				DateStart = gph.DateStart,
 				DateFinish = gph.DateFinish,
-				Hours = gph.Hours,
+				Hours = gph.LecHours,
 				SalaryPerHour = gph.SalaryPerHour,
 				Months = akt.Months
 			};

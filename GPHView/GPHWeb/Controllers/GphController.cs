@@ -98,7 +98,7 @@ namespace GPHWeb.Controllers
 					GroupIds = model.GroupIds,
 					DateStart = model.DateStart,
 					DateFinish = model.DateFinish,
-					Hours = model.Hours,
+					LecHours = model.Hours,
 					SalaryPerHour = model.SalaryPerHour,
 					Status = true
 				};
@@ -253,7 +253,7 @@ namespace GPHWeb.Controllers
 					FacName = fac.Name,
 					KafName = kaf.Name,
 					NapName = nap.Name,
-					Hours = gph.Hours,
+					Hours = gph.LecHours,
 					SalaryPerHour = gph.SalaryPerHour,
 					SubjectName = gph.SubjectName,
 					WorkerName = gph.WorkerName,

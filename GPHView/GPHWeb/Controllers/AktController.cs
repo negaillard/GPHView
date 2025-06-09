@@ -74,7 +74,7 @@ namespace GPHWeb.Controllers
 				await _apiClient.PutAsync<object>("api/month", new MonthBindingModel
 				{
 					Id = month.Id,
-					HoursNum = newHours,
+					LecHours = newHours,
 					SalaryPerMonth = newHours * gph.SalaryPerHour,
 					AktId = month.AktId,
 					dateStart = month.dateStart,

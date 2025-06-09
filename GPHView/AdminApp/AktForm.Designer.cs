@@ -145,8 +145,8 @@
 			dgvMonths.RowHeadersWidth = 51;
 			dgvMonths.Size = new Size(1099, 343);
 			dgvMonths.TabIndex = 1;
-			dgvMonths.CellEndEdit += dgvMonths_CellEndEdit;
 			dgvMonths.DataError += dgvMonths_DataError;
+			dgvMonths.CellDoubleClick += dgvMonths_CellDoubleClick;
 			// 
 			// btnGeneratePdf
 			// 
@@ -171,16 +171,15 @@
 			Controls.Add(btnGeneratePdf);
 			Controls.Add(dgvMonths);
 			Controls.Add(groupBox1);
+			FormBorderStyle = FormBorderStyle.FixedSingle;
 			Name = "AktForm";
 			StartPosition = FormStartPosition.CenterScreen;
-			Text = "Акт по договору";
+			Text = "Список актов";
 			Load += AktForm_Load;
+			Resize += AktForm_Resize;
 			groupBox1.ResumeLayout(false);
 			groupBox1.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)dgvMonths).EndInit();
-			FormBorderStyle = FormBorderStyle.FixedSingle;
-			MaximizeBox = true;
-			Resize += AktForm_Resize;
 			ResumeLayout(false);
 		}
 

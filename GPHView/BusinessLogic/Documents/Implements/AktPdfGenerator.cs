@@ -49,7 +49,7 @@ namespace BusinessLogic.Documents.Implements
 				var row = table.AddRow();
 				row.Cells[0].AddParagraph(month.dateStart.ToString("dd.MM.yyyy"));
 				row.Cells[1].AddParagraph(month.dateFinish.ToString("dd.MM.yyyy"));
-				row.Cells[2].AddParagraph(month.HoursNum.ToString());
+				row.Cells[2].AddParagraph(month.LecHours.ToString());
 				row.Cells[3].AddParagraph($"{month.SalaryPerMonth:F2}");
 			}
 

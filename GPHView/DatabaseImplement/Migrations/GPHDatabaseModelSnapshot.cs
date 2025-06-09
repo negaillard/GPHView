@@ -95,7 +95,19 @@ namespace DatabaseImplement.Migrations
                     b.Property<DateTime>("DateStart")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Hours")
+                    b.Property<int>("ExamHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KonsHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LabHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LecHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PractHours")
                         .HasColumnType("int");
 
                     b.Property<double>("SalaryPerHour")
@@ -108,6 +120,9 @@ namespace DatabaseImplement.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("WorkerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ZachHours")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -197,11 +212,26 @@ namespace DatabaseImplement.Migrations
                     b.Property<int>("AktId")
                         .HasColumnType("int");
 
-                    b.Property<int>("HoursNum")
+                    b.Property<int>("ExamHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KonsHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LabHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LecHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PractHours")
                         .HasColumnType("int");
 
                     b.Property<double>("SalaryPerMonth")
                         .HasColumnType("float");
+
+                    b.Property<int>("ZachHours")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("dateFinish")
                         .HasColumnType("datetime2");

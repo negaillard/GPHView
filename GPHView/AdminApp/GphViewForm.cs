@@ -70,6 +70,12 @@ namespace AdminApp
 				this.Close();
 				return;
 			}
+			int gphHoursSum = gph.KonsHours
+								+ gph.LecHours
+								+ gph.ExamHours
+								+ gph.LabHours
+								+ gph.ZachHours
+								+ gph.PractHours;
 			var subject = await APIClient.GetRequest<SubjectViewModel>($"api/subject/{gph.SubjectId}");
 			var nap = await APIClient.GetRequest<NapViewModel>($"api/nap/{subject.NapId}");
 			var kaf = await APIClient.GetRequest<KafViewModel>($"api/kaf/{nap.KafId}");
@@ -80,7 +86,7 @@ namespace AdminApp
 			txtNap.Text = nap.Name;
 			txtWorker.Text = gph.WorkerName;
 			txtSubject.Text = gph.SubjectName;
-			txtHours.Text = gph.Hours.ToString();
+			txtHours.Text = gphHoursSum.ToString();
 			txtRate.Text = gph.SalaryPerHour.ToString("F2");
 			dtStart.Value = gph.DateStart;
 			dtFinish.Value = gph.DateFinish;

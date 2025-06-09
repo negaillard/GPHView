@@ -49,7 +49,6 @@ namespace DatabaseImplement.Models
 			GphId = GphId,
 			Months = Months.Select(m =>
 			{
-				Console.WriteLine($"month: {m.Id}, {m.dateStart}, {m.dateFinish}, {m.HoursNum}, {m.SalaryPerMonth}");
 				return m.GetViewModel;
 			}).ToList()
 		};

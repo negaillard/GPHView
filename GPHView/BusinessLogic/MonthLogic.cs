@@ -68,12 +68,6 @@ namespace BusinessLogic
 
 		public bool Update(MonthBindingModel model)
 		{
-
-			if (DateTime.Today < model.dateStart || DateTime.Today > model.dateFinish)
-			{
-				throw new Exception("Редактирование возможно только в пределах текущего месяца");
-			}
-
 			if (_monthStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");
