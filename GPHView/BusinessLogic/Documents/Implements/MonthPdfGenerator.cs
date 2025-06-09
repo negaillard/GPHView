@@ -32,8 +32,8 @@ namespace BusinessLogic.Documents.Implements
 			section.AddParagraph().AddLineBreak();
 
 			// Подписи
-			section.AddParagraph("  _________________ / Е.В.Суркова                                      ______________ /");
-			section.AddParagraph("        Университет                                                                                           Исполнитель");
+			section.AddParagraph("  _________________ / Е.В.Суркова   \t\t\t\t______________ /___________");
+			section.AddParagraph(" Университет     \t\t\t\t\t\t\tИсполнитель");
 			section.AddParagraph().AddLineBreak();
 
 			section.AddParagraph("Согласовано:").Format.Font.Bold = true;

@@ -160,8 +160,8 @@ namespace BusinessLogic.Documents.Implements
 			section.AddParagraph(".4. Для выполнения Университетом взятых на себя обязательств по настоящему договору, Исполнитель дает Университету согласие на обработку своих персональных данных всеми способами, не запрещенными действующим законодательством РФ.  ");
 			section.AddParagraph().AddLineBreak();
 
-			section.AddParagraph("  ________________/  _____                                        ______________/  ___________");
-			section.AddParagraph("        Университет                                                  Исполнитель");
+			section.AddParagraph("  ________________/  ___________  \t\t\t\t______________/  ___________");
+			section.AddParagraph(" Университет                      \t\t\t\t\t\t\tИсполнитель");
 			section.AddParagraph().AddLineBreak();
 			section.AddPageBreak();
 

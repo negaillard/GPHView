@@ -40,7 +40,7 @@ namespace DatabaseImplement.Models
 		[Required]
 		public bool IsSigned { get; set; }
 
-		[Required]
+
 		public DateTime? dateSign { get; set; }
 
 		[Required]
