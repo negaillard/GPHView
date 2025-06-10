@@ -1,6 +1,6 @@
 ﻿@model WebAktViewModel
 
-<h2>Просмотр акта</h2>
+<h2>Список актов</h2>
 
 <div class="mb-3">
     <label class="form-label">Номер договора (ID):</label>
@@ -44,7 +44,8 @@
                         <input class="form-control" name="dateFinish" value="@Model.Months[i].dateFinish.ToShortDateString()" disabled />
                     </td>
                     <td>
-                        <input type="number" name="HoursNum" value="@Model.Months[i].LecHours" class="form-control hours-input" />
+                        <!-- Часы теперь тоже disabled, чтобы нельзя менять -->
+                        <input type="number" name="HoursNum" value="@Model.Months[i].LecHours" class="form-control" disabled />
                     </td>
                     <td>
                         <input class="form-control salary" name="SalaryPerMonth" value="@Model.Months[i].SalaryPerMonth" disabled />
@@ -53,59 +54,13 @@
             }
         </tbody>
     </table>
-    @* <button id="saveBtn" type="button" class="btn btn-primary">Сохранить изменения</button> *@
 </form>
 
-<div class="d-flex mt-4">
-    <button id="saveBtn" type="button" class="btn btn-primary">
-        Сохранить изменения
-    </button>
-
-    <form asp-action="DownloadAkt" method="post" class="ms-2">
-        <input type="hidden" name="gphId" value="@Model.GphId" />
-        <button type="submit" class="btn btn-success d-flex align-items-center gap-2">
-            <i class="bi bi-download"></i>
-            <span>Скачать акт (PDF)</span>
-        </button>
-    </form>
-</div>
+<!-- Убрали кнопки "Сохранить изменения" и скачивания PDF -->
 
 @section Scripts {
-<script>
-    document.querySelectorAll('.hours-input').forEach(input => {
-        input.dataset.oldValue = input.value;
-
-        input.addEventListener('change', async function () {
-            const oldValue = parseInt(this.dataset.oldValue);
-            const newValue = parseInt(this.value);
-
-            if (isNaN(newValue) || newValue < 0) {
-                alert("Введите корректное количество часов");
-                this.value = oldValue;
-                return;
-            }
-
-            if (newValue === oldValue) return;
-
-            const row = this.closest('tr');
-            const monthId = row.dataset.monthId;
-
-            const response = await fetch(`/Akt/UpdateMonthHours?id=${monthId}&newHours=${newValue}&gphId=${@Model.GphId}`, {
-                method: "POST"
-            });
-
-            if (response.ok) {
-                const result = await response.json();
-                row.querySelector('.salary').value = result.salary.toFixed(2);
-                this.dataset.oldValue = newValue;
-            } else {
-                const error = await response.text();
-                alert("Ошибка: " + error);
-                this.value = oldValue;
-            }
-        });
-    });
-</script>
+    <!-- Убираем скрипт изменения часов, т.к. изменение невозможно -->
 }
+
 
 
