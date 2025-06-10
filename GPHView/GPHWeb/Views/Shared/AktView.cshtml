@@ -31,6 +31,8 @@
                 <th>Дата окончания</th>
                 <th>Отработанные часы</th>
                 <th>ЗП за месяц</th>
+                <th>Дата подписания</th>
+                <th>Действия</th> 
             </tr>
         </thead>
         <tbody>
@@ -50,6 +52,17 @@
                     <td>
                         <input class="form-control salary" name="SalaryPerMonth" value="@Model.Months[i].SalaryPerMonth" disabled />
                     </td>
+                    <td>
+                        <input class="form-control" name="dateSign" 
+                               value="@(Model.Months[i].dateSign.HasValue ? Model.Months[i].dateSign.Value.ToShortDateString() : "")" 
+                               disabled />
+                    </td>
+                   <td>
+                        <a asp-action="MonthView" asp-route-id="@Model.Months[i].Id" class="btn btn-info btn-sm">
+                            Просмотр
+                        </a>
+                    </td>
+
                 </tr>
             }
         </tbody>

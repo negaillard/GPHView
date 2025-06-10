@@ -1,0 +1,78 @@
+﻿@using Contracts.ViewModels
+@model MonthViewModel
+
+@{
+    ViewData["Title"] = "Просмотр Акта";
+}
+
+<h2>Просмотр информации по месяцу</h2>
+
+<div class="mb-3">
+    <label class="form-label">Дата начала:</label>
+    <input class="form-control" value="@Model.dateStart.ToShortDateString()" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Дата окончания:</label>
+    <input class="form-control" value="@Model.dateFinish.ToShortDateString()" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Зарплата за месяц:</label>
+    <input class="form-control" value="@Model.SalaryPerMonth.ToString("F2")" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Лекционные часы:</label>
+    <input class="form-control" value="@Model.LecHours" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Лабораторные часы:</label>
+    <input class="form-control" value="@Model.LabHours" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Практические часы:</label>
+    <input class="form-control" value="@Model.PractHours" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Часы на консультации:</label>
+    <input class="form-control" value="@Model.KonsHours" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Часы экзаменов:</label>
+    <input class="form-control" value="@Model.ExamHours" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Часы зачётов:</label>
+    <input class="form-control" value="@Model.ZachHours" disabled />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Дата подписания акта:</label>
+    <input class="form-control" 
+           value="@(Model.dateSign.HasValue ? Model.dateSign.Value.ToShortDateString() : "Акт ещё не подписан")" 
+           disabled />
+</div>
+
+@if (Model.dateSign.HasValue)
+{
+    <form asp-action="DownloadMonth" method="post" class="m-0">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-download"></i> Скачать акт (PDF)
+        </button>
+    </form>
+}
+else
+{
+    <div class="alert alert-warning">
+        Акт ещё не подписан — скачивание недоступно.
+    </div>
+}
+
+

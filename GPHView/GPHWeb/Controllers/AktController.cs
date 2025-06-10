@@ -50,8 +50,8 @@ namespace GPHWeb.Controllers
 			}
 		}
 
-		[HttpPost]
-		public async Task<IActionResult> UpdateMonthHours(int id, int newHours, int gphId)
+		[HttpGet]
+		public async Task<IActionResult> MonthView(int id)
 		{
 			var token = _context.HttpContext?.Session.GetString("Token");
 			if (string.IsNullOrEmpty(token))
@@ -61,37 +61,20 @@ namespace GPHWeb.Controllers
 			{
 				var month = await _apiClient.GetAsync<MonthViewModel>($"api/month/{id}");
 				if (month == null)
-					return NotFound("Месяц не найден");
+					return NotFound();
 
-				var today = DateTime.Today;
-				if (today < month.dateStart || today > month.dateFinish)
-					return BadRequest("Изменение количества часов запрещено вне диапазона текущего месяца");
-
-				var gph = await _apiClient.GetAsync<GphViewModel>($"api/gph/{gphId}");
-				if (gph == null)
-					return BadRequest("Ошибка получения договора");
-
-				await _apiClient.PutAsync<object>("api/month", new MonthBindingModel
-				{
-					Id = month.Id,
-					LecHours = newHours,
-					SalaryPerMonth = newHours * gph.SalaryPerHour,
-					AktId = month.AktId,
-					dateStart = month.dateStart,
-					dateFinish = month.dateFinish
-				});
-
-				return Ok(new { salary = newHours * gph.SalaryPerHour });
+				return View(month);
 			}
 			catch (Exception ex)
 			{
-				return BadRequest($"Ошибка обновления: {ex.Message}");
+				TempData["Error"] = "Ошибка при загрузке договора: " + ex.Message;
+				return RedirectToAction("Index");
 			}
 		}
 
 		[HttpPost]
 		[ValidateAntiForgeryToken]
-		public async Task<IActionResult> DownloadAkt(int gphid)
+		public async Task<IActionResult> DownloadMonth(int id)
 		{
 			var token = _context.HttpContext?.Session.GetString("Token");
 			if (string.IsNullOrEmpty(token))
@@ -99,15 +82,15 @@ namespace GPHWeb.Controllers
 
 			try
 			{
-				var fileBytes = await _apiClient.GetFileAsync($"api/akt/download-akt/{gphid}");
-				var fileName = $"Akt_{gphid}.pdf";
+				var fileBytes = await _apiClient.GetFileAsync($"api/month/download-month/{id}");
+				var fileName = $"Akt_{id}.pdf";
 
 				return File(fileBytes, "application/pdf", fileName);
 			}
 			catch (Exception ex)
 			{
 				TempData["Error"] = "Ошибка при скачивании акта: " + ex.Message;
-				return RedirectToAction(nameof(AktView), new { gphId = gphid });
+				return RedirectToAction("MonthView", new { id });
 			}
 		}
 	}
