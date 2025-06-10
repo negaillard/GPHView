@@ -86,7 +86,15 @@ namespace GPHWeb.Controllers
 				{
 					ViewBag.Faculties = new List<FacViewModel>();
 				}
+				foreach (var state in ModelState)
+				{
+					foreach (var error in state.Value.Errors)
+					{
+						Console.WriteLine($"Field: {state.Key}, Error: {error.ErrorMessage}");
+					}
+				}
 				return View(model);
+
 			}
 
 			try
@@ -98,7 +106,12 @@ namespace GPHWeb.Controllers
 					GroupIds = model.GroupIds,
 					DateStart = model.DateStart,
 					DateFinish = model.DateFinish,
-					LecHours = model.Hours,
+					LecHours = model.LecHours,
+					LabHours = model.LabHours,
+					PractHours = model.PractHours,
+					KonsHours = model.KonsHours,
+					ZachHours = model.ZachHours,
+					ExamHours = model.ExamHours,
 					SalaryPerHour = model.SalaryPerHour,
 					Status = true
 				};
@@ -168,6 +181,24 @@ namespace GPHWeb.Controllers
 			catch
 			{
 				return Json(new List<SubjectViewModel>());
+			}
+		}
+
+		[HttpGet]
+		public async Task<IActionResult> GetSubjectById(int id)
+		{
+			var token = _context.HttpContext?.Session.GetString("Token");
+			if (string.IsNullOrEmpty(token))
+				return Unauthorized();
+
+			try
+			{
+				var subject = await _apiClient.GetAsync<SubjectViewModel>($"api/subject/{id}");
+				return Json(subject);
+			}
+			catch
+			{
+				return Json(null);
 			}
 		}
 

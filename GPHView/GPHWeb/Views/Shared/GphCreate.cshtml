@@ -59,10 +59,12 @@
     </div>
 
     <div class="row mb-3">
-        <div class="col-md-6">
-            <label asp-for="Hours">Часы</label>
-            <input asp-for="Hours" class="form-control" type="number" min="1" />
-        </div>
+        <input type="hidden" asp-for="LecHours" id="LecHours" name="LecHours"/>
+        <input type="hidden" asp-for="LabHours" id="LabHours" name="LabHours" />
+        <input type="hidden" asp-for="PractHours" id="PractHours" name="PractHours" />
+        <input type="hidden" asp-for="KonsHours" id="KonsHours" name="KonsHours"/>
+        <input type="hidden" asp-for="ZachHours" id="ZachHours" name="ZachHours"/>
+        <input type="hidden" asp-for="ExamHours" id="ExamHours" name="ExamHours"/>
         <div class="col-md-6">
             <label asp-for="SalaryPerHour">Ставка (₽/час)</label>
             <input asp-for="SalaryPerHour" class="form-control" type="number" min="1" step="0.01" />
@@ -111,7 +113,7 @@
         const firstKafId = kafs[0].id;
         $('#kafSelect').val(firstKafId);
 
-        // 💥 вручную вызываем следующий шаг
+        // вручную вызываем следующий шаг
         loadNaps(firstKafId);
     });
 });
@@ -131,15 +133,62 @@ function loadNaps(kafId) {
     });
 }
 
+$('#gphForm').on('submit', function (e) {
+    let errors = [];
+
+    if (!$('#facSelect').val()) errors.push("Не выбран факультет");
+    if (!$('#kafSelect').val()) errors.push("Не выбрана кафедра");
+    if (!$('#napSelect').val()) errors.push("Не выбрано направление");
+    if (!$('#subjectSelect').val()) errors.push("Не выбран предмет");
+
+    if (!$('#workerId').val()) errors.push("Не выбран преподаватель");
+
+    if (!$('input[name="DateStart"]').val()) errors.push("Не указана дата начала");
+    if (!$('input[name="DateFinish"]').val()) errors.push("Не указана дата окончания");
+
+    if (!$('input[name="SalaryPerHour"]').val()) errors.push("Не указана ставка");
+
+    if ($('input[name="GroupIds"]:checked').length === 0) errors.push("Не выбрана ни одна группа");
+
+    // Проверка часов — если нужно
+    const hourFields = ['#LecHours', '#LabHours', '#PractHours', '#KonsHours', '#ZachHours', '#ExamHours'];
+    let allHoursZero = hourFields.every(id => +$(id).val() === 0);
+    if (allHoursZero) errors.push("Все часы равны 0 — нужно указать хотя бы что-то");
+
+    if (errors.length > 0) {
+        e.preventDefault();
+        alert("Форма не может быть отправлена:\n\n" + errors.join('\n'));
+        return false;
+    }
+
+    // Можно логировать перед отправкой
+    console.log("Форма готова к отправке");
+});
+
+
 function loadSubjectsAndGroups(napId) {
     clearSelects(3);
+
     $.get('/Gph/GetSubjects', { napId }, function (subjects) {
         subjects.forEach(s => {
             $('#subjectSelect').append(new Option(s.name, s.id));
         });
+
+        // Если есть хотя бы один предмет — заполняем часы
+        if (subjects.length > 0) {
+            const subj = subjects[0];
+
+            $('input[name="LecHours"]').val(subj.lecHours || 0);
+            $('input[name="LabHours"]').val(subj.labHours || 0);
+            $('input[name="PractHours"]').val(subj.practHours || 0);
+            $('input[name="KonsHours"]').val(subj.konsHours || 0);
+            $('input[name="ZachHours"]').val(subj.zachHours || 0);
+            $('input[name="ExamHours"]').val(subj.examHours || 0);
+        }
     });
 
     $.get('/Gph/GetGroups', { napId }, function (groups) {
+        $('#groupsCheckboxes').empty();
         groups.forEach(g => {
             const checkbox = `
                 <div class="form-check">
@@ -150,7 +199,32 @@ function loadSubjectsAndGroups(napId) {
         });
     });
 }
+// При выборе предмета — загружаем часы
+$('#subjectSelect').on('change', function () {
+    const subjectId = $(this).val();
+    if (!subjectId) return;
 
+    $.get('/Gph/GetSubjectById', { id: subjectId }, function (subject) {
+        if (!subject) return;
+        console.log("Получен subject:", subject, subject.LecHours); // <--- Вставь это
+        // Заполняем скрытые input'ы
+            $('input[name="LecHours"]').val(subject.lecHours || 0);
+            $('input[name="LabHours"]').val(subject.labHours || 0);
+            $('input[name="PractHours"]').val(subject.practHours || 0);
+            $('input[name="KonsHours"]').val(subject.konsHours || 0);
+            $('input[name="ZachHours"]').val(subject.zachHours || 0);
+            $('input[name="ExamHours"]').val(subject.examHours || 0);
+
+    });
+});
+
+$('#gphForm').on('submit', function (e) {
+    console.log("Перед отправкой формы:");
+    console.log("LecHours:", $('#LecHours').val());
+    console.log("LabHours:", $('#LabHours').val());
+    console.log("PractHours:", $('#PractHours').val());
+    console.log("ExamHours:", $('#ExamHours').val());
+});
             $('#kafSelect').on('change', function () {
                 const kafId = $(this).val();
                 loadNaps(kafId);

@@ -22,6 +22,7 @@
 		public DateTime DateFinish { get; set; }
 
 		public int Hours { get; set; }
+
 		public double SalaryPerHour { get; set; }
 
 		public bool Status { get; set; } // nullable статус

@@ -31,8 +31,29 @@ namespace GPHWeb.Models
 		public DateTime DateFinish { get; set; }
 
 		[Required]
-		[Range(1, 1000)]
-		public int Hours { get; set; }
+		[Range(0, 1000)]
+		public int LecHours { get; set; }
+
+		[Required]
+		[Range(0, 1000)]
+		public int LabHours { get; set; }
+
+		[Required]
+		[Range(0, 1000)]
+		public int PractHours { get; set; }
+
+		[Required]
+		[Range(0, 1000)]
+		public int KonsHours { get; set; }
+
+		[Required]
+		[Range(0, 1000)]
+		public int ZachHours { get; set; }
+
+		[Required]
+		[Range(0, 1000)]
+		public int ExamHours { get; set; }
+
 
 		[Required]
 		[Range(1, 100000)]
