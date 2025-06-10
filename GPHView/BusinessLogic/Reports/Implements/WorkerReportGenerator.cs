@@ -46,7 +46,7 @@ namespace BusinessLogic.Reports.Implements
 					{
 						KafName = kafName,
 						Count = g.Count(),
-						Hours = g.Sum(x => x.LecHours)
+						Hours = g.Sum(x => x.LecHours + x.ExamHours + x.LabHours + x.PractHours + x.KonsHours + x.ZachHours)
 					};
 				})
 				.GroupBy(k => k.KafName)

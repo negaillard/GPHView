@@ -47,8 +47,16 @@ namespace BusinessLogic.Reports.Implements
 				if (filter.DateTo.HasValue)
 					gphs = gphs.Where(g => g.DateStart <= filter.DateTo.Value).ToList();
 
-				var hours = gphs.Sum(g => g.LecHours);
+				var lechours = gphs.Sum(g => g.LecHours);
+				var labhours = gphs.Sum(g => g.LabHours);
+				var practhours = gphs.Sum(g => g.PractHours);
+				var zachhours = gphs.Sum(g => g.ZachHours);
+				var konshours = gphs.Sum(g => g.KonsHours);
+				var examhours = gphs.Sum(g => g.ExamHours);
+
+				var hours = lechours + labhours + practhours + zachhours + konshours + examhours;
 				var contracts = gphs.Count;
+				
 
 				totalHours += hours;
 				totalContracts += contracts;
