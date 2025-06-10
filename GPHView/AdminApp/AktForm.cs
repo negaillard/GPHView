@@ -15,10 +15,12 @@ namespace AdminApp
 	public partial class AktForm : Form
 	{
 		private readonly int _gphId;
-		public AktForm(int gphId)
+		private readonly bool _gphIsActive;
+		public AktForm(int gphId, bool gphIsActive)
 		{
 			InitializeComponent();
 			_gphId = gphId;
+			_gphIsActive = gphIsActive;
 		}
 		private void AktForm_Resize(object sender, EventArgs e)
 		{
@@ -161,7 +163,7 @@ namespace AdminApp
 				MessageBox.Show("Месяц не найден");
 				return;
 			}
-			var form = new MonthDetailsForm(month);
+			var form = new MonthDetailsForm(month, _gphIsActive);
 			form.FormClosed += (s, args) =>
 			{
 				// Тут обновляем данные на текущей форме

@@ -15,11 +15,13 @@ namespace AdminApp
 	public partial class MonthDetailsForm : Form
 	{
 		private readonly MonthViewModel _month;
+		private readonly bool _gphIsActive;
 
-		public MonthDetailsForm(MonthViewModel month)
+		public MonthDetailsForm(MonthViewModel month, bool gphIsActive)
 		{
 			InitializeComponent();
 			_month = month;
+			_gphIsActive = gphIsActive;
 		}
 
 		private void MonthDetailsForm_Load(object sender, EventArgs e)
@@ -31,11 +33,17 @@ namespace AdminApp
 		{
 			if (btnSign.Enabled)
 			{
+				if (!_gphIsActive)
+				{
+					MessageBox.Show("Нельзя подписать акт, так как договор неактивен.");
+					return;
+				}
 				if (_month.dateFinish > DateTime.Now)
 				{
 					MessageBox.Show("Акт нельзя подписать до окончания его срока");
 					return;
 				}
+
 				try
 				{
 					// Блокируем кнопку сразу, чтобы пользователь не нажал повторно
@@ -79,7 +87,7 @@ namespace AdminApp
 
 		private void LoadData()
 		{
-			btnSign.Enabled = !_month.IsSigned;
+			btnSign.Enabled = !_month.IsSigned && _gphIsActive;
 			btnGeneratePdf.Enabled = _month.IsSigned;
 
 			txtStart.Text = _month.dateStart.ToShortDateString();

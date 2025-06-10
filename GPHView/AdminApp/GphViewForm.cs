@@ -63,6 +63,16 @@ namespace AdminApp
 		}
 		private async void GphViewForm_Load(object sender, EventArgs e)
 		{
+			LoadData();
+
+			foreach (Control ctrl in Controls)
+			{
+				originalControlBounds[ctrl] = ctrl.Bounds;
+			}
+		}
+
+		private async void LoadData()
+		{
 			var gph = await APIClient.GetRequest<GphViewModel>($"api/gph/{_gphId}");
 			if (gph == null)
 			{
@@ -94,16 +104,12 @@ namespace AdminApp
 
 			cbxStatus.Checked = gph.Status;
 			originalFormSize = this.ClientSize;
-
-			foreach (Control ctrl in Controls)
-			{
-				originalControlBounds[ctrl] = ctrl.Bounds;
-			}
 		}
 
 		private void btnToAkts_Click(object sender, EventArgs e)
 		{
-			var aktForm = new AktForm(_gphId);
+			
+			var aktForm = new AktForm(_gphId, cbxStatus.Checked);
 			aktForm.FormClosed += (s, args) => this.Show(); // вернуться после закрытия
 			aktForm.Show();
 			this.Hide();
@@ -120,6 +126,7 @@ namespace AdminApp
 
 				});
 				MessageBox.Show("Статус обновлён", "Успешно", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				
 			}
 			catch (Exception ex)
 			{
@@ -150,5 +157,6 @@ namespace AdminApp
 				MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
+		
 	}
 }

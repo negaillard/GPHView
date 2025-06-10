@@ -36,6 +36,8 @@ namespace GPHWeb.Controllers
 			}
 		}
 
+		[HttpPost]
+		[ValidateAntiForgeryToken]
 		public IActionResult Logout()
 		{
 			_context.HttpContext?.Session.Clear();

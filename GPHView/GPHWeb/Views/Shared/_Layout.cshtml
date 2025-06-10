@@ -20,6 +20,13 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-link nav-link" style="cursor: pointer;">Выйти</button>
+                                </form>
+                            </li>
+                        </ul>
                     </ul>
                 </div>
             </div>
