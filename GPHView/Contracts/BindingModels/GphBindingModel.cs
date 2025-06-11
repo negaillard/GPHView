@@ -9,6 +9,7 @@ namespace Contracts.BindingModels
 {
 	public class GphBindingModel : IGphModel
 	{
+
 		public int SubjectId {  get; set; }
 
 		public int WorkerId {  get; set; }
@@ -37,5 +38,7 @@ namespace Contracts.BindingModels
 		public int PractHours { get; set; }
 
 		public int ZachHours { get; set; }
+
+		public DateTime DateSign { get; set; }
 	}
 }

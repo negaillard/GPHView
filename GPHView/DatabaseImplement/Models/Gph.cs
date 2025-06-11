@@ -24,6 +24,8 @@ namespace DatabaseImplement.Models
 		[Required]
 		public DateTime DateStart { get; private set; }
 		[Required]
+		public DateTime DateSign { get; private set; }
+		[Required]
 		public DateTime DateFinish { get; private set; }
 		[Required]
 		public double SalaryPerHour { get; private set; }
@@ -70,6 +72,7 @@ namespace DatabaseImplement.Models
 				ExamHours = model.ExamHours,
 				PractHours = model.PractHours,
 				ZachHours = model.ZachHours,
+				DateSign = model.DateSign,
 			};
 		}
 		public static Gph Create(GphViewModel model)
@@ -89,6 +92,7 @@ namespace DatabaseImplement.Models
 				ExamHours = model.ExamHours,
 				PractHours = model.PractHours,
 				ZachHours = model.ZachHours,
+				DateSign = model.DateSign,
 			};
 		}
 		public void Update(GphBindingModel model)
@@ -116,6 +120,7 @@ namespace DatabaseImplement.Models
 			PractHours = PractHours,
 			ZachHours = ZachHours,
 			LabHours = LabHours,
+			DateSign = DateSign,
 			GroupNames = GphGroups?.Select(gg => gg.Group?.Name ?? "").ToList() ?? new List<string>()
 		};
 	}

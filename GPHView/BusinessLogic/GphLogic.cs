@@ -314,7 +314,8 @@ namespace BusinessLogic
 				BankBik = worker.BankBik,
 				BankName = worker.BankName,
 				BankAccountNumber = worker.BankAccountNumber,
-				BankCorrAccount = worker.BankCorrAccount
+				BankCorrAccount = worker.BankCorrAccount,
+				DateSign = gph.DateSign
 			};
 		}
 		private void CheckModel(GphBindingModel model, bool withParams = true)

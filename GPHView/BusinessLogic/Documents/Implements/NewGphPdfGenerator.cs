@@ -102,7 +102,7 @@ namespace BusinessLogic.Documents.Implements
 			// Заголовок
 			section.AddParagraph($"ДОГОВОР НА ОКАЗАНИЕ ПРЕПОДАВАТЕЛЬСКИХ УСЛУГ №{data.GphId}").Format.Font.Bold = true;
 			section.AddParagraph("г. Ульяновск");
-			section.AddParagraph($"«____» ______________ {data.DateStart.Year} г.");
+			section.AddParagraph($"{data.DateSign:dd.MM.yyyy}");
 			section.AddParagraph().AddLineBreak();
 
 			// Преамбула

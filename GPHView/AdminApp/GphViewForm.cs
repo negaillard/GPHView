@@ -101,6 +101,7 @@ namespace AdminApp
 			dtStart.Value = gph.DateStart;
 			dtFinish.Value = gph.DateFinish;
 			lbxGroups.DataSource = gph.GroupNames;
+			dtSign.Value = gph.DateSign;
 
 			cbxStatus.Checked = gph.Status;
 			originalFormSize = this.ClientSize;

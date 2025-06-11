@@ -20,6 +20,7 @@
 		public string GroupNamesDisplay => string.Join(", ", GroupNames);
 		public DateTime DateStart { get; set; }
 		public DateTime DateFinish { get; set; }
+		public DateTime DateSign { get; set; }
 
 		public int Hours { get; set; }
 

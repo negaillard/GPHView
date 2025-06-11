@@ -219,7 +219,8 @@ namespace AdminApp
 				ZachHours = zachHours,
 				PractHours = practHours,
 				KonsHours = konsHours,
-				Status = true
+				Status = true,
+				DateSign = DateTime.Now,
 			};
 
 			try

@@ -56,6 +56,8 @@ namespace AdminApp
 			lbxGroups = new ListBox();
 			cbxStatus = new CheckBox();
 			btnGeneratePdf = new Button();
+			label12 = new Label();
+			dtSign = new DateTimePicker();
 			SuspendLayout();
 			// 
 			// label1
@@ -294,11 +296,32 @@ namespace AdminApp
 			btnGeneratePdf.UseVisualStyleBackColor = false;
 			btnGeneratePdf.Click += btnGeneratePdf_Click;
 			// 
+			// label12
+			// 
+			label12.AutoSize = true;
+			label12.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+			label12.Location = new Point(16, 385);
+			label12.Name = "label12";
+			label12.Size = new Size(183, 28);
+			label12.TabIndex = 24;
+			label12.Text = "Дата подписания";
+			// 
+			// dtSign
+			// 
+			dtSign.Enabled = false;
+			dtSign.Font = new Font("Segoe UI", 12F);
+			dtSign.Location = new Point(16, 415);
+			dtSign.Name = "dtSign";
+			dtSign.Size = new Size(250, 34);
+			dtSign.TabIndex = 25;
+			// 
 			// GphViewForm
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1100, 470);
+			Controls.Add(label12);
+			Controls.Add(dtSign);
 			Controls.Add(btnGeneratePdf);
 			Controls.Add(cbxStatus);
 			Controls.Add(lbxGroups);
@@ -322,11 +345,10 @@ namespace AdminApp
 			Controls.Add(label9);
 			Controls.Add(txtRate);
 			Controls.Add(btnToAkts);
+			FormBorderStyle = FormBorderStyle.FixedSingle;
 			Name = "GphViewForm";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Просмотр договора";
-			FormBorderStyle = FormBorderStyle.FixedSingle;
-			MaximizeBox = true;
 			Load += GphViewForm_Load;
 			Resize += GphViewForm_Resize;
 			ResumeLayout(false);
@@ -363,5 +385,7 @@ namespace AdminApp
 		private ListBox lbxGroups;
 		private CheckBox cbxStatus;
 		private Button btnGeneratePdf;
+		private Label label12;
+		private DateTimePicker dtSign;
 	}
 }

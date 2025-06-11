@@ -21,6 +21,7 @@ namespace Contracts.BindingModels
 
 		public List<string> GroupNames { get; set; } = new();
 		public DateTime DateStart { get; set; }
+		public DateTime DateSign { get; set; }
 		public DateTime DateFinish { get; set; }
 		public List<MonthViewModel> Months { get; set; } = new();
 		public double SalaryPerHour { get; set; }

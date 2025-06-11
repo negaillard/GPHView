@@ -148,7 +148,7 @@ namespace BusinessLogic
 				dateStart = month.dateStart,
 				dateFinish = month.dateFinish,
 				dateSign = month.dateSign ?? DateTime.MinValue,// так делать лучше не стоит
-				gphDateStart = gph.DateStart,
+				gphDateSign = gph.DateSign,
 
 				SalaryPerMonth = month.SalaryPerMonth,
 

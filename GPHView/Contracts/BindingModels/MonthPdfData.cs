@@ -15,7 +15,7 @@ namespace Contracts.BindingModels
 		public string WorkerName { get; set; } = string.Empty;
 		public string WorkerRegistrationAddress { get; set; } = string.Empty;
 
-		public DateTime gphDateStart { get; set; }
+		public DateTime gphDateSign { get; set; }
 		public DateTime dateStart { get; set; }
 		public DateTime dateFinish { get; set; }
 		public DateTime dateSign { get; set; }

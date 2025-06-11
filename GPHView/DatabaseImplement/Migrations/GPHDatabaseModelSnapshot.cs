@@ -92,6 +92,9 @@ namespace DatabaseImplement.Migrations
                     b.Property<DateTime>("DateFinish")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime>("DateSign")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("DateStart")
                         .HasColumnType("datetime2");
 
@@ -240,7 +243,6 @@ namespace DatabaseImplement.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("dateSign")
-                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("dateStart")

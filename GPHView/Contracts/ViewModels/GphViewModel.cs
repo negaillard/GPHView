@@ -42,5 +42,7 @@ namespace Contracts.ViewModels
 
 		[DisplayName("Группы")]
 		public string GroupNamesDisplay => string.Join(", ", GroupNames);
+		[DisplayName("Дата подписания")]
+		public DateTime DateSign { get; set; }
 	}
 }

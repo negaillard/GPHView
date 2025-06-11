@@ -113,7 +113,8 @@ namespace GPHWeb.Controllers
 					ZachHours = model.ZachHours,
 					ExamHours = model.ExamHours,
 					SalaryPerHour = model.SalaryPerHour,
-					Status = true
+					Status = true,
+					DateSign = DateTime.Now,
 				};
 
 				await _apiClient.PostAsync<string>("api/gph", binding);
@@ -292,6 +293,7 @@ namespace GPHWeb.Controllers
 					DateFinish = gph.DateFinish,
 					Status = gph.Status,
 					GroupNames = gph.GroupNames,
+					DateSign = gph.DateSign,
 				};
 
 				return View(model);

@@ -20,5 +20,6 @@ namespace DataModels
 		int ExamHours { get; }
 		int PractHours { get; }
 		int ZachHours { get; }
+		DateTime DateSign { get; }
 	}
 }
