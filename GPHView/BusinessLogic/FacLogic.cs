@@ -15,16 +15,16 @@ namespace BusinessLogic
 	public class FacLogic : IFacLogic
 	{
 		private readonly ILogger _logger;
-		private readonly IFacStorage _subjectStorage;
+		private readonly IFacStorage _facStorage;
 		public FacLogic(ILogger<FacLogic> logger, IFacStorage subjectStorage)
 		{
 			_logger = logger;
-			_subjectStorage = subjectStorage;
+			_facStorage = subjectStorage;
 		}
 		public List<FacViewModel>? ReadList(FacSearchModel? model)
 		{
 			_logger.LogInformation("ReadList. Name:{Name}.Id:{ Id}", model?.Name, model?.Id);
-			var list = model == null ? _subjectStorage.GetFullList() : _subjectStorage.GetFilteredList(model);
+			var list = model == null ? _facStorage.GetFullList() : _facStorage.GetFilteredList(model);
 			if (list == null)
 			{
 				_logger.LogWarning("ReadList return null list");
@@ -40,7 +40,7 @@ namespace BusinessLogic
 				throw new ArgumentNullException(nameof(model));
 			}
 			_logger.LogInformation("ReadElement. Name:{Name}.Id:{ Id}", model.Name, model.Id);
-			var element = _subjectStorage.GetElement(model);
+			var element = _facStorage.GetElement(model);
 			if (element == null)
 			{
 				_logger.LogWarning("ReadElement element not found");
@@ -52,7 +52,7 @@ namespace BusinessLogic
 		public bool Create(FacBindingModel model)
 		{
 			CheckModel(model);
-			if (_subjectStorage.Insert(model) == null)
+			if (_facStorage.Insert(model) == null)
 			{
 				_logger.LogWarning("Insert operation failed");
 				return false;
@@ -62,7 +62,7 @@ namespace BusinessLogic
 		public bool Update(FacBindingModel model)
 		{
 			CheckModel(model);
-			if (_subjectStorage.Update(model) == null)
+			if (_facStorage.Update(model) == null)
 			{
 				_logger.LogWarning("Update operation failed");
 				return false;
@@ -73,7 +73,7 @@ namespace BusinessLogic
 		{
 			CheckModel(model, false);
 			_logger.LogInformation("Delete. Id:{Id}", model.Id);
-			if (_subjectStorage.Delete(model) == null)
+			if (_facStorage.Delete(model) == null)
 			{
 				_logger.LogWarning("Delete operation failed");
 				return false;
@@ -96,7 +96,7 @@ namespace BusinessLogic
 			   nameof(model.Name));
 			}
 			_logger.LogInformation("Fac. Name:{Name}. Id: { Id}", model.Name, model.Id);
-			var element = _subjectStorage.GetElement(new FacSearchModel
+			var element = _facStorage.GetElement(new FacSearchModel
 			{
 				Name = model.Name,
 			});

@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DatabaseImplement.Implements.AktStorage" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\AktStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.BuhStorage" Collapsed="true">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\BuhStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.FacStorage" Collapsed="true">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\FacStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.GphStorage">
+    <Position X="0.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAABAAAAAAAAAAAEQAAAACAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\GphStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.GroupStorage" Collapsed="true">
+    <Position X="0.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\GroupStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.KafStorage" Collapsed="true">
+    <Position X="2.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEwAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\KafStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.MonthStorage" Collapsed="true">
+    <Position X="4" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\MonthStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.NapStorage" Collapsed="true">
+    <Position X="5.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\NapStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.SubjectStorage" Collapsed="true">
+    <Position X="4" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\SubjectStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Implements.WorkerStorage">
+    <Position X="2.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Repositories\WorkerStorage.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.GPHDatabase">
+    <Position X="9.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAxAAAAAEAAAAABAQAAAIAAAEAAAgAAAAACA=</HashCode>
+      <FileName>GPHDatabase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DatabaseImplement.Models.Buh" Collapsed="true">
+    <Position X="11.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQCAAAAEAAAAAAAAAAAAAAAAAAAAEgCAAAQAAAAAAA=</HashCode>
+      <FileName>Models\Buh.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Akt" Collapsed="true">
+    <Position X="6.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAEAEAAAAAAAAAAAAAAAAAAAAEAEAAAAAAAIAAA=</HashCode>
+      <FileName>Models\Akt.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Fac" Collapsed="true">
+    <Position X="8" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQCAAAAEgAAAAAAAAAAAAQAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Fac.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Gph">
+    <Position X="9.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAQiABAEEAgAAIAAgIAAAQIAAAAAAEABAAAAAgEBACA=</HashCode>
+      <FileName>Models\Gph.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.GphGroup" Collapsed="true">
+    <Position X="11.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAEEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Models\GphGroup.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DatabaseImplement.Models.Group" Collapsed="true">
+    <Position X="6.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQCAAAAEIAAAAAAAAAAAAQAAAAEAEAAAAAAAAAAACA=</HashCode>
+      <FileName>Models\Group.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Kaf" Collapsed="true">
+    <Position X="8" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQCAAAAkAAAAAAAAAAAAAQQAAAABEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Kaf.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Month" Collapsed="true">
+    <Position X="9.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQiAAQAEAiAAAAAAAAAgQYAAAAAAEABAQBAAAADAAA=</HashCode>
+      <FileName>Models\Month.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Nap" Collapsed="true">
+    <Position X="11.5" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQCAEAAEAAEAAAAAAAAAIQAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Nap.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Subject" Collapsed="true">
+    <Position X="6.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQiAAAAEIgAAAAEAAAAAQYAAAAEAEABAAAAAAABAAA=</HashCode>
+      <FileName>Models\Subject.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DatabaseImplement.Models.Worker" Collapsed="true">
+    <Position X="8" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AARDAgCAFSAAAAAMAAAAAAQACAAIAEAAARAAAAAAAIA=</HashCode>
+      <FileName>Models\Worker.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

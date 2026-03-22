@@ -1,0 +1,444 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Contracts.BindingModels.AktBindingModel" Collapsed="true">
+    <Position X="0.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BindingModels\AktBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Contracts.BindingModels.AktPdfData" Collapsed="true">
+    <Position X="2.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>RAAAAAEAAAAQAIAAgAAAAAAAAAEAAAAEAAAAIAAAAAA=</HashCode>
+      <FileName>BindingModels\AktPdfData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.BindingModels.BuhBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAgCAAAQAAAAAAA=</HashCode>
+      <FileName>BindingModels\BuhBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.FacBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BindingModels\FacBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.GphBindingModel" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAIiAAAEEAgAAIAAgAAAAQIAAAAAAAABAAAAAgEBAAA=</HashCode>
+      <FileName>BindingModels\GphBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.GphContractData">
+    <Position X="2.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>RADAQgEABQAAAIAKgAAAAACAAAGAAAAEARAAICEAAKA=</HashCode>
+      <FileName>BindingModels\GphContractData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.BindingModels.GroupBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BindingModels\GroupBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.KafBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BindingModels\KafBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.MonthBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAiAAQAAAiAAAAAAAAAgQYAAAAAAAABAQAAAAADAAA=</HashCode>
+      <FileName>BindingModels\MonthBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.MonthPdfData" Collapsed="true">
+    <Position X="0.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIBAAgUABQCAAAAIAAAAAAQAAAGAAAAAARAAQAAAAKA=</HashCode>
+      <FileName>BindingModels\MonthPdfData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.BindingModels.NapBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAIQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BindingModels\NapBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.SubjectBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAiAAAAAAgAAAAAAAAAAQYAAAAEAAABAAAAAAABAAA=</HashCode>
+      <FileName>BindingModels\SubjectBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.BindingModels.WorkerBindingModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABDAgCABSAAAAAIAAAAAAQACAAIAAAAARAAAAAAAIA=</HashCode>
+      <FileName>BindingModels\WorkerBindingModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.SearchModels.AktSearchModel" Collapsed="true">
+    <Position X="11.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SearchModels\AktSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.BuhSearchModel" Collapsed="true">
+    <Position X="9.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAgCAAAQAAAAAAA=</HashCode>
+      <FileName>SearchModels\BuhSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.FacSearchModel" Collapsed="true">
+    <Position X="9.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAAABAAAAAAAAAEAAA=</HashCode>
+      <FileName>SearchModels\FacSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.GphSearchModel">
+    <Position X="9.75" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAACAAAEEAAQAIAAiAAAAAAAAAEAAAAAAAAAAiAAAAA=</HashCode>
+      <FileName>SearchModels\GphSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.GroupSearchModel" Collapsed="true">
+    <Position X="11.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SearchModels\GroupSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.KafSearchModel" Collapsed="true">
+    <Position X="11.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAABBAAAAAAAAAEAAA=</HashCode>
+      <FileName>SearchModels\KafSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.MonthSearchModel" Collapsed="true">
+    <Position X="9.75" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAQAAACAAAAAAAAAgAQAAAAAAAAAAAAAAABAAAA=</HashCode>
+      <FileName>SearchModels\MonthSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.NapSearchModel" Collapsed="true">
+    <Position X="11.5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAEAAAIQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SearchModels\NapSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.PageWorkerSearchModel" Collapsed="true">
+    <Position X="9.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAAAAAgAAAAAEAAAAAA=</HashCode>
+      <FileName>SearchModels\PageWorkerSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.PaginatedResult&lt;T&gt;" Collapsed="true">
+    <Position X="9.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAAAQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SearchModels\PaginatedResult.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.SubjectSearchModel" Collapsed="true">
+    <Position X="9.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SearchModels\SubjectSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.WorkerReportSearchModel" Collapsed="true">
+    <Position X="11.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAgAAEAAAAAAAAAAkAAAAA=</HashCode>
+      <FileName>SearchModels\WorkerReportSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.SearchModels.WorkerSearchModel" Collapsed="true">
+    <Position X="11.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAADAAAAAAAAAAAAAAAAAAQACAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SearchModels\WorkerSearchModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Contracts.ViewModels.AktViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAEAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\AktViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.BuhViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="20" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAgCAAAQAAAAAAA=</HashCode>
+      <FileName>ViewModels\BuhViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.FacViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\FacViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.GphViewModel" BaseTypeListCollapsed="true">
+    <Position X="18.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BACiAAAEEAgAAIAEgAAAAQIAAAEAAAABAAAAAiEBAAA=</HashCode>
+      <FileName>ViewModels\GphViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.GroupViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\GroupViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.KafViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="20" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\KafViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.MonthViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="20" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAiAAQAAAiAAAAAAAAAgQYAAAAAAAABAQAAAAADAAA=</HashCode>
+      <FileName>ViewModels\MonthViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.NapViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="20" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAIQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\NapViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.SubjectViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAiAAAAAAgAAAAAAAAAAQYAAAAEAAABAAAAAAABAAA=</HashCode>
+      <FileName>ViewModels\SubjectViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.ViewModels.WorkerViewModel" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="20" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABDAgCABSAAAAAIAAAAAAQACAAIAAAAARAAAAAAAIA=</HashCode>
+      <FileName>ViewModels\WorkerViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Contracts.Session">
+    <Position X="9.5" Y="9.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAAAAABAAA=</HashCode>
+      <FileName>Session.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="Contracts.BusinessLogicContracts.IAktLogic" Collapsed="true">
+    <Position X="5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAEAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\IAktLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IAuthService" Collapsed="true">
+    <Position X="6.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAQAAAAAAA=</HashCode>
+      <FileName>BusinessLogicContracts\IAuthService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IBuhLogic" Collapsed="true">
+    <Position X="6.75" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAgABA=</HashCode>
+      <FileName>BusinessLogicContracts\IBuhLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IFacLogic" Collapsed="true">
+    <Position X="5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\IFacLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IGphLogic">
+    <Position X="5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAQAgABA=</HashCode>
+      <FileName>BusinessLogicContracts\IGphLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IGroupLogic" Collapsed="true">
+    <Position X="6.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\IGroupLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IKafLogic" Collapsed="true">
+    <Position X="6.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\IKafLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IMonthLogic" Collapsed="true">
+    <Position X="5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAMAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\IMonthLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.INapLogic" Collapsed="true">
+    <Position X="5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\INapLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IReportLogic" Collapsed="true">
+    <Position X="6.75" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>BusinessLogicContracts\IReportLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.ISessionService" Collapsed="true">
+    <Position X="5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAIAAEAAQAAAAAIAAAAAAA=</HashCode>
+      <FileName>BusinessLogicContracts\ISessionService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.ISubjectLogic" Collapsed="true">
+    <Position X="6.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAAABA=</HashCode>
+      <FileName>BusinessLogicContracts\ISubjectLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.BusinessLogicContracts.IWorkerLogic" Collapsed="true">
+    <Position X="5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAEAAEABAAAAAAAgABA=</HashCode>
+      <FileName>BusinessLogicContracts\IWorkerLogic.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IAktStorage" Collapsed="true">
+    <Position X="14.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IAktStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IBuhStorage" Collapsed="true">
+    <Position X="14.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IBuhStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IFacStorage" Collapsed="true">
+    <Position X="16" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IFacStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IGphStorage">
+    <Position X="16" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAABAAAAAAAAAAAEQAAAACAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IGphStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IGroupStorage" Collapsed="true">
+    <Position X="14.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IGroupStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IKafStorage" Collapsed="true">
+    <Position X="14.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEwAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IKafStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IMonthStorage" Collapsed="true">
+    <Position X="16" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IMonthStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.INapStorage" Collapsed="true">
+    <Position X="16" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\INapStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.ISubjectStorage" Collapsed="true">
+    <Position X="14.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\ISubjectStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Contracts.StorageContracts.IWorkerStorage" Collapsed="true">
+    <Position X="16" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAIAAAAAAAAAAAAAAEQAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>StorageContracts\IWorkerStorage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

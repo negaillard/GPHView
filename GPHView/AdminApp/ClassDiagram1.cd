@@ -1,0 +1,221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AdminApp.APIClient" Collapsed="true">
+    <Position X="5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IRIAIAAAAAAAAEAAAIAAAACAAAAAAAAAAAAEAAABAAA=</HashCode>
+      <FileName>APIClient.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.AktForm">
+    <Position X="0.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAAAiATABEAIAiACBACAAAAAAQBACgAgAQAAEA=</HashCode>
+      <FileName>AktForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.BuhChangePassword">
+    <Position X="4" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAACACAAABAAAACAAAACAAAAABAAAAAAAAIAAAA=</HashCode>
+      <FileName>BuhChangePassword.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.BuhCreate">
+    <Position X="2.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAEAACAAABAAAACAAAACAAAAABAAAAAAAAIAAAA=</HashCode>
+      <FileName>BuhCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.BuhEdit">
+    <Position X="5.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAECACAAABQAAACAAAACAAAAAJAAAAAAAAIAAAA=</HashCode>
+      <FileName>BuhEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Buhs">
+    <Position X="7.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AiAAgGAAACAwAQAAAAGAABADACAAIAAgABgAEEQCAEI=</HashCode>
+      <FileName>Buhs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.FacCreate">
+    <Position X="9.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>FacCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.FacEdit">
+    <Position X="11" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAgCAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>FacEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Facs">
+    <Position X="12.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgEAAACAQAAAAAIGBABACAAASBEAAAQkAAASAAUQ=</HashCode>
+      <FileName>Facs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.GphCreate">
+    <Position X="2.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MAACAAAAACBIABMAABiAQBBCAAAAABCAIAgCAAYAFEA=</HashCode>
+      <FileName>GphCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Gphs">
+    <Position X="4" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AoBAAGCAACAwAAAAAAGgCBADACAAIAAgQBkAEEQCAEI=</HashCode>
+      <FileName>Gphs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.GphViewForm">
+    <Position X="5.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>eACDAAKAJCQRBBUAAgCAABBCAAAAQAAAAAwAAASQBEA=</HashCode>
+      <FileName>GphViewForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.GroupCreate">
+    <Position X="7.5" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAACAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>GroupCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.GroupEdit">
+    <Position X="9.25" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAACAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>GroupEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Groups">
+    <Position X="11" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AhAAgEAAACAQAAAAABGAAJAGAAAAAAAAAQgAAAQAAUQ=</HashCode>
+      <FileName>Groups.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.KafCreate">
+    <Position X="12.75" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIACAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>KafCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.KafEdit">
+    <Position X="14.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAACAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>KafEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Kafs">
+    <Position X="14.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAiEAoACAQBBAAAAGAABACACAABAAAAQkAAAQAAUQ=</HashCode>
+      <FileName>Kafs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.LoginForm">
+    <Position X="16.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAEAACAAABAAAACAAAACAAAACAAAAAAAAABAAAQ=</HashCode>
+      <FileName>LoginForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.MainForm">
+    <Position X="16.25" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQICAAAASgECIAAIASAEBACEAAAAAAAAIgAgCQAAEA=</HashCode>
+      <FileName>MainForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.MonthDetailsForm">
+    <Position X="18" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAIApCASABUAAACAAAECggAIAAAAAAAAgAgIAAA=</HashCode>
+      <FileName>MonthDetailsForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.NapCreate">
+    <Position X="9.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAABAAAACAAAACAAAAABAAAAAAgAIAAAQ=</HashCode>
+      <FileName>NapCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.NapEdit">
+    <Position X="18" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAACAAABAAAACAAAACAAAAABAAAAAAAAIAAAQ=</HashCode>
+      <FileName>NapEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Naps" Collapsed="true">
+    <Position X="11" Y="10.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgEAgACAQAAAAgAGAARACEAIAAAAAAQgAkAQAAUQ=</HashCode>
+      <FileName>Naps.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.ReportDates">
+    <Position X="12.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAIACAAAAAAAACAAAACAAAAAEIAAAAAgABABAA=</HashCode>
+      <FileName>ReportDates.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.SubjectCreate" Collapsed="true">
+    <Position X="14.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAIAAACAAgBECgACEAAACGAQEABAAEAAAAAIAEAQ=</HashCode>
+      <FileName>SubjectCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.SubjectEdit">
+    <Position X="19.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACACkBACggCEAACDEAAAABAAAAAAAAKAEAQ=</HashCode>
+      <FileName>SubjectEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Subjects">
+    <Position X="19.75" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAgEAAACAQAAgAAAGIABACACAAAAAAAQgBAAQAAUQ=</HashCode>
+      <FileName>Subjects.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.WorkerCreate">
+    <Position X="21.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>8QAIAAAAACAACBAAACKAEAgSAAQAAJAkAKCAAAIAAAQ=</HashCode>
+      <FileName>WorkerCreate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.WorkerEdit">
+    <Position X="23.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>8QAIAAAAACAQCBAAACKAEAgSAAQABJAkAKGAAAIAAAQ=</HashCode>
+      <FileName>WorkerEdit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AdminApp.Workers" Collapsed="true">
+    <Position X="21.5" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAGAAACBwAAAAAAGACBADACAAIAAhABhAEEQCCEI=</HashCode>
+      <FileName>Workers.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

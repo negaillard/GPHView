@@ -40,8 +40,6 @@ builder.Services.AddTransient<KafReportGenerator>();
 builder.Services.AddTransient<NapReportGenerator>();
 builder.Services.AddTransient<WorkerReportGenerator>();
 
-
-
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 Log.Logger = new LoggerConfiguration()

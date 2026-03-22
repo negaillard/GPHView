@@ -58,6 +58,7 @@ namespace BusinessLogic
 				return false;
 			}
 			return true;
+
 		}
 		public bool Update(GroupBindingModel model)
 		{

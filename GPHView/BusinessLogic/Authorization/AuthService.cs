@@ -31,7 +31,6 @@ namespace BusinessLogic.Authorization
 			if (user == null)
 				return null;
 
-			// Здесь может быть BCrypt или другой механизм хэширования
 			if (!VerifyPassword(password, user.Password))
 				return null;
 
@@ -52,7 +51,6 @@ namespace BusinessLogic.Authorization
 			_sessionService.RemoveSession(token);
 		}
 
-		// Это упрощённый вариант — ты можешь подключить BCrypt, SHA256 и т.д.
 		public bool VerifyPassword(string password, string hashedPasswordFromDB)
 		{
 			return BCrypt.Net.BCrypt.Verify(password, hashedPasswordFromDB);

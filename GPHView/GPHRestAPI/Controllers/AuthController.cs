@@ -41,7 +41,7 @@ namespace GPHRestAPI.Controllers
 			var session = _sessionService.GetSession(token);
 			if (session == null)
 			{
-				_logger.LogWarning("Вход не выполнен. Сессия не найден после входа");
+				_logger.LogWarning("Вход не выполнен. Сессия не найдена после входа");
 				return StatusCode(500, "Сессия не найдена после логина");
 			}
 			_logger.LogInformation("Вход выполнен");
